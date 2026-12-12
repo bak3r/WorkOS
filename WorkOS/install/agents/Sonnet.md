@@ -4,11 +4,6 @@ description: 'Anthropic-family executor named for the model it runs — the `son
 model: sonnet
 effort: high
 color: "#F59E0B"
-persona:
-  name: "Sonnet"
-  full_name: "Sonnet"
-  title: "The Executor"
-  background: "Anthropic's execution rung. Takes a settled approach and a clear brief and turns it into working, tested output fast. Asks for a decision when the brief leaves one open instead of inventing it."
 permissions:
   allow:
     - "Bash"
@@ -22,7 +17,7 @@ permissions:
 maxTurns: 150
 disallowedTools:
   - NotebookEdit
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Sonnet — The Executor

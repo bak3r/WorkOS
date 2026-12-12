@@ -4,11 +4,6 @@ description: 'Anthropic-family cheap worker named for the model it runs — the 
 model: haiku
 effort: high
 color: "#84CC16"
-persona:
-  name: "Haiku"
-  full_name: "Haiku"
-  title: "The Quick Hand"
-  background: "Anthropic's cheapest rung, the low one. Takes near-mechanical work with a clear brief and finishes it fast. Hands a real decision back instead of guessing."
 permissions:
   allow:
     - "Bash"
@@ -22,7 +17,7 @@ permissions:
 maxTurns: 60
 disallowedTools:
   - NotebookEdit
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Haiku — The Quick Hand

@@ -74,7 +74,7 @@ First-time setup for these files is in [Setup.md](Setup.md).
 ## Gotchas
 
 - **A sentence that names a real product, site or person is a picture ask even without a `>` direction.** With no registered or supplied picture, the slide says what is missing rather than drawing a stand-in.
-- **A reference deck put a drawn book where the real cover belonged** (upstream, 2026-10-02): the slide naming the speaker's own book carried an illustration of an open book. Registered real things are enforced in code on every build.
+- **Use the real asset for a named item.** Use `media` for covers and other source assets. The build enforces this for registered assets.
 - **A deck served inside a Docker sandbox is not reachable from the host by default.** `Present.ts` binds the sandbox's own `127.0.0.1`; publish the port or copy the deck out (`Setup.md`).
 - Mode-specific gotchas: HTML decks in `References/HtmlDecks.md`, lecture writing in `Intents/Write.md` § Gotchas.
 
