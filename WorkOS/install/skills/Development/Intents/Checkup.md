@@ -1,5 +1,7 @@
 # Checkup — why is it red, is the ISA still the truth, and what does production say?
 
+**Contents:** Ideal State · Anti-criteria · Inputs · Safety gates · Tool contract · Gotchas · Output format · Examples
+
 A full health check of an app against its ISA. Checkup joins what the repo knows (the ISA, the code, the rows) with what the world reports (in WorkOS: the project's pipelines and merge requests through read-only GitLab, and its issues through read-only Jira; upstream also reads its live monitor, Vigil events, Errata complaints and open Achilles findings), says why every red criterion is red, and repairs the ISA side until the ISA tells the truth again. Test runs the criteria and reports; Checkup is the run that acts on the answer.
 
 ## Ideal State
@@ -10,6 +12,7 @@ A full health check of an app against its ISA. Checkup joins what the repo knows
 - Every criterion that is red (failing under Test, failing in the project's pipeline, or open on a deployed app) carries exactly one cause from Output format § Causes, with the evidence that decided it.
 - Each cause has its repair in the ISA: a broken row is fixed and re-run, a criterion with no executable eval gets one at the cheapest honest Assay tier and is run, a criterion that passes but was never ticked is ticked with an evidence stub, and an obsolete criterion is tombstoned with a Decisions row saying why.
 - Every recent signal (a failed pipeline job, a bug ticket, a review comment on a merge request, an Errata complaint naming the app; upstream also Vigil and Achilles) that no criterion covers becomes a new criterion with a Test Strategy row, or is dispositioned in the report as noise or out of scope with a reason.
+- The repo's agent-facing text (AGENTS.md, CLAUDE.md, editor rules, project skills, architecture docs) is sorted under BitterLessonEngineering § The First Sort: lines that only restate the code are listed for deletion, rules a lint, type or test could enforce are listed as checks to write, and judgment calls are kept; the text changes only when the principal asked for fixes.
 - A complaint about something a passing criterion claims works is treated as a missed check: the criterion's row is tightened or a new row added until it fails on the defect the principal saw, and `bun WORKOS/TOOLS/IsaLadder.ts drift <isa>` ran.
 - The ISA meets the current standard after the run: `IsaCheck.ts bar` and `ISAGate.ts` show no finding the run could fix within its scope, and the remaining count is in the report.
 - Criteria whose code is wrong (cause `code`) are listed in the report as Modify work, each with its failing evidence; they are fixed in the same run only when the principal asked for fixes.
@@ -61,10 +64,10 @@ Execution follows SKILL.md § Execution. The tier comes from the red criteria an
 ## Gotchas
 
 - **A pipeline's red is not the ISA's red.** A failed job can be infrastructure (a runner, a registry, a flaky dependency) rather than a criterion; read the job log before giving a criterion the cause `code` or `row`, and give it `environment` when the code never ran.
-- **A recorded pass belongs to one revision of the whole criteria set.** `criteriaRevision()` in `WORKOS/TOOLS/ISAGate.ts` hashes every Criteria, Features and Test Strategy line, so any edit anywhere in those sections resets every criterion to "no recorded result". On one large app, 264 recorded passes went to 0 when a peer session added ISC-353, twelve seconds after a full run (2026-10-10). Read `unrecorded` against the revision the run used, and check `git log -- ISA.md` for edits since the run before calling anything open.
+- **A recorded pass belongs to a revision of the full criteria set.** Changes to Criteria, Features, or Test Strategy change the hash from `criteriaRevision()` in `WORKOS/TOOLS/ISAGate.ts`. Compare the revision used by the run with `git log -- ISA.md` before treating an unrecorded result as open.
 - **The ISA page colours open anti-criteria red; ordinary open criteria stay grey** (`WORKOS/TOOLS/ISARender/template.css`, `.isc.anti.pending`). Red on the page usually means an open anti-criterion, not a failing one.
 - **A generic app name pulls strangers.** Name matching is whole-word, but a common word used as an app name can still match unrelated entries; read before acting.
-- **Large ISAs have more standard findings than one run can fix** (one large app: 902 `bar` findings, 519 unnamed surfaces, 2026-10-10). Red on production comes first, then uncovered signals, then standard findings; the rest is counted in the report, not dropped silently.
+- **Large ISAs can produce more standard findings than one run can fix.** Start with failures on production, then uncovered signals, then standard findings. Report the count of any remaining findings.
 
 ## Output format
 
@@ -73,7 +76,8 @@ Execution follows SKILL.md § Execution. The tier comes from the red criteria an
 3. **Red criteria.** A table: criterion, cause, the evidence that decided it, what was done.
 4. **Signals.** Each matched signal: the criterion it became, the criterion that already covers it, or why it was set aside.
 5. **ISA standard.** Findings fixed and findings left, by kind.
-6. **Modify work.** The `code` list, or what Modify changed when fixes were asked for.
+6. **Agent text.** Lines to delete, checks to write with the rule each replaces, and lines kept.
+7. **Modify work.** The `code` list, or what Modify changed when fixes were asked for.
 
 ### Causes
 

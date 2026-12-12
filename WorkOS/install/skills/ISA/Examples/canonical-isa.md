@@ -284,7 +284,7 @@ teardown: bun scripts/stop-dev.ts
 
 ### 2026-01-08 10:00 · discuss — initial discovery
 Q: Who is the seller, precisely? → A: "Verified roasters first. Importers maybe later. Not farms — customs is a different product."
-Q: Auction or fixed price? → A: "Fixed. Auctions optimize for scarcity theater; this is a liquidity product." (Recommended: fixed — accepted)
+Q: Auction or fixed price? → A: "Fixed. Auctions optimize for scarcity theater; this is a liquidity product." (asked open; withheld pick: fixed — matched)
 Q: Who ships? → A: "Sellers. The moment we touch logistics we're a freight company."
 Open flag: dispute-resolution flow — needs the Stripe escrow docs read before it can sharpen.
 

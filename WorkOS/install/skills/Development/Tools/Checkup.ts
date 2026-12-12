@@ -133,7 +133,7 @@ export function gather(opts: { repo: string; isa: string; since: string; names: 
     const vigil = run(["bun", join(ROOT, "WORKOS/VIGIL/Vigil.ts"), "list", "--limit", "2000", "--json"]);
     const ve = json(vigil);
     Array.isArray(ve)
-      // An app that publishes news to Vigil (one app: 52 of 70 events, 2026-10-10) is reporting content, not its health.
+      // News events carry published content. Exclude them from operational health signals.
       ? (b.signals.vigil = ve.filter((e: any) => String(e.ts) >= from && e.kind !== "news" && (names.includes(String(e.source).toLowerCase()) || mentions(vigilText(e), names, repo))))
       : miss("Vigil", vigil);
   }

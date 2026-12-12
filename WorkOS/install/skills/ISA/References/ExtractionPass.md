@@ -4,7 +4,7 @@ How Scaffold runs the Extraction Pass. Read it before the sweep whenever `Intent
 
 ## Why it exists
 
-The prompt is a pointer into the principal's intent, not the payload. Residue derivation alone made the prompt the ceiling: a one-sentence app prompt produced a 14-ISC ISA while the named reference product carried 60+ implicit requirements (the reference-product failure, 2026-08-17).
+Treat the prompt as a pointer to the user's intent. Read the named reference product or artifacts to recover the requirements that a short prompt leaves implicit.
 
 ## Running the pass
 

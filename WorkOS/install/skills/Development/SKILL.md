@@ -2,7 +2,7 @@
 name: Development
 metadata:
   short-description: "Builds, tests, modifies, and checks up on software against its ISA, keeping the code and its ISA criteria in agreement."
-version: 1.4.3
+version: 1.5.0
 description: Builds, tests, modifies and checks up on software against its ISA, from a one-file change to a giant system. Build turns intent into ISA criteria and makes them pass; Test proves the ISA is well formed, matches the code, and every criterion's Assay eval passes; Modify changes criteria first, then code; Checkup joins the ISA with its pipelines, merge requests and issues (read-only GitLab and Jira), says why each red criterion is red, and repairs the ISA. Each run is sized to the ask: small work inline, wide work a workflow. USE WHEN build an app, site, game, tool, CLI or pipeline, start a new project, implement or change a feature, fix a bug in an app, test the app, is the code in sync with the ISA, run the app evals, catch up an old repo into an ISA, health check, checkup, why are these ISCs red, audit the ISA, sync the ISA with production. NOT FOR editing an ISA's articulation alone (ISA), eval or judge design (Assay), new skills (CreateSkill), slides, images, deploying or merging (the project's own pipeline).
 evals:
   manual:
@@ -49,19 +49,19 @@ User customizations at `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/WORKOS/USER/CUSTOMIZ
 
 ## Acceptance (output contract)
 
-- **Done means acceptance passed:** the work was met the way the principal will meet it, compared to the reference and their words, and passed, with the captures. Criteria and tests are the builder's tools, not the done signal. Only the principal waives acceptance. (2026-10-07: a product page reached production broken while its whole test suite passed. `IsaCheck.ts acceptance` checks the recorded verdict at run end; the deploy path does not check it, `References/Guards.md`.)
+- **Done means acceptance passed:** the work was met the way the principal will meet it, compared to the reference and their words, and passed, with the captures. Criteria and tests are the builder's tools, not the done signal. Only the principal waives acceptance. The run-end `IsaCheck.ts acceptance` check verifies the recorded verdict; nothing on a project's own pipeline checks it (`References/Guards.md`).
 - The reference is the existing thing the work should be like (looked for in WorkOS and the project first), or a rough mock or sample output when nothing exists. The principal approves it before code is written, and the ISA links it.
 
-- **How deep acceptance goes follows what the principal will meet** (principal, 2026-10-12: speed is part of the experience). A rendered page, app UI or user-facing flow, anything deployed, and anything on a `high-risk-path` get the fresh agent below. A CLI, hook, internal tool or doctrine change is accepted by the builder's recorded run of the real command the principal would run, its output captured and compared with their words; that run is the verdict recorded under `## Status`.
+- **How deep acceptance goes follows what the principal will meet**. A rendered page, app UI or user-facing flow, anything deployed, and anything on a `high-risk-path` get the fresh agent below. A CLI, hook, internal tool or doctrine change is accepted by the builder's recorded run of the real command the principal would run, its output captured and compared with their words; that run is the verdict recorded under `## Status`.
 
 For the first kind: a fresh, non-forked agent that did not build the work: `Agent(subagent_type: "Opus")` in audit mode, on a different tier than the builder where one is free (WorkOS runs Claude only, so there is no other lineage; a fresh context is what makes it independent). Its brief carries exactly four things and nothing else, no criteria, diff, test results or builder notes:
 
 1. The principal's words, verbatim.
 2. The reference: a path, URL or screenshot.
-3. Where the running thing is (preview or live URL, sign-in path) and that it must be opened in a real browser through Interceptor at desktop and phone widths, or run the way the principal runs it. In a headless sandbox with no browser, it runs what can be run and returns `verdict: deferred` with the visual check named as still owed; a deferred verdict is not a pass.
-4. The return shape: `verdict: pass|fail`, one line why, every capture it viewed, and each difference from the reference.
+3. The entry point the principal actually uses (the home page, the app's start screen, the sign-in path), and that the reviewer opens it in a real browser through Interceptor at desktop and phone widths, or runs it the way the principal runs it, and reaches the new work from there by clicking. A deep link to the new work may follow only as a second check. In a headless sandbox with no browser, it runs what can be run and returns `verdict: deferred` with the visual check named as still owed; a deferred verdict is not a pass.
+4. The return shape: `verdict: pass|fail`, one line why, the clicks it took from the entry point to the new work (`not found` fails), every capture it viewed, and each difference from the reference.
 
-It never fixes what it finds. The main session records `acceptance: <verdict> <date> <capture paths>` under the ISA's `## Status` and leads the report with it; a waiver is recorded as `acceptance: waived <date> <the principal's words>`. Before a Build or Modify report calls such work done, `IsaCheck.ts acceptance <isa> --since <the run's start date>` exits 0.
+It never fixes what it finds. The main session saves every capture the reviewer viewed in the ISA's Harness `evidence` folder (never a temp or scratchpad path, which is gone by the next session), records `acceptance: <verdict> <date> <capture paths>` under the ISA's `## Status` and leads the report with it; a waiver is recorded as `acceptance: waived <date> <the principal's words>`. Before a Build or Modify report calls such work done, `IsaCheck.ts acceptance <isa> --since <the run's start date>` exits 0.
 
 ## Safety gates
 
@@ -70,11 +70,11 @@ It never fixes what it finds. The main session records `acceptance: <verdict> <d
 
 ## Execution
 
-Every Build, Modify, Test and Checkup run is sized to the work asked for (principal, 2026-10-10: five tiers to choose from instead of three; 2026-10-12: small work stays fast). Tiers 1 and 2 run inline in this session with no Workflow: build, rerun the criteria's evals, report. Tiers 3 to 5 are a Workflow tool script written for that run; read the Claude Code harness's built-in workflow-authoring reference before the first script of a session, and independent lanes run in parallel, never one after another in a loop. The tier comes from the work asked for: the criteria this request adds, changes or tests. A large ISA with a small request is a small tier. Ultracode stays off unless the principal turns it on.
+Every Build, Modify, Test and Checkup run is sized to the work asked for. Tiers 1 and 2 run inline in this session with no Workflow: build, rerun the criteria's evals, report. Tiers 3 to 5 are a Workflow tool script written for that run; read the Claude Code harness's built-in workflow-authoring reference before the first script of a session, and independent lanes run in parallel, never one after another in a loop (an `await agent(` inside a `for` loop runs the agents one after another; keep a `// serial:` comment giving the reason when the order matters). The tier comes from the work asked for: the criteria this request adds, changes or tests. A large ISA with a small request is a small tier. Ultracode stays off unless the principal turns it on.
 
 The five tiers are the width tiers in `WORKOS/ALGORITHM/AlgorithmReference.md` § Routing, which every skill sizes by. In a Development run a part is one Feature, or a group of criteria inside one Feature that can be built and checked on its own. So one criterion or one file is tier 1, a few criteria in one Feature tier 2, one Feature end to end or two small ones tier 3, several independent Features tier 4, and a new project or a large slice tier 5.
 
-A separate checker agent is not part of any tier from 1 to 4 (principal, 2026-10-10: fewer separate checker runs when the work already checks itself properly). The run's own eval rerun, acceptance, and the independent Opus review at the end of the run (§ Safety gates) are the independent looks. One checker runs per run, over the merged diff and never per lane, only when a trigger fires:
+A separate checker agent is not part of any tier from 1 to 4. The run's own eval rerun, acceptance, and the independent Opus review at the end of the run (§ Safety gates) are the independent looks. One checker runs per run, over the merged diff and never per lane, only when a trigger fires:
 
 - a criterion in scope has no code assert and can only be judged (trigger `judged`);
 - the diff touches auth, payments, migrations, secrets or deploy config (`high-risk-path`);

@@ -16,7 +16,7 @@ Canonical writer for the three append-only sections of an ISA, `## Decisions`, `
 
 ## Anti-criteria
 
-- Never creates a `## Changelog` section: the ISA carries no changelog section, and `git log -- <isa-path>` is the authoritative change record.
+- Never creates a `## Changelog` section: the ISA carries no changelog section, and `git log -- <isa-path>` is the authoritative change history.
 - Never writes a partial entry: when validation fails, nothing is written and the missing piece is surfaced, because silently writing partial entries defeats the point of Append.
 - Never lets free-form prose ("we changed our minds about X") stand in for the four-piece C/R/L structure, and never writes a half-entry such as `conjectured` + `criterion now` without the refutation evidence in between.
 - Never retains a paragraph of quoted output in `## Verification`, and never writes a Verification entry for an ISC ID that isn't in `## Criteria` or `## Features`.

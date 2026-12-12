@@ -7,10 +7,12 @@ Turns what the principal wants into criteria in an ISA, then builds until they p
 - Anything the principal will see or use has a reference they approved before code was written (SKILL.md § Acceptance), and the ISA links it.
 - The ISA points at the right thing: for a new project or a changed direction, the ladder records the date the principal confirmed L3 and L2 (`Skill("ISA", "restate <isa>")`), and that date precedes the code; an existing ISA whose direction is unchanged needs no restate.
 - The ISA is thorough enough to build against before the first edit: `bun WORKOS/TOOLS/IsaThorough.ts gate <isa>` exits 0. On a project or system ISA below its bar (ISAFormat § Thoroughness) Build stops, runs `Skill("ISA", "discuss <isa>")` in `deepen` mode on the gaps the score lists, and resumes when the gate passes; the principal's `proceed` is the `discuss skipped` Decisions row dated that day.
-- Criteria exist in the ISA before the code that satisfies them. A new project's ISA comes from `Skill("ISA", "scaffold from prompt: <intent> — project ISA at <repo>/ISA.md")`; an existing ISA is extended in place.
+- Criteria exist in the ISA before the code that satisfies them. A new project's ISA comes from `Skill("ISA", "scaffold from prompt: <intent> — project ISA linked to <repo>")`; an existing ISA is extended in place.
 - An existing repo with no ISA ends with every surface the inventory lists as a criterion, fog, out of scope, or killed with a reason, drafted through `Skill("ISA", "seed <repo>")`. Criteria read off the code are tagged `observed` until the principal ratifies them, and that first ISA's inferred L3 and L2 go through Restate as a new project's would.
-- The ISA lives at `<repo>/ISA.md`; one Scaffold wrote under `WORKOS/MEMORY/WORK/` is moved there or registered in the projects table, since the guard refuses builders aimed at a repo with neither.
+- The ISA lives in WorkOS memory at `WORKOS/MEMORY/WORK/<slug>/ISA.md`, never inside the employer's repo, and its `repo:` frontmatter names the repo root (`branch:` and `ticket:` when they apply), since the guard refuses builders aimed at a repo no ISA links (`WORKOS/TOOLS/IsaGoverning.ts`).
 - Every criterion is atomic and carries its eval at the cheapest honest Assay tier (SKILL.md purpose paragraph). `IsaCheck.ts bar` exits 0, and checking the ISA takes seconds for asserts and judgment-layer questions.
+- A rule this ISA or the principal states as binding about how the code must be written (a banned API, a forbidden import between directories, a required pattern) is held by the code's own shape or by a static check in the repo whose message names the right way, and that check is a row in the ISA; a rule a repo hook or lint already enforces needs nothing more. A comment or a note for the next agent never holds such a rule.
+- Nothing this build added duplicates code the repo already has (a helper, a copied block, state that other state already determines), and no dead code it added remains.
 - Heard and inferred intent stay apart: anything filled in rather than heard is tagged `inferred` and listed for ratification.
 - The code passes: every criterion in scope passes under Test (`Intents/Test.md`), and every new test was seen failing before the change made it pass.
 - Where a second look was warranted (the ISA names one for a Feature, or the change touches auth, payments, migrations, secrets or deploy), a model that did not build it checked it.
@@ -27,6 +29,9 @@ Turns what the principal wants into criteria in an ISA, then builds until they p
 - Behavior that looks wrong in an existing repo never becomes a criterion; it goes on a suspected-defects list.
 - Never starts a second ISA, or deletes a thin existing one, when one already exists for the project.
 - Parallel builders never write the same files: each gets disjoint files or `isolation: worktree`, and each shared registry (package manifest, lockfile, route index, migrations) has exactly one writer.
+- Never silences a check to get past it: no lint or type suppression added without a Decisions line giving its reason, and no test skipped or loosened that its criterion, unchanged in the ISA, still requires.
+- The build adds no code its criteria do not need: no feature, option, abstraction, wrapper or config nobody asked for, and no new dependency for what a few lines, the platform or repo code can do. What the repo already has is used as surrounding code uses it. Validation at trust boundaries, error handling that prevents data loss, security and accessibility are never cut to make the build smaller.
+- A deliberate shortcut with a known limit never goes unmarked: it carries a one-line code comment in the exact form `shortcut: <the limit>, <when to upgrade>`, so every one is findable with `rg "shortcut:"`.
 - Build never pushes, merges or deploys (SKILL.md § Safety gates), and no row that writes data targets production.
 - Build never clears its own review: only the principal waives a blocker (SKILL.md § Safety gates).
 
@@ -34,10 +39,11 @@ Turns what the principal wants into criteria in an ISA, then builds until they p
 
 ```bash
 ROOT="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+# <isa> is the ISA linked to this repo: $ROOT/WORKOS/MEMORY/WORK/<slug>/ISA.md
 bun "$ROOT/skills/Development/Tools/Inventory.ts" <repo> --json          # existing repo: surface list
-bun "$ROOT/skills/Development/Tools/IsaCheck.ts" bar <repo>/ISA.md       # atomic criteria, one row each
-bun "$ROOT/WORKOS/TOOLS/IsaLadder.ts" drift <repo>/ISA.md                # criteria still match L3
-bun "$ROOT/skills/Development/Tools/IsaCheck.ts" acceptance <repo>/ISA.md --since <run start date>   # before the report, for work the principal will see or use
+bun "$ROOT/skills/Development/Tools/IsaCheck.ts" bar <isa>       # atomic criteria, one row each
+bun "$ROOT/WORKOS/TOOLS/IsaLadder.ts" drift <isa>                # criteria still match L3
+bun "$ROOT/skills/Development/Tools/IsaCheck.ts" acceptance <isa> --since <run start date>   # before the report, for work the principal will see or use
 ```
 
 Then `Intents/Test.md` proves the result.

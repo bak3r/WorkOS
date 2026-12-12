@@ -31,10 +31,11 @@ Reads an application and its ISA and reports, criterion by criterion.
 
 ```bash
 ROOT="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
-bun "$ROOT/skills/Development/Tools/IsaCheck.ts" write-probes <repo>/ISA.md   # exit 1 = production write rows; see Safety gates
-bun "$ROOT/skills/Development/Tools/IsaCheck.ts" bar <repo>/ISA.md
-bun "$ROOT/WORKOS/TOOLS/ISAGate.ts" <repo>/ISA.md
-bun "$ROOT/skills/Development/Tools/Inventory.ts" sync <repo> <repo>/ISA.md     # exit 1 = gaps found, a result
+# <isa> is the ISA linked to this repo: $ROOT/WORKOS/MEMORY/WORK/<slug>/ISA.md
+bun "$ROOT/skills/Development/Tools/IsaCheck.ts" write-probes <isa>   # exit 1 = production write rows; see Safety gates
+bun "$ROOT/skills/Development/Tools/IsaCheck.ts" bar <isa>
+bun "$ROOT/WORKOS/TOOLS/ISAGate.ts" <isa>
+bun "$ROOT/skills/Development/Tools/Inventory.ts" sync <repo> <isa>     # exit 1 = gaps found, a result
 
 # Criteria: WorkOS has no row engine (upstream's Bunker is maintainer-private). Run each Test Strategy row's own
 # command from the ISA's folder (or the config root when the ISA says probe_cwd: config-root), cheapest first:
