@@ -197,7 +197,7 @@ function breaksIn(m: FormatMeasure, cap: number | null): string[] {
 
 /**
  * The line budget for THIS turn. Null means the principal asked for depth, so
- * the cap is lifted — their explicit call outranks the default (claim 15).
+ * the cap is lifted — their explicit call outranks the default (Constitution § The One Loop, dynamic range).
  */
 function capFor(prompt: string): number | null {
   return DEPTH_RE.test(prompt) ? null : DEFAULT_LINE_CAP;

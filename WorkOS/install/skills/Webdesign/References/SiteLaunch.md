@@ -14,6 +14,6 @@ The project ISA contains independently verifiable criteria for these outcomes be
 
 ## Installation-specific sources
 
-Use `SystemContext.ts load operations` and the operational rules it routes to. In WorkOS, `WORKOS/USER/CONFIG/OPERATIONAL_RULES.md` § Deployment owns brand and deploy requirements; `WORKOS/USER/CONFIG/OPERATIONAL_RULES.md` § Bunker registration owns the full same-motion registration checklist, including both Bunker planes, project discovery, the public-project mirror obligation, and all analytics registries. Read those sections in full. They are the single source for mutable installation details, not this skill.
+Use `SystemContext.ts load operations` and the operational rules it routes to. In WorkOS, `WORKOS/USER/CONFIG/PREFERENCES.md` § Deployment owns brand and deploy requirements; `WORKOS/USER/CONFIG/PREFERENCES.md` § Bunker registration owns the full same-motion registration checklist, including both Bunker planes, project discovery, the public-project mirror obligation, and all analytics registries. Read those sections in full. They are the single source for mutable installation details, not this skill.
 
 The build is prepared and verified before approval is requested for any action held by the existing authorization policy. A held deployment leaves live-dependent criteria open and names the exact remaining action. This intent grants no new publication, credential, or infrastructure permissions.

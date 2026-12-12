@@ -128,23 +128,23 @@ This is the one place harnesses genuinely differ. Show the exact change and get 
 
 ### 7. Wire the launch command — HOW WorkOS actually turns on (WITH PERMISSION)
 
-This is the step that makes WorkOS *load*. The constitutional layer — the response format, verification doctrine, security protocol, the whole operating contract — lives in `install/WORKOS/WORKOS_SYSTEM_PROMPT.md` and is **NOT** loaded by a plain `claude` session. It loads only when the harness is launched with that file appended to its system prompt. So installed WorkOS needs its own launch command; running vanilla `claude` gives you CLAUDE.md but **not** the constitution.
+This is the step that makes WorkOS *load*. The constitutional layer — the response format, verification doctrine, security protocol, the whole operating contract — lives in `install/WORKOS/CONSTITUTION.md` and is **NOT** loaded by a plain `claude` session. It loads only when the harness is launched with that file appended to its system prompt. So installed WorkOS needs its own launch command; running vanilla `claude` gives you CLAUDE.md but **not** the constitution.
 
-The payload ships the launcher — `install/WORKOS/TOOLS/workos.ts` — which spawns Claude with `--append-system-prompt-file <configRoot>/WORKOS/WORKOS_SYSTEM_PROMPT.md` (plus the banner and MCP-profile handling). Wire a `workos` command that calls it into your human's shell. **Show the exact line, back up the rc file first, wait for a yes.** Use the real `<configRoot>` from `DetectEnv` (e.g. `~/.claude`) — never hardcode a home path.
+The payload ships the launcher — `install/WORKOS/TOOLS/workos.ts` — which spawns Claude with `--append-system-prompt-file <configRoot>/WORKOS/CONSTITUTION.md` (plus the banner and MCP-profile handling). Wire a `workos` command that calls it into your human's shell. **Show the exact line, back up the rc file first, wait for a yes.** Use the real `<configRoot>` from `DetectEnv` (e.g. `~/.claude`) — never hardcode a home path.
 
 - **Claude Code (zsh / bash)** — append to `~/.zshrc` (or `~/.bashrc`):
   ```
-  alias workos='bun <configRoot>/WORKOS/TOOLS/workos.ts -s <configRoot>/WORKOS/WORKOS_SYSTEM_PROMPT.md'
+  alias workos='bun <configRoot>/WORKOS/TOOLS/workos.ts -s <configRoot>/WORKOS/CONSTITUTION.md'
   ```
-  fish: `alias workos "bun <configRoot>/WORKOS/TOOLS/workos.ts -s <configRoot>/WORKOS/WORKOS_SYSTEM_PROMPT.md"; funcsave workos`. After this, **`workos` launches Claude WITH the constitution**; plain `claude` stays vanilla (which is fine — the user opts in by launching `workos`).
+  fish: `alias workos "bun <configRoot>/WORKOS/TOOLS/workos.ts -s <configRoot>/WORKOS/CONSTITUTION.md"; funcsave workos`. After this, **`workos` launches Claude WITH the constitution**; plain `claude` stays vanilla (which is fine — the user opts in by launching `workos`).
 
-- **Any other harness** — use that harness's own system-prompt flag against the same file. e.g. pi: `pi --append-system-prompt <configRoot>/WORKOS/WORKOS_SYSTEM_PROMPT.md`. If a harness has no system-prompt flag, load `WORKOS_SYSTEM_PROMPT.md` through its context file (AGENTS.md / rules) as the closest equivalent, and tell your human plainly that the constitution is loading as context, not as a true system-prompt layer.
+- **Any other harness** — use that harness's own system-prompt flag against the same file. e.g. pi: `pi --append-system-prompt <configRoot>/WORKOS/CONSTITUTION.md`. If a harness has no system-prompt flag, load `CONSTITUTION.md` through its context file (AGENTS.md / rules) as the closest equivalent, and tell your human plainly that the constitution is loading as context, not as a true system-prompt layer.
 
-- **Sandbox (Docker Sandboxes / sbx)** — the sbx TUI starts plain `claude`, never the launcher. When `DetectEnv` reports `sandbox: true`, offer the opt-in import: `bun Tools/ActivateImports.ts --config-root <configRoot> --with-system-prompt` (dry-run), then add `--apply`. It activates `@WORKOS/WORKOS_SYSTEM_PROMPT.md` in `CLAUDE.md`, so every session, TUI included, gets the constitution as context (not as a true system-prompt layer). `workos` then sees the import and skips its own `--append-system-prompt-file` (`-s` naming that same file is skipped too), so it never loads twice. `--without-system-prompt` reverts.
+- **Sandbox (Docker Sandboxes / sbx)** — the sbx TUI starts plain `claude`, never the launcher. When `DetectEnv` reports `sandbox: true`, offer the opt-in import: `bun Tools/ActivateImports.ts --config-root <configRoot> --with-system-prompt` (dry-run), then add `--apply`. It activates `@WORKOS/CONSTITUTION.md` in `CLAUDE.md`, so every session, TUI included, gets the constitution as context (not as a true system-prompt layer). `workos` then sees the import and skips its own `--append-system-prompt-file` (`-s` naming that same file is skipped too), so it never loads twice. `--without-system-prompt` reverts.
 
 If your human declines the shell edit, give them the one-line launch command to run by hand so the constitution still loads:
 ```
-bun <configRoot>/WORKOS/TOOLS/workos.ts -s <configRoot>/WORKOS/WORKOS_SYSTEM_PROMPT.md
+bun <configRoot>/WORKOS/TOOLS/workos.ts -s <configRoot>/WORKOS/CONSTITUTION.md
 ```
 
 ### 8. Choose the components — install all, or pick a subset (WITH PERMISSION)
@@ -222,5 +222,5 @@ Full-doctrine features additionally depend on the external tools in step 8.5 (a 
 - **Additive for everything that isn't WorkOS's.** Never write into, overwrite or delete a file or dir the developer authored or edited (Inventory `user`, `lifeos-edited`, `collision`) — those are kept and reported. The one replacement is an untouched LifeOS copy (`lifeos-copy`), and only through Adopt, which moves it into the backup first. Every mutation goes through the install ledger (backup + manifest line), so Rollback can undo it. Settings merges only add absent keys and union permission lists; `CLAUDE.md` only ever gains a marked block.
 - **Permission before every mutation.** Show the exact change (the tools' dry runs print it); the tools back up `settings.json`, `CLAUDE.md` and anything else they modify into `.workos-backup/<run>/`; wait for a yes. One documented exception: the `install.sh` bootstrap, by invocation, appends capture rules to the config-root `.gitignore` — running the bootstrap is the consent for that one bounded setup mutation. It never edits shell rc files or other systems' aliases. AI-led setup steps after the bootstrap always ask.
 - **Never write a harness's config that it won't read.** Honest degrade beats an inert install.
-- **The launch command loads the constitution — don't skip it.** A plain `claude` session gets CLAUDE.md but not `WORKOS_SYSTEM_PROMPT.md`. The `workos` command (step 7), or the harness's system-prompt flag, is what turns the operating contract on. Wire it, or the install is missing its whole constitutional layer.
+- **The launch command loads the constitution — don't skip it.** A plain `claude` session gets CLAUDE.md but not `CONSTITUTION.md`. The `workos` command (step 7), or the harness's system-prompt flag, is what turns the operating contract on. Wire it, or the install is missing its whole constitutional layer.
 - **Refuse to run inside the WorkOS source repo** (detected via the `skills/_WORKOS` dev-tree marker under the config root). Never mutate a maintainer's live system.

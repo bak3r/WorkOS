@@ -4,7 +4,7 @@
  * after a change to a behaviour-defining file, and records a notice on regression.
  *
  * Spawned DETACHED by hooks/ConfigEvalFire.hook.ts when a Write/Edit lands on a
- * sentinel file (system prompt, DA/principal identity, CLAUDE.md, OPERATIONAL_RULES,
+ * sentinel file (system prompt, DA/principal identity, CLAUDE.md, PREFERENCES,
  * a hook). Never runs inline in a session — the hook returns immediately.
  *
  * Billing: routes through the Assay runner, which uses Inference.ts (subscription or Bedrock).

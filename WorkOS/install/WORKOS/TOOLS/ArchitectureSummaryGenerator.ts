@@ -80,7 +80,7 @@ function detectAlgorithmVersion(): string {
  *  the marker BumpSystemPromptVersion.ts owns (a versioning component line). Scoped to the
  *  leading `---` block so a `version:` in the body can't match. */
 function detectSystemPromptVersion(): string {
-  const spPath = path.join(WORKOS_DIR, "WORKOS_SYSTEM_PROMPT.md");
+  const spPath = path.join(WORKOS_DIR, "CONSTITUTION.md");
   if (!fs.existsSync(spPath)) return "unknown";
   const lines = fs.readFileSync(spPath, "utf-8").split("\n");
   if (lines[0]?.trim() !== "---") return "unknown";
@@ -239,7 +239,7 @@ function generate(): string {
     "WorkOS — a **work operating system** — is the AI harness that moves your work from its current state to its ideal state: an intent engineering platform that captures what you are trying to achieve in your role and conveys that intent to your AI on every task, then verifies the output against it.",
     "Everything below is the machinery of that one loop: Current State → Ideal State via verifiable iteration (ISC). Canonical thesis: `WORKOS/DOCUMENTATION/WorkOs/WorkOsThesis.md`.",
     "",
-    `**Current versions:** WorkOS ${paiVersion} | Algorithm v${algorithmVersion} | System Prompt v${systemPromptVersion} | Cortex (Memory) v${memoryVersion}`,
+    `**Current versions:** WorkOS ${paiVersion} | Algorithm v${algorithmVersion} | Constitution v${systemPromptVersion} | Cortex (Memory) v${memoryVersion}`,
     "",
     "Doc routing lives in CLAUDE.md; founding principles + full section map in the master doc.",
     "",
@@ -247,7 +247,7 @@ function generate(): string {
     "## Cross-References",
     "",
     "- Full architecture: `WORKOS/DOCUMENTATION/WorkosSystemArchitecture.md`",
-    `- Algorithm spec: \`WORKOS/ALGORITHM/v${algorithmVersion}.md\``,
+    `- Algorithm: \`WORKOS/CONSTITUTION.md\` § The Algorithm and § A run is complete when (version record \`WORKOS/ALGORITHM/v${algorithmVersion}.md\`)`,
     "- ISA format: `WORKOS/DOCUMENTATION/ISA/ISAFormat.md`",
     "- Config system: `WORKOS/DOCUMENTATION/Config/ConfigSystem.md`",
     "",

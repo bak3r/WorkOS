@@ -28,7 +28,7 @@ Every model call is a data-egress surface. In this work fork there is exactly **
 
 **CONFIDENTIAL** — employer-internal and principal work context: employer source code and architecture, internal infrastructure and hostnames, security findings, incident details, TELOS work goals, hot-layer + relationship memory, People/Companies notes. **Default for all of `WORKOS/USER/**`** except RESTRICTED sub-globs and named PUBLIC demotes.
 
-**INTERNAL** — private but not sensitive: ISAs without customer data, work notes, plans, non-secret config, WorkOS system internals. Paths: `WORKOS/MEMORY/**`, `skills/**`, `WORKOS/USER/CONFIG/**` (minus CREDENTIALS), `CLAUDE.md`, `WORKOS/WORKOS_SYSTEM_PROMPT.md`.
+**INTERNAL** — private but not sensitive: ISAs without customer data, work notes, plans, non-secret config, WorkOS system internals. Paths: `WORKOS/MEMORY/**`, `skills/**`, `WORKOS/USER/CONFIG/**` (minus CREDENTIALS), `CLAUDE.md`, `WORKOS/CONSTITUTION.md`.
 
 **PUBLIC** — already published: public documentation, open-source library docs, public package metadata.
 

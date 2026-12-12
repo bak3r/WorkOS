@@ -5,8 +5,8 @@ import { createHash } from 'node:crypto';
 import { extractSection, markdownHeadings, searchSections } from './ContextLoad';
 
 export const CORE_SOURCES: Record<string,string> = {
-  router:'CLAUDE.md', constitution:'WORKOS/WORKOS_SYSTEM_PROMPT.md',
-  operations:'WORKOS/USER/CONFIG/OPERATIONAL_RULES.md',
+  router:'CLAUDE.md', constitution:'WORKOS/CONSTITUTION.md',
+  operations:'WORKOS/USER/CONFIG/PREFERENCES.md',
   algorithm:'WORKOS/ALGORITHM/LATEST',
   'algorithm-reference':'WORKOS/ALGORITHM/AlgorithmReference.md',
   projects:'WORKOS/USER/PROJECTS.md', telos:'WORKOS/USER/TELOS/PRINCIPAL_TELOS.md',

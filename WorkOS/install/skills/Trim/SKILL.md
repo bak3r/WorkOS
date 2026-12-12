@@ -7,7 +7,7 @@ evals:
 metadata:
   short-description: "Reduce oversized always-on context through approved merges and relocations while preserving directives. Excludes code refactoring and media trimming."
 version: 1.1.3
-description: Shrinks an always-on WorkOS context file through a human-gated pass: deterministic GC of stale entries, then semantic merges and relocations, never dropping a directive. USE WHEN /trim, trim the context, trim OPERATIONAL_RULES, this file is too big, reduce a doctrine file, prune an always-loaded file, fold the proposal inbox, shrink CLAUDE.md or DA_IDENTITY. NOT FOR code refactoring, trimming audio or video media (AudioEditor for audio), removing AI patterns from prose.
+description: Shrinks an always-on WorkOS context file through a human-gated pass: deterministic GC of stale entries, then semantic merges and relocations, never dropping a directive. USE WHEN /trim, trim the context, trim PREFERENCES, this file is too big, reduce a doctrine file, prune an always-loaded file, fold the proposal inbox, shrink CLAUDE.md or DA_IDENTITY. NOT FOR code refactoring, trimming audio or video media (AudioEditor for audio), removing AI patterns from prose.
 ---
 
 # Trim
@@ -24,13 +24,13 @@ Shrink an always-on context file that has gotten too big. `/trim <file>` walks t
 
 | Intent | Trigger | File |
 |--------|---------|------|
-| **Trim** | `/trim <file>`, "trim OPERATIONAL_RULES", "this file is too big", "reduce a doctrine file", "fold the proposal inbox" | `Intents/Trim.md` |
+| **Trim** | `/trim <file>`, "trim PREFERENCES", "this file is too big", "reduce a doctrine file", "fold the proposal inbox" | `Intents/Trim.md` |
 
 ## Data & Config
 
 Trim needs no Config.md. Everything it reads and writes is named here, with paths relative to the install root (`CLAUDE_CONFIG_DIR`, default `~/.claude`).
 
-- The always-on set it measures and edits: the system prompt `WORKOS/WORKOS_SYSTEM_PROMPT.md`, `CLAUDE.md`, every `@`-import listed at the top of `CLAUDE.md` (the identity and operational-rules files under `WORKOS/USER/`), and the hook-injected memory files `WORKOS/USER/PRINCIPAL/PRINCIPAL_MEMORY.md` and `WORKOS/USER/DIGITAL_ASSISTANT/DA_MEMORY.md`. The set is read from `CLAUDE.md` each run, never hardcoded.
+- The always-on set it measures and edits: the system prompt `WORKOS/CONSTITUTION.md`, `CLAUDE.md`, every `@`-import listed at the top of `CLAUDE.md` (the identity and operational-rules files under `WORKOS/USER/`), and the hook-injected memory files `WORKOS/USER/PRINCIPAL/PRINCIPAL_MEMORY.md` and `WORKOS/USER/DIGITAL_ASSISTANT/DA_MEMORY.md`. The set is read from `CLAUDE.md` each run, never hardcoded.
 - The two commit repos: files under `WORKOS/USER/**` commit to the private USER_DATA repo at `~/.config/WORKOS/USER` (the target of the `WORKOS/USER` symlink); every other file commits to the install-root repo `~/.claude` on `main`.
 
 ## Gotchas
@@ -42,9 +42,9 @@ Trim needs no Config.md. Everything it reads and writes is named here, with path
 ## Examples
 
 ```
-User: "/trim OPERATIONAL_RULES"
+User: "/trim PREFERENCES"
 → Trim intent
-→ OPERATIONAL_RULES 40,456 → 28,043 B (−31%). ProposalGC found 0 removable; the human picked
+→ PREFERENCES 40,456 → 28,043 B (−31%). ProposalGC found 0 removable; the human picked
   folding the 40-entry proposal tail and relocating skill-scoped directives to a reference;
   committed alone to USER_DATA.
 

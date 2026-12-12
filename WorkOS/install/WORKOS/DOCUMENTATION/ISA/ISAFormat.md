@@ -652,7 +652,7 @@ role: replicate — elevenreader.io          # comparator contract line (when an
 | id | provenance | derivation | evidence | disposition | rationale |
 |----|------------|------------|----------|-------------|-----------|
 | C-1 | exemplar-observed | observed | https://elevenreader.io (fetched) | ISC-12 | core playback surface |
-| C-2 | corpus-preference | entailed | OPERATIONAL_RULES § Deployment | ISC-31 | brand assets standing rule |
+| C-2 | corpus-preference | entailed | PREFERENCES § Deployment | ISC-31 | brand assets standing rule |
 | C-3 | category-standard | hypothesized | model-prior | fog | accessibility pass, no probe yet |
 | C-4 | exemplar-observed | observed | https://elevenreader.io (model-prior) | oos | cloud sync — beyond local-first vision |
 ```
@@ -676,7 +676,7 @@ role: replicate — elevenreader.io          # comparator contract line (when an
 
 ISAGate hard-fails a section without a manifest, a tally that disagrees with the manifest's counts, and malformed manifest rows; at close it hard-fails a URL-bearing stated goal with no manifest-plus-role (escape hatch: a Decisions row mentioning `exemplar` recording why no mining was owed). All checks are syntactic/referential — judgment about enumeration truthfulness stays with CheckCompleteness and second looks. Applies to ISAs created on/after 2026-08-17 only; the archive is never retro-gated. Both artifacts are omitted entirely on trivial work and on work with nothing to extract — the section is a capacity, not ceremony.
 
-### The changelog is git; evidence collapses on close (convention, Algorithm v8.7.1 criterion 12)
+### The changelog is git; evidence collapses on close (convention, Constitution § Run contracts)
 
 **The ISA carries NO in-document changelog section.** `git log -- <isa-path>` is the authoritative change record and commit messages are its entries, so the design doc never rots into a growing log. What the ISA keeps is the **living surface**: `## Decisions` (including dead ends) and the conjecture/refuted-by/learned/criterion-now learning trail (`## Learning` — the section formerly mislabeled `## Changelog`; renamed here to remove the changelog identity, position and four-piece C/R/L format unchanged). The learning trail is written only when understanding actually changed — it is durable understanding, not a per-change record.
 
@@ -1103,7 +1103,7 @@ Include dead ends — failed approaches prevent future sessions from re-explorin
 
 One-line provenance stub for each criterion. Written during VERIFY phase.
 
-**Evidence collapses on close (Algorithm v8.7.1 criterion 12).** When a criterion goes `[x]`, its entry here is reduced to a single-line pointer at the proof — a commit hash, test name, or probe ref — never a retained paragraph. The proof lives in git and CI; the ISA only points at it. Keep each line to one probe reference:
+**Evidence collapses on close (Constitution § Run contracts).** When a criterion goes `[x]`, its entry here is reduced to a single-line pointer at the proof — a commit hash, test name, or probe ref — never a retained paragraph. The proof lives in git and CI; the ISA only points at it. Keep each line to one probe reference:
 
 <!-- isa-example fragment -->
 ```markdown

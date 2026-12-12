@@ -6,7 +6,7 @@
  * Scope: completion of a major piece of work, not every sub-task — the nudge layer already
  * covers mid-run staleness (AlgorithmNudge stale-isa). This gate has teeth exactly once, at
  * the close: a completion claim on a run whose ISA the work has outrun gets ONE block
- * instructing the fold-in (Algorithm claims 12-14).
+ * instructing the fold-in (Algorithm criterion 14).
  *
  * BLOCK iff ALL hold; any failure ⇒ PASS (default pass, fail-open):
  *   1. not a stop-hook recovery pass (loop guard)
@@ -160,7 +160,7 @@ export async function run(input: HookInput): Promise<object | null> {
   obs({ decision: "block", slug: active.slug, unit, stale });
   return {
     decision: "block",
-    reason: `ISA CLOSE GAP [ISACloseGate]. You declared work complete ("${unit}") on the run '${active.slug}', but its ISA hasn't been edited in ${stale} tool calls and wasn't updated this turn. At the close of a major piece of work the ISA must reflect it (Algorithm claims 12-14): close finished claims with one-line evidence stubs, record decisions and learnings, and update \`phase:\`/\`progress:\` if they changed. Update ${active.session.isa || "the run's ISA"} now, then restate — or state explicitly why no ISA delta is needed. This gate fires once per run.`,
+    reason: `ISA CLOSE GAP [ISACloseGate]. You declared work complete ("${unit}") on the run '${active.slug}', but its ISA hasn't been edited in ${stale} tool calls and wasn't updated this turn. At the close of a major piece of work the ISA must reflect it (Algorithm criterion 14): close finished claims with one-line evidence stubs, record decisions and learnings, and update \`phase:\`/\`progress:\` if they changed. Update ${active.session.isa || "the run's ISA"} now, then restate — or state explicitly why no ISA delta is needed. This gate fires once per run.`,
   };
 }
 

@@ -68,7 +68,7 @@ const MIGRATIONS: Migration[] = [
   },
   {
     id: "m-002",
-    name: "Phase C — CLAUDE.md @-imports the five identity files directly + OPERATIONAL_RULES.md present",
+    name: "Phase C — CLAUDE.md @-imports the five identity files directly + PREFERENCES.md present",
     detectOnly: true,
     isApplied: ({ claudeRoot }) => {
       const claudeMd = join(claudeRoot, "CLAUDE.md");
@@ -79,10 +79,10 @@ const MIGRATIONS: Migration[] = [
         "@WORKOS/USER/PRINCIPAL/PRINCIPAL_IDENTITY.md",
         "@WORKOS/USER/DIGITAL_ASSISTANT/DA_IDENTITY.md",
         "@WORKOS/USER/PROJECTS.md",
-        "@WORKOS/USER/CONFIG/OPERATIONAL_RULES.md",
+        "@WORKOS/USER/CONFIG/PREFERENCES.md",
       ];
       const allImportsPresent = requiredImports.every((imp) => content.includes(imp));
-      const opRulesPresent = existsSync(join(claudeRoot, "WORKOS/USER/CONFIG/OPERATIONAL_RULES.md"));
+      const opRulesPresent = existsSync(join(claudeRoot, "WORKOS/USER/CONFIG/PREFERENCES.md"));
       return allImportsPresent && opRulesPresent;
     },
     apply: () => {

@@ -34,7 +34,7 @@ One intent ships. Mutation testing, complexity scoring, duplication scanning, an
 - **Testing Doctrine Rule #12** — names fast-check as the property-testing primitive (`WORKOS/DOCUMENTATION/Testing/TestingDoctrine.md`).
 - **ISA format** — the `bun-property` ISC type with `property | generator | runs` columns (`WORKOS/DOCUMENTATION/ISA/ISAFormat.md` § ISC Type Vocabulary). A `bun-property` row is a first-class assert: it counts toward every-ISC-an-assert coverage (H8) and `bunker test` runs it like any deterministic row.
 - **Algorithm** — hardening is elected during verification when a run's criteria warrant property depth; spend is discovered from the work.
-- **System prompt** — Verification Is the Mechanism section at top (`WORKOS/WORKOS_SYSTEM_PROMPT.md`).
+- **System prompt** — Verification Is the Mechanism section at top (`WORKOS/CONSTITUTION.md`).
 > The Bunker CLI is maintainer-private and not in the public release; run code rows with `bun test ./<path>` and suite rows with `bun skills/Assay/Tools/EvalRunner.ts`.
 
 ## Gotchas

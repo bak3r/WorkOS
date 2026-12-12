@@ -22,6 +22,7 @@ import { join } from "node:path";
 import { homedir } from "node:os";
 import { copyMissing, detectDevTree } from "./InstallEngine";
 import { Ledger } from "./lib/ledger";
+import { carryPreferences } from "./lib/preferences-rename";
 
 // Normalize env path vars that Claude Code injects without shell expansion (WorkOS#1404)
 for (const k of ["WORKOS_DIR", "WORKOS_CONFIG_DIR", "PROJECTS_DIR"]) {
@@ -57,14 +58,18 @@ function main(): void {
 
   if (!apply) {
     // Dry-run: count what WOULD copy by diffing against a non-existent target view.
-    console.log(JSON.stringify({ ok: true, dryRun: true, from: templateUser, to: dataUser, note: "re-run with --apply to copy missing template files" }, null, 2));
+    const preferences = carryPreferences(dataUser, templateUser, null, false);
+    console.log(JSON.stringify({ ok: true, dryRun: true, from: templateUser, to: dataUser, preferences, note: "re-run with --apply to copy missing template files" }, null, 2));
     process.exit(0);
   }
 
   // The data home lives outside the config root; the ledger records it (absolute path) so
   // Rollback can remove a scaffold this run created (only with --remove-user-data; it is kept by default).
-  const { copied, failures } = copyMissing(templateUser, dataUser, new Ledger(configRoot, "ScaffoldUser"));
-  console.log(JSON.stringify({ ok: failures.length === 0, written: true, from: templateUser, to: dataUser, copied, failures }, null, 2));
+  const ledger = new Ledger(configRoot, "ScaffoldUser");
+  // Before copyMissing, so a 2.0.x rules file becomes PREFERENCES.md instead of sitting beside a blank one.
+  const preferences = carryPreferences(dataUser, templateUser, ledger, true);
+  const { copied, failures } = copyMissing(templateUser, dataUser, ledger);
+  console.log(JSON.stringify({ ok: failures.length === 0, written: true, from: templateUser, to: dataUser, preferences, copied, failures }, null, 2));
   process.exit(failures.length === 0 ? 0 : 1);
 }
 

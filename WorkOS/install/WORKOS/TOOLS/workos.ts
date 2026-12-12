@@ -115,24 +115,24 @@ function requireClaudeCli() {
   if (Bun.which("claude")) return;
   console.error("❌ Claude Code CLI not found on PATH — `workos` wraps the `claude` binary.");
   console.error("   Either install Claude Code (https://claude.com/claude-code), or launch your");
-  console.error("   own harness with its system-prompt flag pointed at WORKOS/WORKOS_SYSTEM_PROMPT.md");
+  console.error("   own harness with its system-prompt flag pointed at WORKOS/CONSTITUTION.md");
   console.error("   (see INSTALL.md step 7 for the non-Claude-Code launch shape).");
   process.exit(1);
 }
 
 // The constitution reaches Claude by exactly one route. Launcher route: append
-// WORKOS_SYSTEM_PROMPT.md via --append-system-prompt-file. Sandbox route: the
+// CONSTITUTION.md via --append-system-prompt-file. Sandbox route: the
 // config-root CLAUDE.md @-imports it (ActivateImports.ts --with-system-prompt),
 // because the sbx TUI starts plain `claude`; appending it as well would load it
 // twice. -s naming that same file (the alias Setup wires) is skipped too; -s
 // naming any OTHER file is always appended.
-const SYSTEM_PROMPT_FILE = join(CLAUDE_DIR, "WORKOS", "WORKOS_SYSTEM_PROMPT.md");
+const SYSTEM_PROMPT_FILE = join(CLAUDE_DIR, "WORKOS", "CONSTITUTION.md");
 
 function claudeMdImportsSystemPrompt(): boolean {
   try {
     return readFileSync(join(CLAUDE_DIR, "CLAUDE.md"), "utf-8")
       .split("\n")
-      .some((l) => l.trim() === "@WORKOS/WORKOS_SYSTEM_PROMPT.md");
+      .some((l) => l.trim() === "@WORKOS/CONSTITUTION.md");
   } catch {
     return false;
   }
@@ -146,7 +146,7 @@ function samePath(a: string, b: string): boolean {
 function systemPromptArgs(explicit?: string): string[] {
   const file = explicit ?? SYSTEM_PROMPT_FILE;
   if (samePath(file, SYSTEM_PROMPT_FILE) && claudeMdImportsSystemPrompt()) {
-    console.error("ℹ️  CLAUDE.md imports WORKOS_SYSTEM_PROMPT.md — not appending it again.");
+    console.error("ℹ️  CLAUDE.md imports CONSTITUTION.md — not appending it again.");
     return [];
   }
   return existsSync(file) ? ["--append-system-prompt-file", file] : [];
@@ -541,7 +541,7 @@ USAGE:
   workos -m bd,ap          Launch with multiple MCPs
   workos -r, --resume [id]  Resume a session (interactive picker, or a specific session ID)
   workos -s, --system-prompt <file>  Append this file as the system prompt (default:
-                           WORKOS_SYSTEM_PROMPT.md). When CLAUDE.md @-imports that file
+                           CONSTITUTION.md). When CLAUDE.md @-imports that file
                            (sandbox route) it is not appended again, even via -s;
                            -s naming any other file is always appended
   workos -l, --local       Stay in current directory (don't cd to ~/.claude)

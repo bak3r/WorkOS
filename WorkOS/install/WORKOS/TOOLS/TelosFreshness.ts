@@ -49,7 +49,7 @@ const TELOS_PATH = join(WORKOS_DIR, "USER", "TELOS", "TELOS.md");
 const DA_IDENTITY_PATH = join(WORKOS_DIR, "USER", "DIGITAL_ASSISTANT", "DA_IDENTITY.md");
 const PRINCIPAL_IDENTITY_PATH = join(WORKOS_DIR, "USER", "PRINCIPAL", "PRINCIPAL_IDENTITY.md");
 const PROJECTS_PATH = join(WORKOS_DIR, "USER", "PROJECTS.md");
-const WORKOS_SYSTEM_PROMPT_PATH = join(WORKOS_DIR, "WORKOS_SYSTEM_PROMPT.md");
+const CONSTITUTION_PATH = join(WORKOS_DIR, "CONSTITUTION.md");
 const PRINCIPAL_TELOS_PATH = join(WORKOS_DIR, "USER", "TELOS", "PRINCIPAL_TELOS.md");
 const ARCHITECTURE_SUMMARY_PATH = join(WORKOS_DIR, "DOCUMENTATION", "ARCHITECTURE_SUMMARY.md");
 const WORKOS_ARCHITECTURE_PATH = join(WORKOS_DIR, "DOCUMENTATION", "WorkosSystemArchitecture.md");
@@ -157,7 +157,7 @@ export const CONTEXT_FRESHNESS_REGISTRY: ContextFile[] = [
   { slug: "da_identity", path: DA_IDENTITY_PATH, threshold_days: 180, is_auto_generated: false },
   { slug: "principal_identity", path: PRINCIPAL_IDENTITY_PATH, threshold_days: 90, is_auto_generated: false },
   { slug: "projects", path: PROJECTS_PATH, threshold_days: 30, is_auto_generated: false },
-  { slug: "workos_system_prompt", path: WORKOS_SYSTEM_PROMPT_PATH, threshold_days: 90, is_auto_generated: false },
+  { slug: "workos_system_prompt", path: CONSTITUTION_PATH, threshold_days: 90, is_auto_generated: false },
   { slug: "principal_telos", path: PRINCIPAL_TELOS_PATH, threshold_days: 30, derived_from: TELOS_PATH, is_auto_generated: true },
   { slug: "architecture_summary", path: ARCHITECTURE_SUMMARY_PATH, threshold_days: 30, derived_from: WORKOS_ARCHITECTURE_PATH, is_auto_generated: true },
   { slug: "workos_system_architecture", path: WORKOS_SYSTEM_ARCHITECTURE_PATH, threshold_days: 90, is_auto_generated: false },

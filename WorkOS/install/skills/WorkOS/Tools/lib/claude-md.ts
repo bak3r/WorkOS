@@ -19,7 +19,21 @@
 
 export const BLOCK_BEGIN = "<!-- WORKOS:BEGIN -->";
 export const BLOCK_END = "<!-- WORKOS:END -->";
-export const SYSTEM_PROMPT_LINE = "@WORKOS/WORKOS_SYSTEM_PROMPT.md";
+export const SYSTEM_PROMPT_LINE = "@WORKOS/CONSTITUTION.md";
+
+/**
+ * Import lines an earlier WorkOS shipped under another name (2.0.x), mapped to today's.
+ * An existing CLAUDE.md is read through this map, so an import that was on stays on
+ * after the 2.1.0 renames (WORKOS_SYSTEM_PROMPT.md → CONSTITUTION.md,
+ * OPERATIONAL_RULES.md → PREFERENCES.md).
+ */
+export const LEGACY_IMPORTS: Readonly<Record<string, string>> = {
+  "@WORKOS/WORKOS_SYSTEM_PROMPT.md": SYSTEM_PROMPT_LINE,
+  "@WORKOS/USER/CONFIG/OPERATIONAL_RULES.md": "@WORKOS/USER/CONFIG/PREFERENCES.md",
+};
+
+/** An import line under its current name. */
+export const currentImport = (line: string): string => LEGACY_IMPORTS[line] ?? line;
 
 const DORMANT = /^\s*#\s+(@[\w./-]+)\s*$|^\s*<!--\s*(@[\w./-]+)\s*-->\s*$/;
 
@@ -45,7 +59,7 @@ export function blockState(inner: string): BlockState {
   const active = new Set<string>();
   let systemPrompt = false;
   for (const l of inner.split("\n")) {
-    const t = l.trim();
+    const t = currentImport(l.trim());
     if (t === SYSTEM_PROMPT_LINE) systemPrompt = true;
     else if (/^@[\w./-]+$/.test(t)) active.add(t);
   }

@@ -41,11 +41,11 @@ const TAIL_SURFACES: Array<{ tail: string; tier: SurfaceTier; label: string }> =
   { tail: "USER/PRINCIPAL/WRITINGSTYLE.md", tier: "identity", label: "WRITINGSTYLE" },
   { tail: "USER/DIGITAL_ASSISTANT/DA_IDENTITY.md", tier: "identity", label: "DA_IDENTITY" },
   { tail: "USER/DIGITAL_ASSISTANT/DA_MEMORY.md", tier: "identity", label: "DA_MEMORY" },
-  { tail: "USER/CONFIG/OPERATIONAL_RULES.md", tier: "identity", label: "OPERATIONAL_RULES" },
+  { tail: "USER/CONFIG/PREFERENCES.md", tier: "identity", label: "PREFERENCES" },
   { tail: "USER/TELOS/TELOS.md", tier: "identity", label: "TELOS" },
   { tail: "USER/PROJECTS.md", tier: "identity", label: "PROJECTS" },
   { tail: "USER/CONTACTS.md", tier: "identity", label: "CONTACTS" },
-  { tail: "WORKOS/WORKOS_SYSTEM_PROMPT.md", tier: "doctrine", label: "SYSTEM_PROMPT" },
+  { tail: "WORKOS/CONSTITUTION.md", tier: "doctrine", label: "SYSTEM_PROMPT" },
 ];
 
 const basename = (p: string): string => p.split("/").pop() ?? p;

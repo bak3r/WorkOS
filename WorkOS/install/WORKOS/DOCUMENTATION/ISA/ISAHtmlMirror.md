@@ -179,4 +179,4 @@ Before the `complete` transition the mirror never fires; after it, the sibling s
 
 - `WORKOS/DOCUMENTATION/ISA/ISASystem.md` — twenty-one-section body, five identities, three-guardrail taxonomy
 - `WORKOS/DOCUMENTATION/ISA/ISAFormat.md` — file-shape contract (frontmatter spec, locked section order)
-- `WORKOS/ALGORITHM/v8.45.0.md` — the algorithm that produces ISAs, phase progression source
+- `WORKOS/ALGORITHM/v10.1.0.md` — the algorithm that produces ISAs, phase progression source

@@ -39,6 +39,6 @@ export const sections: readonly Section[] = [
   { id: "version", inputs: ["ALGORITHM/LATEST", "stdin.model", "density", "WORKOS_STATUSLINE_FULL"], ttl: 0, render: renderVersion },
   { id: "ladder", inputs: ["stdin.model", "TOOLS/models.ts", "model-labels.txt", "model-mix-<session>.txt"], ttl: 20, render: renderLadder },
   { id: "rule", inputs: ["geometry", "stdin.model", "TOOLS/models.ts", "model-labels.txt", "model-mix-<session>.txt"], ttl: 0, render: renderRule },
-  { id: "context", inputs: ["stdin.context_window", "startup-estimate-<session>.sh", "model-mix-<session>.txt", "model-labels.txt", "ctx-sizes.txt", "CLAUDE.md", "WORKOS_SYSTEM_PROMPT.md", "skills-size-<session>.sh", "listing-size-<session>.sh", "listing-size-last.sh", "transcript", "geometry"], ttl: "session", render: renderContext },
+  { id: "context", inputs: ["stdin.context_window", "startup-estimate-<session>.sh", "model-mix-<session>.txt", "model-labels.txt", "ctx-sizes.txt", "CLAUDE.md", "CONSTITUTION.md", "skills-size-<session>.sh", "listing-size-<session>.sh", "listing-size-last.sh", "transcript", "geometry"], ttl: "session", render: renderContext },
   { id: "account", inputs: ["env.CLAUDE_CODE_USE_BEDROCK", "env.AWS_REGION", "~/.claude.json"], ttl: 0, render: renderAccount },
 ];

@@ -120,7 +120,7 @@ function watchedSourceFiles(): string[] {
     ...existingFile(sourcePath("CONTACTS.md")),
     ...existingFile(sourcePath("PROJECTS.md")),
     ...existingFile(sourcePath("DEFINITIONS.md")),
-    ...existingFile(sourcePath("CONFIG", "OPERATIONAL_RULES.md")),
+    ...existingFile(sourcePath("CONFIG", "PREFERENCES.md")),
   ];
 
   const unique = new Set<string>();

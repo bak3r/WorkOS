@@ -23,18 +23,18 @@ The opening state reads `<file> — <bytes>` plus per-section byte counts; an au
 Each ranked candidate is one of three moves, in decreasing safety:
 
 - **RELOCATE** (safest): rarely-referenced detail (long mechanism explanations, enumerations, examples) → an on-demand reference doc, leaving a one-line stub + pointer. Nothing is lost; it just stops loading every turn. The destination follows the system/user boundary:
-  - USER files (`WORKOS/USER/**`) relocate to the USER side: OPERATIONAL_RULES to the same-named section of `WORKOS/USER/CONFIG/OPERATIONAL_RULES.md`, other USER files to their existing reference file (for example DA_IDENTITY's `REFERENCE/`) or `WORKOS/USER/DOCUMENTATION/`.
+  - USER files (`WORKOS/USER/**`) relocate to the USER side: PREFERENCES to the same-named section of `WORKOS/USER/CONFIG/PREFERENCES.md`, other USER files to their existing reference file (for example DA_IDENTITY's `REFERENCE/`) or `WORKOS/USER/DOCUMENTATION/`.
   - System files (system prompt, CLAUDE.md) relocate to `WORKOS/DOCUMENTATION/…`, concept only, as the ISA hierarchy did → `WORKOS/DOCUMENTATION/ISA/ISAHierarchy.md`.
 - **TIGHTEN**: a verbose multi-sentence rule → one plain-language sentence carrying the same directive. Cut throat-clearing, dated war-story prose, and intensifier-only restatements, never the instruction itself.
 - **MERGE**: two or more rules that say overlapping things in different words → one rule that carries every distinct directive from all of them.
 
-The report's lead line has the shape `OPERATIONAL_RULES 40,456 → 28,043 B (−31%)`.
+The report's lead line has the shape `PREFERENCES 40,456 → 28,043 B (−31%)`.
 
 ## Inputs
 
 The always-on set is defined in SKILL.md § Data & Config.
 
-- Arg given (`/trim OPERATIONAL_RULES`): match it against that set by basename.
+- Arg given (`/trim PREFERENCES`): match it against that set by basename.
 - No arg: `wc -c` the whole set and take the largest.
 
 ## Safety gates
@@ -83,7 +83,7 @@ Output is one JSON line; flags and exit codes are in `Tools/Coverage.help.md`.
 Commit only the trimmed file and any reference a relocate wrote, each in its own repo:
 
 ```bash
-# USER files (WORKOS/USER/**: OPERATIONAL_RULES, PROJECTS, PRINCIPAL_IDENTITY, DA_IDENTITY)
+# USER files (WORKOS/USER/**: PREFERENCES, PROJECTS, PRINCIPAL_IDENTITY, DA_IDENTITY)
 git -C ~/.config/WORKOS/USER diff -- <relpath>   # must show only this run's edits
 git -C ~/.config/WORKOS/USER commit -q -m "trim: <file> <oldpct>%→<newpct>% (<what>)" -- <relpath>
 # System files (system prompt, CLAUDE.md, ALGORITHM, skills)

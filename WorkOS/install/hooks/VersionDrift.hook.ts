@@ -34,7 +34,7 @@ const NAG_INTERVAL_MIN = 60;
 // ClassifyChange.ts that once mirrored this list does not ship in this tree.
 const CORE_PATHS = [
   "hooks/", "WORKOS/ALGORITHM/", "skills/", "settings.json", "CLAUDE.md",
-  "WORKOS/WORKOS_SYSTEM_PROMPT.md", "WORKOS/TOOLS/", "agents/", "commands/",
+  "WORKOS/CONSTITUTION.md", "WORKOS/TOOLS/", "agents/", "commands/",
   "WORKOS/ATLAS/", "test/", "WORKOS/DOCUMENTATION/",
 ];
 

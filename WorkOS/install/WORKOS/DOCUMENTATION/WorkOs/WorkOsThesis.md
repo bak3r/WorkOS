@@ -93,7 +93,7 @@ flowchart LR
 | Related system doc | What it covers |
 |--------------------|----------------|
 | `WORKOS/DOCUMENTATION/WorkosSystemArchitecture.md` | Master architecture — subsystems, pipelines, instruction hierarchy |
-| `WORKOS/WORKOS_SYSTEM_PROMPT.md` | Constitutional rules — what the DA must always do |
+| `WORKOS/CONSTITUTION.md` | Constitutional rules — what the DA must always do |
 | `WORKOS/DOCUMENTATION/Algorithm/AlgorithmSystem.md` | The Algorithm — the loop applied to every task |
 | `WORKOS/USER/TELOS/` | Work goals, mission, strategies — the ideal-state input |
 

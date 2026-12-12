@@ -132,7 +132,7 @@ export async function run(input: HookInput): Promise<object | null> {
       reason:
         `ISA FOLD GAP [ISAFoldGate/D-50]. This turn changed live state (${mutations.length} prod-mutating call(s): ${sample}) ` +
         `on the run '${active.slug}', but its ISA was not touched and the reply does not address ISA state. ` +
-        `A fact that changes a claim goes into the claim, same turn (D-50; Algorithm claims 12-14). ` +
+        `A fact that changes a claim goes into the claim, same turn (D-50; Algorithm criterion 14). ` +
         `Fold the new state into ${active.session.isa || "the run's ISA"} now (evidence stubs on affected claims, ` +
         `progress/phase if changed), then restate — or state explicitly why no ISA delta is needed.`,
     };

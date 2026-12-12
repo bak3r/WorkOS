@@ -63,7 +63,7 @@ export const DA_IDENTITY_PATH = pathJoin(WORKOS_DIR, "USER", "DIGITAL_ASSISTANT"
 export const WRITINGSTYLE_PATH = pathJoin(WORKOS_DIR, "USER", "PRINCIPAL", "WRITINGSTYLE.md");
 export const RESUME_PATH = pathJoin(WORKOS_DIR, "USER", "PRINCIPAL", "RESUME.md");
 export const DEFINITIONS_PATH = pathJoin(WORKOS_DIR, "USER", "DEFINITIONS.md");
-export const OPERATIONAL_RULES_PATH = pathJoin(WORKOS_DIR, "USER", "CONFIG", "OPERATIONAL_RULES.md");
+export const PREFERENCES_PATH = pathJoin(WORKOS_DIR, "USER", "CONFIG", "PREFERENCES.md");
 export const PROJECTS_PATH = pathJoin(WORKOS_DIR, "USER", "PROJECTS.md");
 export const CONTACTS_PATH = pathJoin(WORKOS_DIR, "USER", "CONTACTS.md");
 
@@ -184,7 +184,7 @@ export type ProposalTargetKind =
   | "style"               // WRITINGSTYLE.md
   | "definition"          // DEFINITIONS.md
   | "resume"              // RESUME.md
-  | "operational-rule"    // CONFIG/OPERATIONAL_RULES.md
+  | "operational-rule"    // CONFIG/PREFERENCES.md
   | "projects"            // PROJECTS.md (Tier B; propose first-time additions)
   | "contacts";           // CONTACTS.md (Tier B; propose first-time additions)
 
@@ -203,7 +203,7 @@ export const PROPOSAL_KIND_TO_FILES: Readonly<Record<ProposalTargetKind, readonl
   style:                Object.freeze([WRITINGSTYLE_PATH]),
   definition:           Object.freeze([DEFINITIONS_PATH]),
   resume:               Object.freeze([RESUME_PATH]),
-  "operational-rule":   Object.freeze([OPERATIONAL_RULES_PATH]),
+  "operational-rule":   Object.freeze([PREFERENCES_PATH]),
   projects:             Object.freeze([PROJECTS_PATH]),
   contacts:             Object.freeze([CONTACTS_PATH]),
 });
@@ -513,14 +513,14 @@ function smokeTest(): number {
     PROPOSAL_KIND_TO_FILES.identity.includes(PRINCIPAL_IDENTITY_PATH) &&
     PROPOSAL_KIND_TO_FILES.identity.includes(DA_IDENTITY_PATH));
   check("style → WRITINGSTYLE only", PROPOSAL_KIND_TO_FILES.style.length === 1 && PROPOSAL_KIND_TO_FILES.style[0] === WRITINGSTYLE_PATH);
-  check("operational-rule → OPERATIONAL_RULES only", PROPOSAL_KIND_TO_FILES["operational-rule"][0] === OPERATIONAL_RULES_PATH);
+  check("operational-rule → PREFERENCES only", PROPOSAL_KIND_TO_FILES["operational-rule"][0] === PREFERENCES_PATH);
 
   // 14. Reverse inference: target_file → kind
   check("infer: PRINCIPAL_IDENTITY → identity",   inferProposalKind(PRINCIPAL_IDENTITY_PATH) === "identity");
   check("infer: DA_IDENTITY → identity",          inferProposalKind(DA_IDENTITY_PATH) === "identity");
   check("infer: WRITINGSTYLE → style",            inferProposalKind(WRITINGSTYLE_PATH) === "style");
   check("infer: DEFINITIONS → definition",        inferProposalKind(DEFINITIONS_PATH) === "definition");
-  check("infer: OPERATIONAL_RULES → operational-rule", inferProposalKind(OPERATIONAL_RULES_PATH) === "operational-rule");
+  check("infer: PREFERENCES → operational-rule", inferProposalKind(PREFERENCES_PATH) === "operational-rule");
   check("infer: PROJECTS → projects",             inferProposalKind(PROJECTS_PATH) === "projects");
   check("infer: CONTACTS → contacts",             inferProposalKind(CONTACTS_PATH) === "contacts");
   check("infer: unknown path defaults to identity (legacy compat)",
@@ -535,7 +535,7 @@ function smokeTest(): number {
   // 14b. pinProposalTargetFile — single-file kinds pin (supplied path ignored),
   //      identity validates within its set, out-of-set identity → null (reject).
   check("pin: operational-rule ignores a hallucinated path → canonical",
-    pinProposalTargetFile("operational-rule", "/srv/elsewhere/WorkOS/USER/CONFIG/OPERATIONAL_RULES.md") === OPERATIONAL_RULES_PATH);
+    pinProposalTargetFile("operational-rule", "/srv/elsewhere/WorkOS/USER/CONFIG/PREFERENCES.md") === PREFERENCES_PATH);
   check("pin: style ignores any supplied path → canonical",
     pinProposalTargetFile("style", "/tmp/whatever.md") === WRITINGSTYLE_PATH);
   check("pin: identity keeps an in-set path (PRINCIPAL_IDENTITY)",

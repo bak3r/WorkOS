@@ -16,8 +16,8 @@ The WorkOS infrastructure has a structured surface for every kind of rule. Use t
 
 | What you're encoding | Where it goes |
 |----------------------|---------------|
-| Operational preferences (tool choice, repo convention, naming, which source to trust for an answer) | the system prompt § Operational Rules (system) or `WORKOS/USER/CONFIG/OPERATIONAL_RULES.md` (principal-specific) |
-| A new context source (a file, store or tool that answers some class of question) | one pointer in `CLAUDE.md`: a docs bullet saying *when* to load it and *where* it is. **CLAUDE.md is a routing table and never holds a rule.** No directives, no "never/always/must", no dated principal quotes, no usage instructions; those go in OPERATIONAL_RULES, the source's own header, or its system doc. A rule found in CLAUDE.md moves to its home and leaves at most the pointer (upstream principal directive, 2026-10-10). |
+| Operational preferences (tool choice, repo convention, naming, which source to trust for an answer) | the system prompt § Operational Rules (system) or `WORKOS/USER/CONFIG/PREFERENCES.md` (principal-specific) |
+| A new context source (a file, store or tool that answers some class of question) | one pointer in `CLAUDE.md`: a docs bullet saying *when* to load it and *where* it is. **CLAUDE.md is a routing table and never holds a rule.** No directives, no "never/always/must", no dated principal quotes, no usage instructions; those go in PREFERENCES, the source's own header, or its system doc. A rule found in CLAUDE.md moves to its home and leaves at most the pointer (upstream principal directive, 2026-10-10). |
 | A checkable property of an **artifact**, or a gate on an **irreversible** act | `hooks/*.hook.ts` — and only these two classes. A hook must not encode how I work (which tool I reach for, which language, which style): that fails the BLE test, since a model reading its own doctrine makes it unnecessary. If the answer to *"would a smarter model make this hook pointless?"* is yes, the rule belongs in doctrine and the lapse belongs nowhere. The one exception is a ban the principal named for enforcement themselves; a new exception needs their words, never an analysis. |
 | Permissions (allowed / denied tools, paths, hosts) | `settings.json` `permissions` block |
 | Domain-specific behavior (how to do X-class work) | The relevant skill's `SKILL.md` and `Workflows/` |
@@ -33,7 +33,7 @@ The WorkOS infrastructure has a structured surface for every kind of rule. Use t
 
 Apply this test before writing anything under the harness memory directory:
 
-- *"Does this describe how I should behave, what rule I should follow, what tool I should prefer, what convention applies?"* → it belongs in OPERATIONAL_RULES / a skill — NOT in CLAUDE.md (routing only), NOT in harness memory, and NOT in a hook.
+- *"Does this describe how I should behave, what rule I should follow, what tool I should prefer, what convention applies?"* → it belongs in PREFERENCES / a skill — NOT in CLAUDE.md (routing only), NOT in harness memory, and NOT in a hook.
 - *"Does this describe a state of the world I should recall later (a person's role, a project's pending state, a one-time fact)?"* → harness memory may be appropriate, but `WORKOS/MEMORY/KNOWLEDGE/` is usually a better home with typed links.
 
 The infrastructure is the memory. When you patch the infrastructure, every future session starts with the rule already in effect — no need to remember to consult a memo, because the rule is structurally enforced. That's self-healing.

@@ -4,7 +4,7 @@
  * LoadContext.hook.ts - Inject WorkOS dynamic context into Claude's Context (SessionStart)
  *
  * WorkOS v5.0 Context Architecture:
- * - Constitutional rules     → WORKOS/WORKOS_SYSTEM_PROMPT.md (system prompt via --append-system-prompt-file)
+ * - Constitutional rules     → WORKOS/CONSTITUTION.md (system prompt via --append-system-prompt-file)
  * - Operational procedures   → CLAUDE.md (loaded natively by Claude Code)
  * - Contextual knowledge     → @imports in CLAUDE.md (native Claude Code mechanism, v5.0)
  * - Dynamic context          → this hook (relationship, learning, work)
@@ -30,7 +30,7 @@
  * - exit(0): Normal completion
  *
  * DESIGN (v5.0):
- * Constitutional rules live in the system prompt (WORKOS/WORKOS_SYSTEM_PROMPT.md).
+ * Constitutional rules live in the system prompt (WORKOS/CONSTITUTION.md).
  * Operational procedures + contextual knowledge live in CLAUDE.md (@imports, native).
  * This hook injects dynamic, session-specific context only (relationship, learning, work).
  *
@@ -558,7 +558,7 @@ async function main() {
 WorkOS Dynamic Context (Auto-loaded at Session Start)
 ${relationshipContext ?? ''}${learningContext ? '\n---\n' + learningContext : ''}${advisoryContext ? '\n---\n' + advisoryContext : ''}
 ---
-Dynamic context loaded. Constitutional rules are in the system prompt (WORKOS/WORKOS_SYSTEM_PROMPT.md). Operational procedures are in CLAUDE.md.
+Dynamic context loaded. Constitutional rules are in the system prompt (WORKOS/CONSTITUTION.md). Operational procedures are in CLAUDE.md.
 </system-reminder>`;
 
       console.log(message);

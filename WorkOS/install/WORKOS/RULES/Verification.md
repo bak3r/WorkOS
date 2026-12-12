@@ -4,11 +4,11 @@ version: 2.3.3
 
 # Verification Doctrine — the single statement
 
-> **This file is the ONE home of the eight incident-derived verification rules.** The system prompt keeps the constitutional core resident (self-check, the Interceptor mandate, the "should work" ban, confidence-requires-source) and points here; the Algorithm's criteria 8 and 16 bind these rules into runs; nothing else restates them. Load when verifying web/UI output, when a claim is about appearance, when deleting or replacing live infra, when verifying anything that must expire or propagate, or when the verifier is unavailable. Enforced by `hooks/VerificationGate.hook.ts` + `hooks/AlgorithmNudge.hook.ts`. Incident narratives live in `WORKOS/MEMORY/LEARNING/INCIDENTS/` (private tree; the self-improvement loop's evidence base, beside REFLECTIONS and FAILURES).
+> **This file is the ONE home of the nine incident-derived verification rules.** The system prompt keeps the constitutional core resident (self-check, the Interceptor mandate, the "should work" ban, confidence-requires-source) and points here; the Constitution § The Climb binds these rules into runs; nothing else restates them. Load when verifying web/UI output, when a claim is about appearance, when deleting or replacing live infra, when verifying anything that must expire or propagate, or when the verifier is unavailable. Enforced by `hooks/VerificationGate.hook.ts` + `hooks/AlgorithmNudge.hook.ts`. Incident narratives live in `WORKOS/MEMORY/LEARNING/INCIDENTS/` (private tree; the self-improvement loop's evidence base, beside REFLECTIONS and FAILURES).
 
 Browser-verify all web output through the **Interceptor skill** BEFORE showing the principal. Interceptor is the ONLY sanctioned browser automation in WorkOS — real Chrome, real login sessions, accurate rendering. agent-browser is deprecated for verification and misses rendering issues real Chrome catches; Playwright is BANNED — if tempted, fix Interceptor instead. "curl returns 200" is not verification. A screenshot from agent-browser is not verification. Every time you create, fix, deploy, or claim anything works on the web — verify with Interceptor. No exceptions.
 
-## The eight rules
+## The nine rules
 
 1. **Modality fidelity** — the probe must exercise the SAME path the user does: a Web/UI claim closes only on a real browser navigation to the actual URL, through Interceptor. A `curl`, a DOM read of a *different* page, or a check of a sibling path is a different request and proves nothing about what the browser renders at the path in question — curl and a real browser can literally receive different pages. "I curled it and got the right thing" is not "the user's browser gets the right thing."
 
@@ -36,6 +36,8 @@ Browser-verify all web output through the **Interceptor skill** BEFORE showing t
 
 8. **Contract probe before build — one live probe of every external contract the work depends on, cited by the dependent criterion** — a prerequisite check (Algorithm criterion 5: token present, login valid, deploy target reachable) proves the door opens; it proves nothing about the shape of what is behind it. Before building against an API response, a shipped consumer's input, a file format, an environment assumption, or a CLI's flag set, run ONE real probe of that contract (the actual endpoint, the actual file, the actual `--help`) and have the dependent criterion cite it. A contract read from docs, from memory, or from a mock is an assumption; rule 7's "a mock cannot reproduce a cache" is the special case, this is the general one. Log-bypass rows: the contract is defined in this repo and covered by a test; the probe would cause damage. (Upstream public issue #1952, @schmetti-dev.)
 
+9. **Gate fidelity — a gate is itself unverified code** — a gate (a pre-commit check, a signature check, a health check, a loop that checks N things) that has only ever seen bad input is not known to pass good input, and a false-positive gate is worse than none: it reverts healthy work under a safety label. Before a gate is trusted it is shown failing a known-bad specimen AND passing a known-good one. Three cheap probes catch the quiet failures: **count what ran** (a loop over N inputs proves N iterations ran); **starve it** (empty or remove each input it reads, and the verdict holds or worsens, never goes quiet); **a failed read is not a value** (a null, empty or timed-out read inside a gate is never treated as zero or absent: the gate refuses, or fails open loudly under its declared policy, and never passes silently). (Upstream public issue #2317.)
+
 ## Evidence coverage — the probe set spans the claim
 
 When a claim quantifies over a container (a site, a corpus, a fleet, a data set), the container passing is not evidence for its members. The probe set touches every member TYPE the user actually consumes, one rendered/executed instance each, and a deterministic gate sweeps the rest where one exists. Shell pages and HTTP 200s verify nothing on an SPA.
@@ -50,6 +52,6 @@ A verification or audit brief carries the steps to execute and the evidence to r
 
 - `hooks/VerificationGate.hook.ts` (Stop) — blocks page/UI live/works/verified claims when the transcript's actual tool calls show no post-deploy probe; grades evidence from the transcript, not the message's wording, so rewording never passes it.
 - `hooks/AlgorithmNudge.hook.ts` destructive-infra row (always-on) — any delete of worker/domain/zone/record/bucket/route fires the ownership + authority-re-list + baseline-flow ask.
-- Algorithm criteria 8 (modality/coverage/timing per criterion) and 16 (restore-parity) bind these rules into every run.
+- The Constitution § The Climb binds these rules into every run (modality, coverage and timing per criterion; restore-parity is rule 6).
 
 Constitutional core (resident in the system prompt, never restated here): never claim done without tool evidence; the pre-done self-check; confidence requires a source verified this session.

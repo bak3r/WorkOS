@@ -147,7 +147,7 @@ function extractPathRefs(content: string, docPath: string): PathRef[] {
 function findDocs(): string[] {
   const docs: string[] = [];
 
-  // WorkOS system docs (WORKOS_SYSTEM_PROMPT.md still lives at WorkOS root)
+  // WorkOS system docs (CONSTITUTION.md still lives at WorkOS root)
   try {
     for (const f of readdirSync(WORKOS_DIR)) {
       if (f.endsWith('.md')) docs.push(join(WORKOS_DIR, f));

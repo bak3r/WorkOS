@@ -103,7 +103,7 @@ For derived files: read the SOURCE — `PRINCIPAL_TELOS` review goes to `TELOS.m
 - **DA_IDENTITY.md** — personality, autonomy boundaries: *"You're 47d into the DA identity threshold. Still seeing peers, not commander/executor? Anything new about the working dynamic that should land here?"*
 - **PRINCIPAL_IDENTITY.md** — name, role, team, focus: *"Identity hasn't been touched in {N}d. Quick Reference says you're at {role}. Still right?"*
 - **PROJECTS.md** — project registry + routing aliases: *"PROJECTS at {N}d. Any new projects to add, or finished projects to retire? Routing aliases still match how you refer to things?"*
-- **WORKOS_SYSTEM_PROMPT.md** — constitutional rules: *"System prompt at {N}d. Want to review the operational rules section, or is anything constitutional pending?"* (for this file especially, default to surfacing rather than editing — this is the most load-bearing file in the system).
+- **CONSTITUTION.md** — constitutional rules: *"System prompt at {N}d. Want to review the operational rules section, or is anything constitutional pending?"* (for this file especially, default to surfacing rather than editing — this is the most load-bearing file in the system).
 - **PRINCIPAL_TELOS.md / ARCHITECTURE_SUMMARY.md** (auto-generated) — never edit directly. Route to the source file: *"PRINCIPAL_TELOS derives from TELOS.md — going there. TELOS.md last touched {N}d ago."*
 
 ### 3c. Listen, then write
@@ -205,10 +205,10 @@ bun ~/.claude/WORKOS/TOOLS/ArchitectureSummaryGenerator.ts generate 2>/dev/null 
 
 ```
 read freshness ⇒ workos_system_prompt 112d/90d (most stale across both surfaces)
-Read WORKOS/WORKOS_SYSTEM_PROMPT.md fully
+Read WORKOS/CONSTITUTION.md fully
 ```
 
-> "I read your context. **WORKOS_SYSTEM_PROMPT** hasn't been touched in **112d** (threshold 90d). The Hard Prohibitions section says: *'Never self-rate responses or add unsolicited ratings. Never modify working features unprompted. Analysis means read-only…'* Still want all three of those, or has anything changed in how you want me to operate?"
+> "I read your context. **CONSTITUTION** hasn't been touched in **112d** (threshold 90d). The Hard Prohibitions section says: *'Never self-rate responses or add unsolicited ratings. Never modify working features unprompted. Analysis means read-only…'* Still want all three of those, or has anything changed in how you want me to operate?"
 
 ### Opening when everything is fresh except an audit finding
 

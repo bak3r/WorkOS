@@ -14,7 +14,7 @@
  *   atlas export                                      write the redacted snapshot
  *
  * Atlas is DERIVED EVIDENCE. For destructive ops the provider's authority API remains
- * the authority; `atlas owns` runs alongside it, never instead of it (Algorithm claim 16).
+ * the authority; `atlas owns` runs alongside it, never instead of it (Verification rule 6, restore-parity).
  */
 
 import { existsSync, readFileSync, renameSync } from "node:fs";

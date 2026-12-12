@@ -15,7 +15,7 @@ Six files load at every session as the constitutional context layer. They shape 
 - `WORKOS/USER/DIGITAL_ASSISTANT/DA_IDENTITY.md` — the DA's voice, personality, relationship pact
 - `WORKOS/USER/PRINCIPAL/PRINCIPAL_IDENTITY.md` — the principal's identity, role, worldview
 - `WORKOS/USER/PROJECTS.md` — project registry + routing aliases
-- `WORKOS/WORKOS_SYSTEM_PROMPT.md` — constitutional rules
+- `WORKOS/CONSTITUTION.md` — constitutional rules
 - `WORKOS/USER/TELOS/PRINCIPAL_TELOS.md` — TELOS summary (auto-generated)
 - `WORKOS/DOCUMENTATION/ARCHITECTURE_SUMMARY.md` — subsystem index (auto-generated)
 

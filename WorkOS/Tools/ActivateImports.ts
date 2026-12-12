@@ -16,7 +16,7 @@
  * Dry-run prints the unified diff (stderr) and writes nothing; --apply backs CLAUDE.md up
  * through the ledger first.
  *
- * The system-prompt import (`@WORKOS/WORKOS_SYSTEM_PROMPT.md`) is never activated by the
+ * The system-prompt import (`@WORKOS/CONSTITUTION.md`) is never activated by the
  * default pass. `--with-system-prompt` is the explicit opt-in for a sandbox install (the
  * sbx TUI starts plain `claude`, so the launcher's --append-system-prompt-file never runs);
  * `--without-system-prompt` turns it back off and restores byte-identical text.

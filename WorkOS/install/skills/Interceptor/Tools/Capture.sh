@@ -176,7 +176,7 @@ if ! printf '%s\n' "$contexts_now" \
     exit 3
 fi
 
-# --- 4. resolve output path (review artifacts go to the downloads dir per OPERATIONAL_RULES;
+# --- 4. resolve output path (review artifacts go to the downloads dir per PREFERENCES;
 #         WORKOS_DOWNLOADS_DIR overrides ~/Downloads when set — public PR #1535, @anikinsasha) ---
 if [ -z "$OUT" ]; then
     ts="$(date +%Y%m%d-%H%M%S)"

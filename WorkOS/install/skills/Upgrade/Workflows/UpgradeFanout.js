@@ -114,7 +114,7 @@ const GROUNDING_SCHEMA = {
 
 // ── sources ────────────────────────────────────────────────────────────────
 // Caller supplies the briefs so the skill stays the single source of truth for
-// what each source is and how it is fetched. Lanes follow OPERATIONAL_RULES
+// what each source is and how it is fetched. Lanes follow PREFERENCES
 // § Model selection. A source may carry `agentType` (a roster agent such as
 // ClaudeResearcher; WorkOS has no other-vendor lanes); the schema still binds
 // its return. `model` is the Claude-tier fallback for a source with no agentType.

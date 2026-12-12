@@ -31,7 +31,7 @@ version: 1.0.5
 
 ## What changed now (framing wave)
 
-- WorkOS is the primary identity in WORKOS_SYSTEM_PROMPT.md, CLAUDE.md, WorkOsThesis.md, WorkosSystemArchitecture.md (+ regenerated ARCHITECTURE_SUMMARY.md) — zero rule/gate/template semantics changed; the three mode-banner literals stay byte-identical until the cut (pinned by OutputFormatGate + DriftReminder hooks).
+- WorkOS is the primary identity in CONSTITUTION.md, CLAUDE.md, WorkOsThesis.md, WorkosSystemArchitecture.md (+ regenerated ARCHITECTURE_SUMMARY.md) — zero rule/gate/template semantics changed; the three mode-banner literals stay byte-identical until the cut (pinned by OutputFormatGate + DriftReminder hooks).
 - Docs subsystem intros tie each subsystem to the current→ideal-state loop.
 
 ## Cut preconditions (all must hold — see RenameMap.json `cut_preconditions`)

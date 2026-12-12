@@ -896,7 +896,7 @@ export function activateImports(claudeMdPath: string, configRoot: string): { act
  * as context instead, and the launcher skips its own copy when it sees one.
  * Never activated by activateImports(); only by an explicit opt-in.
  */
-export const SYSTEM_PROMPT_IMPORT = "@WORKOS/WORKOS_SYSTEM_PROMPT.md";
+export const SYSTEM_PROMPT_IMPORT = "@WORKOS/CONSTITUTION.md";
 
 /**
  * Turn the system-prompt import on (uncomment the shipped `# @...` placeholder,
@@ -911,22 +911,25 @@ export function setSystemPromptImport(
 ): { changed: boolean; action: "activated" | "inserted" | "deactivated" | "none"; active: boolean } {
   const lines = readFileSync(claudeMdPath, "utf-8").split("\n");
   const active = (l: string) => l.trim() === SYSTEM_PROMPT_IMPORT;
-  const dormant = (l: string) => /^\s*(#\s+|<!--\s*)@WORKOS\/WORKOS_SYSTEM_PROMPT\.md\s*(-->)?\s*$/.test(l);
+  // The 2.0.x name of the same import: an active one is carried across, a dormant one reused.
+  const legacy = "@WORKOS/WORKOS_SYSTEM_PROMPT.md";
+  const dormant = (l: string) => /^\s*(#\s+|<!--\s*)@WORKOS\/(CONSTITUTION|WORKOS_SYSTEM_PROMPT)\.md\s*(-->)?\s*$/.test(l);
   let action: "activated" | "inserted" | "deactivated" | "none" = "none";
-  let out = lines;
-  if (on && !lines.some(active)) {
-    const i = lines.findIndex(dormant);
+  let out = lines.map((l) => (l.trim() === legacy ? SYSTEM_PROMPT_IMPORT : l));
+  if (out.some((l, i) => l !== lines[i])) action = "activated";
+  if (on && !out.some(active)) {
+    const i = out.findIndex(dormant);
     if (i >= 0) {
-      out = lines.map((l, j) => (j === i ? SYSTEM_PROMPT_IMPORT : l));
+      out = out.map((l, j) => (j === i ? SYSTEM_PROMPT_IMPORT : l));
       action = "activated";
     } else {
-      const anchor = lines.findIndex((l) => l.trim() === "@WORKOS/DOCUMENTATION/ARCHITECTURE_SUMMARY.md");
-      const at = anchor >= 0 ? anchor + 1 : lines.length;
-      out = [...lines.slice(0, at), SYSTEM_PROMPT_IMPORT, ...lines.slice(at)];
+      const anchor = out.findIndex((l) => l.trim() === "@WORKOS/DOCUMENTATION/ARCHITECTURE_SUMMARY.md");
+      const at = anchor >= 0 ? anchor + 1 : out.length;
+      out = [...out.slice(0, at), SYSTEM_PROMPT_IMPORT, ...out.slice(at)];
       action = "inserted";
     }
-  } else if (!on && lines.some(active)) {
-    out = lines.map((l) => (active(l) ? `# ${SYSTEM_PROMPT_IMPORT}` : l));
+  } else if (!on && out.some(active)) {
+    out = out.map((l) => (active(l) ? `# ${SYSTEM_PROMPT_IMPORT}` : l));
     action = "deactivated";
   }
   const changed = action !== "none";

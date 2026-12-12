@@ -161,7 +161,7 @@ export function lockDirFor(isaPath: string, root = paiRoot()): string {
   // realpathSync, never bare resolve: WORKOS/MEMORY is a symlink, so the same
   // ISA reached by its two legal paths must hash to ONE lock dir or two
   // sessions each "atomically" win the same claim (Forge F1; the exact class
-  // OPERATIONAL_RULES § Path boundary checks names). Fallback to resolve only
+  // PREFERENCES § Path boundary checks names). Fallback to resolve only
   // when the file doesn't exist yet (library callers in tests).
   let canonical: string;
   try { canonical = realpathSync(resolve(isaPath)); } catch { canonical = resolve(isaPath); }

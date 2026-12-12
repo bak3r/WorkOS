@@ -61,7 +61,7 @@ Full audit of all force-loaded AI instructions for over-prompting.
 ## Inputs
 
 The force-loaded instruction sources:
-- The appended system prompt: the file `--append-system-prompt-file` names (in WorkOS, `WORKOS/WORKOS_SYSTEM_PROMPT.md`), usually the largest source.
+- The appended system prompt: the file `--append-system-prompt-file` names (in WorkOS, `WORKOS/CONSTITUTION.md`), usually the largest source.
 - CLAUDE.md, the native instruction file, and every file it `@`-imports.
 - `settings.json` `dynamicContext` sections: learning, advisory, work summaries. <!-- public PR #2008, @jbmml -->
 - The skill listing: every installed skill's `description`, loaded each session.

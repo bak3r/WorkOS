@@ -63,7 +63,7 @@ const BPE_AUDIT_STATE = join(STATE_DIR, "bpe-last-audit.json");
 // Institutionalized subtraction: the system accretes scaffolding faster than it prunes,
 // so a BPE pass fires on a cadence instead of depending on someone remembering. Tune here.
 const BPE_CADENCE_DAYS = 30;
-const BPE_AUDIT_TARGETS = "force-loaded + doctrine surface: CLAUDE.md, WORKOS_SYSTEM_PROMPT.md, current ALGORITHM/v*.md";
+const BPE_AUDIT_TARGETS = "force-loaded + doctrine surface: CLAUDE.md, CONSTITUTION.md, current ALGORITHM/v*.md";
 
 interface ISAFm {
   task: string;

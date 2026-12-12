@@ -38,7 +38,7 @@ Hooks are TypeScript scripts that execute at specific lifecycle events in Claude
 2. **Fail gracefully**: Errors in one hook must not crash the session.
 3. **Single responsibility**: Each hook does one thing well.
 4. **Shared utilities over duplication**: Use `hooks/lib/hook-io.ts` for stdin reading.
-5. **The model is the security boundary**: Constitutional Security Protocol in `WORKOS_SYSTEM_PROMPT.md` + native `permissions.deny` in `settings.json`. Hooks don't enforce — they tag.
+5. **The model is the security boundary**: Constitutional Security Protocol in `CONSTITUTION.md` + native `permissions.deny` in `settings.json`. Hooks don't enforce — they tag.
 
 ### Execution Model
 

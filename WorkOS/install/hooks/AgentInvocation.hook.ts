@@ -15,7 +15,7 @@
  * v1.5.3 (2026-07-24): MODEL-CHECK ADVISORY REMOVED. v1.5.0 emitted a
  * PreToolUse advisory whenever a dispatch carried no model, citing the rule
  * "every Agent dispatch sets model explicitly." That rule is RETIRED
- * (OPERATIONAL_RULES § Model selection, 2026-07-11, restated 2026-07-24): the
+ * (PREFERENCES § Model selection, 2026-07-11, restated 2026-07-24): the
  * saved /model value is the single dial, an omitted `model` INHERITS it, and
  * that inheritance IS the intended carrier — naming a model is what rots. The
  * same rule scopes this hook to observe-and-log with no injection, and stdout
@@ -194,7 +194,7 @@ async function main() {
 
       // Observe and log only — no advisory, no classifier, no tier rubric.
       // The saved /model value is the single dial; a dispatch that omits
-      // `model` inherits it, which is the intended carrier (OPERATIONAL_RULES
+      // `model` inherits it, which is the intended carrier (PREFERENCES
       // § Model selection, 2026-07-11). The former explicit-model advisory
       // that lived here was removed when that rule was retired.
     } else {

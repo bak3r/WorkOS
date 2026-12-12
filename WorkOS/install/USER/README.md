@@ -18,7 +18,7 @@ WORKOS/USER/
 ├── PROJECTS.md                        # Repo/service registry + routing aliases (loaded at startup)
 ├── TELOS/TELOS.md                     # Work goals — source of truth
 ├── TELOS/PRINCIPAL_TELOS.md           # Generated summary (loaded at startup)
-├── CONFIG/OPERATIONAL_RULES.md        # Your operational rules (loaded at startup)
+├── CONFIG/PREFERENCES.md        # Your operational rules (loaded at startup)
 ├── CONFIG/WORKOS_CONFIG.toml          # Main config (secrets live in <configRoot>/.env)
 ├── PRINCIPAL/RESUME.md                # Career detail
 ├── PRINCIPAL/WRITINGSTYLE.md          # How you write (MRs, docs, messages)

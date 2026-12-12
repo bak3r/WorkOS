@@ -103,7 +103,7 @@ A run that only produced its output wasted half of what it generated. The Algori
 
 | Component | Role in the Algorithm system | Canonical doc |
 |---|---|---|
-| System prompt | Constitution: output contract, security, verification doctrine | `WORKOS/WORKOS_SYSTEM_PROMPT.md` |
+| System prompt | Constitution: output contract, security, verification doctrine | `WORKOS/CONSTITUTION.md` |
 | Dynamic context | CLAUDE.md routing table, @-imports, hook-injected session context | `DOCUMENTATION/Config/ConfigSystem.md` |
 | The Algorithm file | The completion criteria and everyday execution contracts; routing, nudge rows and loop background are routed to the reference | `ALGORITHM/LATEST` → `v{LATEST}.md`; `ALGORITHM/AlgorithmReference.md` |
 | ISA | The artifact: done as falsifiable criteria | `DOCUMENTATION/ISA/ISASystem.md` + `ISAFormat.md` |

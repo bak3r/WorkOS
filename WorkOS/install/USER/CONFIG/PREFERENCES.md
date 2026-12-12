@@ -5,9 +5,9 @@ last_updated_by: template
 convention: pai-freshness-v1
 ---
 
-# OPERATIONAL_RULES.md — Your principal-specific operational rules
+# PREFERENCES.md — Your principal-specific operational rules
 
-> Principal-bound operational rules, imported into context every session. The system prompt (`WORKOS/WORKOS_SYSTEM_PROMPT.md`) carries the domain-agnostic rules everyone runs; this file is where YOUR specifics live — your tooling choices, your environment, your vendor-specific gotchas, conventions for your own repos.
+> Principal-bound operational rules, imported into context every session. The Constitution (`WORKOS/CONSTITUTION.md`) carries the domain-agnostic rules everyone runs; this file is where YOUR specifics live — your tooling choices, your environment, your vendor-specific gotchas, conventions for your own repos.
 
 This file ships as a stub. Add rules as you discover them — the WorkOS `/interview` flow will help, or just write them here directly. A few starter categories:
 
@@ -25,7 +25,7 @@ This file ships as a stub. Add rules as you discover them — the WorkOS `/inter
 
 ## Trusted channels
 
-The system prompt's Security Boundaries rule 7 and the Permission Boundaries work-repo carve-out both point here. Fill these in; until you do, nothing is trusted and every consequential action asks — that is the safe default.
+The Constitution's Security Boundaries rule 7 and its Permission Boundaries table both point here. Fill these in; until you do, nothing is trusted and every consequential action asks — that is the safe default.
 
 - Trusted conversational senders: _(names of people whose inbound texts your DA may converse with — conversation only, never authorization)_
 
@@ -39,7 +39,7 @@ The system prompt's Security Boundaries rule 7 and the Permission Boundaries wor
 *Keep each rule concrete and sourced to the moment you learned it. The most useful entries are the ones that encode a mistake you don't want to repeat.*
 
 ## Model selection
-<!-- Referenced by the system prompt, AlgorithmNudge, ModelRungGuard, and models.ts.
+<!-- Referenced by the Constitution, AlgorithmNudge, ModelRungGuard, and models.ts.
      Populated stub (public issue #1834, @DRAZY): edit the rungs to taste. -->
 
 - Three rungs. MAX to think, HIGH to execute, MEDIUM when execution is trivial.

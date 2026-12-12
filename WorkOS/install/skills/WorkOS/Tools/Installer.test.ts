@@ -70,7 +70,7 @@ put(skillRoot, "install/settings.system.json", JSON.stringify({
   permissions: { allow: ["Bash(ls)", "Bash(git status)"], deny: ["Bash(rm -rf /)"], defaultMode: "default" },
   skipDangerousModePermissionPrompt: true, theme: "dark", model: "opus", autoMode: { allow: ["x"], environment: ["y"] }, tui: "full",
 }));
-put(skillRoot, "install/CLAUDE.template.md", "# WorkOS\n\n@WORKOS/DOCUMENTATION/ARCHITECTURE_SUMMARY.md\n# @WORKOS/WORKOS_SYSTEM_PROMPT.md\n# @WORKOS/USER/PROJECTS.md\n\nrouting table\n");
+put(skillRoot, "install/CLAUDE.template.md", "# WorkOS\n\n@WORKOS/DOCUMENTATION/ARCHITECTURE_SUMMARY.md\n# @WORKOS/CONSTITUTION.md\n# @WORKOS/USER/PROJECTS.md\n\nrouting table\n");
 
 describe("Inventory classification", () => {
   const root = mk("root");
@@ -188,7 +188,7 @@ describe("CLAUDE.md block", () => {
   test("system prompt on then off is byte-identical", () => {
     const base = upsertBlock(dev, buildBlock(template, none, () => false).block).text;
     const on = upsertBlock(base, buildBlock(template, { active: new Set(), systemPrompt: true }, () => false).block).text;
-    expect(on).toContain("\n@WORKOS/WORKOS_SYSTEM_PROMPT.md\n");
+    expect(on).toContain("\n@WORKOS/CONSTITUTION.md\n");
     const off = upsertBlock(on, buildBlock(template, { active: new Set(), systemPrompt: false }, () => false).block).text;
     expect(off).toBe(base);
   });
@@ -254,7 +254,7 @@ describe("hook retirement", () => {
     PreToolUse: [
       { matcher: "Bash", hooks: [cmd("$HOME/.claude/hooks/ContextReduction.hook.sh"), cmd("$HOME/.claude/hooks/DestructiveGuard.hook.ts")] },
       { matcher: "Bash|Write|Edit|MultiEdit", hooks: [cmd("$HOME/.claude/hooks/PreToolGuard.hook.ts")] },
-      { matcher: "Bash", hooks: [cmd("/home/dev/my-hooks/PreToolGuard.hook.ts")] },
+      { matcher: "Bash", hooks: [cmd("/opt/dev/my-hooks/PreToolGuard.hook.ts")] },
     ],
     PostToolUse: [{ matcher: "Read", hooks: [cmd("~/.claude/hooks/ISAStaleWriteGuard.hook.ts")] }],
     Stop: [{ matcher: "", hooks: [cmd("bun /cfg/hooks/ConfigEvalFire.hook.ts --x"), cmd("$HOME/.claude/hooks/StopGates.hook.ts")] }],
@@ -266,7 +266,7 @@ describe("hook retirement", () => {
     expect(removed).toHaveLength(4);
     expect(merged.PreToolUse).toEqual([
       { matcher: "Bash", hooks: [cmd("$HOME/.claude/hooks/DestructiveGuard.hook.ts")] },
-      { matcher: "Bash", hooks: [cmd("/home/dev/my-hooks/PreToolGuard.hook.ts")] }, // not under the config root: kept
+      { matcher: "Bash", hooks: [cmd("/opt/dev/my-hooks/PreToolGuard.hook.ts")] }, // not under the config root: kept
     ]);
     expect(merged.PostToolUse).toBeUndefined();
     expect(merged.Stop).toEqual([{ matcher: "", hooks: [cmd("$HOME/.claude/hooks/StopGates.hook.ts")] }]);
@@ -316,7 +316,9 @@ describe("OverlaySystem upgrade", () => {
     "install/skills/GoneEdited/SKILL.md": "---\nname: GoneEdited\n---\n",
     "install/skills/Kept/SKILL.md": "---\nname: Kept\n---\nv1\n",
     "install/WORKOS/TOOLS/Tool.ts": "// tool v1\n",
+    // 2.0.x shipped the constitution under its old name; 2.1.0 renamed it.
     "install/WORKOS/WORKOS_SYSTEM_PROMPT.md": "prompt v1 for {{DA_NAME}}\n",
+    "install/CLAUDE.template.md": "# WorkOS\n@WORKOS/DOCUMENTATION/ARCHITECTURE_SUMMARY.md\n# @WORKOS/WORKOS_SYSTEM_PROMPT.md\n",
   };
   const NEW: Record<string, string> = {
     "hooks/Plain.hook.ts": "// v2 plain\n",
@@ -332,9 +334,10 @@ describe("OverlaySystem upgrade", () => {
     "WORKOS/RULES/R.md": "rule\n",
     "WORKOS/STATUSLINE/Render.ts": "// render\n",
     "WORKOS/WORKOS_StatusLine.sh": "#!/bin/sh\n",
-    "WORKOS/WORKOS_SYSTEM_PROMPT.md": "prompt v2 for {{DA_NAME}}\n",
+    "WORKOS/CONSTITUTION.md": "prompt v2 for {{DA_NAME}}\n",
     "WORKOS/VERSION": "2.0.0",
     "WORKOS/USER/TEMPLATE.md": "never overlaid\n",
+    "CLAUDE.template.md": "# WorkOS\n@WORKOS/DOCUMENTATION/ARCHITECTURE_SUMMARY.md\n# @WORKOS/CONSTITUTION.md\n",
   };
   const fill = (t: string) => t.split("{{PRINCIPAL_NAME}}").join("Dana").split("{{DA_NAME}}").join("Kai");
 
@@ -350,7 +353,11 @@ describe("OverlaySystem upgrade", () => {
     for (const [p, t] of Object.entries(NEW)) put(skill, `install/${p}`, t);
     for (const p of ["hooks/Plain.hook.ts", "WORKOS/WORKOS_StatusLine.sh"]) chmodSync(join(skill, "install", p), 0o755);
     const root = mk("root");
-    for (const [p, t] of Object.entries(OLD)) put(root, p.slice("install/".length), fill(t));
+    for (const [p, t] of Object.entries(OLD)) if (!p.endsWith("CLAUDE.template.md")) put(root, p.slice("install/".length), fill(t));
+    // a sandbox install: WorkOS's own CLAUDE.md with the constitution import switched on, under its 2.0.x name
+    new Ledger(root, "install.sh").recordAdd(join(root, "CLAUDE.md")); // WorkOS wrote it, as a real install records
+    put(root, "CLAUDE.md", "# WorkOS\n@WORKOS/DOCUMENTATION/ARCHITECTURE_SUMMARY.md\n@WORKOS/WORKOS_SYSTEM_PROMPT.md\n");
+    rmSync(join(root, ".workos-backup", "current-run")); // that install run finished (InstallRun.ts finish)
     put(root, "hooks/Edited.hook.ts", "// v1 edited, by me\n");
     put(root, "skills/GoneEdited/SKILL.md", "---\nname: GoneEdited\n---\nmy notes\n");
     put(root, "hooks/Mine.hook.ts", "// mine\n");
@@ -373,7 +380,7 @@ describe("OverlaySystem upgrade", () => {
     const out = run(s, false);
     expect(out.ok).toBe(true);
     expect(out.edited).toEqual(["hooks/Edited.hook.ts"]);
-    expect(out.retired).toEqual(["skills/Gone/SKILL.md", "skills/Gone/Tools/Run.ts"]);
+    expect(out.retired).toEqual(["WORKOS/WORKOS_SYSTEM_PROMPT.md", "skills/Gone/SKILL.md", "skills/Gone/Tools/Run.ts"]);
     expect(out.retiredKept).toEqual(["skills/GoneEdited/SKILL.md"]);
     expect(snap(s.root)).toEqual(before);
   });
@@ -389,7 +396,9 @@ describe("OverlaySystem upgrade", () => {
     expect(read(s.root, "hooks/Edited.hook.ts")).toBe("// v1 edited, by me\n");
     expect(read(s.root, "hooks/Edited.hook.ts.new")).toBe("// v2 edited\n");
     expect(read(s.root, "hooks/Named.hook.ts")).toBe("say('Dana'); // v2 2.0.0\n"); // name learned from the old copy
-    expect(read(s.root, "WORKOS/WORKOS_SYSTEM_PROMPT.md")).toBe("prompt v2 for Kai\n");
+    expect(read(s.root, "WORKOS/CONSTITUTION.md")).toBe("prompt v2 for Kai\n");
+    expect(existsSync(join(s.root, "WORKOS/WORKOS_SYSTEM_PROMPT.md"))).toBe(false); // 2.0.x name retired
+    expect(read(s.root, "CLAUDE.md").split("\n")).toContain("@WORKOS/CONSTITUTION.md"); // sandbox import carried, renamed
     expect(read(s.root, "skills/Kept/SKILL.md")).toContain("v2");
     expect(existsSync(join(s.root, "skills/Gone"))).toBe(false);
     expect(read(s.root, "skills/GoneEdited/SKILL.md")).toContain("my notes");

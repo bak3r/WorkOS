@@ -189,7 +189,7 @@ async function probe(): Promise<number> {
     note = `model:fable dispatch executed ${sidechain.join(", ")} — matches DISPATCH_EXECUTES_FABLE=${DISPATCH_EXECUTES_FABLE}`;
   } else {
     verdict = "FLIPPED";
-    note = `model:fable dispatch executed ${sidechain.join(", ")} — CONTRADICTS DISPATCH_EXECUTES_FABLE=${DISPATCH_EXECUTES_FABLE}; update models.ts (constant + CARRIER REALITY), then statusline mapping + OPERATIONAL_RULES line + Algorithm §Spend`;
+    note = `model:fable dispatch executed ${sidechain.join(", ")} — CONTRADICTS DISPATCH_EXECUTES_FABLE=${DISPATCH_EXECUTES_FABLE}; update models.ts (constant + CARRIER REALITY), then statusline mapping + PREFERENCES line + Algorithm §Spend`;
   }
   record({ ts, verdict, sidechainModels: sidechain, envelopeModels, sessionId, note });
   const out = verdict === "HOLDS" ? console.log : console.error;

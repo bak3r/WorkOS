@@ -8,12 +8,12 @@
  *   depth-directive   — a plain-language depth directive in a NO-RUN turn signals the turn
  *                       IS a run; doctrine claims 10/15 only have teeth once one exists.
  *   design-class      — authority/security-boundary or architecture work points at
- *                       OPERATIONAL_RULES § Model selection: design the thing NATIVELY and
+ *                       PREFERENCES § Model selection: design the thing NATIVELY and
  *                       inline BEFORE building, on the top rung the main loop already runs
  *                       (settings.json pins it). Never ask which rung, never hand the design
  *                       leg to the Max agent — that is a second look, not a rung rental.
  *   exec-delegation   — a sustained stretch of build calls (Edit/Write) with zero Agent
- *                       dispatches asks the down-rung question from OPERATIONAL_RULES
+ *                       dispatches asks the down-rung question from PREFERENCES
  *                       § Model selection: is this stretch judgment work that earns MAX,
  *                       or an execution leg that should ride a dispatch a rung down?
  *   inherited-dispatch — an Agent dispatch carrying no `model` field inherits the MAX
@@ -109,7 +109,7 @@ const CAPABILITIES_PATH = process.env.WORKOS_CAPABILITIES_PATH
 const CAP_COOLDOWN_MS = 60 * 60 * 1000;    // per-capability; moment-of-need, never nagging
 const SILENCE_TRACE_THRESHOLD = 100;       // delegate events with zero primary before tracing
 
-// Destructive-infra ops (Algorithm claim 16, v8.7.0 — deleting workers deleted the apex
+// Destructive-infra ops (Verification rule 6, restore-parity; was claim 16, v8.7.0 — deleting workers deleted the apex
 // DNS record their custom domain owned; every warm-cache probe passed while the world
 // went NXDOMAIN).
 // Matches Bash commands that delete cloud infra resources; fires the
@@ -119,7 +119,7 @@ export const DESTRUCTIVE_INFRA_RE = new RegExp([
   /\bcf\s+(?:zones|dns\s+records|registrar)\s+[\w-]*delete[\w-]*\b/.source, // cf CLI destructive subcommands
   /-X\s*DELETE\b[^|;&\n]*(?:workers\/(?:scripts|domains|services)|dns_records|custom_domains?|r2\/buckets|d1\/database|pages\/projects|zones\/)/i.source, // raw CF API deletes
 ].join('|'), 'i');
-const DESTRUCTIVE_INFRA_NUDGE = 'A destructive infra op just ran (claim 16). Three questions before anything closes on it: (1) what did that resource OWN per the provider\'s authority API — DNS records, routes, domains, bindings? A dependent record "already existing" is not evidence it survives the delete. (2) Re-list from the authority post-op — a probe through a warm cache is not the authority. (3) Does the flow that resource served still run at its measured baseline? One synthetic event is not parity.';
+const DESTRUCTIVE_INFRA_NUDGE = 'A destructive infra op just ran (Verification rule 6). Three questions before anything closes on it: (1) what did that resource OWN per the provider\'s authority API — DNS records, routes, domains, bindings? A dependent record "already existing" is not evidence it survives the delete. (2) Re-list from the authority post-op — a probe through a warm cache is not the authority. (3) Does the flow that resource served still run at its measured baseline? One synthetic event is not parity.';
 
 // Doctor-manifest capabilities → the command shapes that exercise them.
 // Fed by WORKOS/TOOLS/Doctor.ts (v2 design, #1461): broken fires once with the
@@ -507,7 +507,7 @@ export function matchDepthDirective(prompt: string): string | null {
 // ── Design-class work → elect the top rung (always-on) ───────────────────────
 //
 // The mirror of execution-class: that row points DOWN a rung for mechanical work, this one
-// points UP for the work OPERATIONAL_RULES § Model selection reserves for MAX.
+// points UP for the work PREFERENCES § Model selection reserves for MAX.
 //
 // Why this row is allowed to exist under the "rows may only ask about state the model cannot
 // observe from its own context" bound: the 2026-07-29 incident is the proof.
@@ -568,7 +568,7 @@ export function designClassSuppressed(p: string): boolean {
 
 export const DESIGN_CLASS_NUDGE =
   'This reads as design-class work (authority/security boundary or system architecture, '
-  + 'OPERATIONAL_RULES § Model selection). You are ALREADY on the top rung — settings.json pins '
+  + 'PREFERENCES § Model selection). You are ALREADY on the top rung — settings.json pins '
   + 'the main loop there — so do not ask which model to use and do not rent a rung by dispatching '
   + 'the design leg to Max. Design it NATIVELY and inline, before building, then downshift by '
   + 'dispatch for the execution leg. Max is for an independent SECOND look, scaled to blast '
@@ -593,11 +593,11 @@ export const EXEC_DELEGATION_NUDGE =
   `${EXEC_DELEGATION_THRESHOLD}+ consecutive build calls, zero delegated dispatches — this is all `
   + 'running inline on the top rung (settings.json pins the main loop to MAX). Is this stretch '
   + 'judgment work that earns MAX, or an execution leg that should ride a dispatch a rung down '
-  + '(OPERATIONAL_RULES § Model selection)? Either answer is fine — make it a decision, not a default.';
+  + '(PREFERENCES § Model selection)? Either answer is fine — make it a decision, not a default.';
 
 export const INHERITED_DISPATCH_NUDGE =
   'That dispatch carried no `model` field, so it inherits the MAX session rung. If it was an '
-  + 'execution leg, pass the rung alias explicitly (OPERATIONAL_RULES § Model selection); if the '
+  + 'execution leg, pass the rung alias explicitly (PREFERENCES § Model selection); if the '
   + 'task genuinely needed MAX, inheriting was the right call.';
 
 // The build counter above is blind to the other heavy-token shape: long Bash/Read/Grep
@@ -610,7 +610,7 @@ export const SWEEP_DELEGATION_NUDGE =
   `${SWEEP_DELEGATION_THRESHOLD}+ consecutive inline tool calls, zero dispatches — the whole `
   + 'stretch is riding the MAX rung. If a chunk of it is token-heavy mechanical work (bulk '
   + 'reads, sweeps, migrations, reformatting), ship that leg a rung down with the escalation '
-  + 'contract in the brief (OPERATIONAL_RULES § Model selection) so the delegate can hand hard '
+  + 'contract in the brief (PREFERENCES § Model selection) so the delegate can hand hard '
   + 'judgment back up instead of grinding. If the stretch genuinely needs top-rung thinking, '
   + 'carry on — make it a decision, not a default.';
 
@@ -685,7 +685,7 @@ export function run(input: HookInput): string | null {
         const phrase = matchDepthDirective(p);
         if (phrase) {
           logRoutingFire(sessionId, p, [{ skill: 'DEPTH', phrase }]);
-          fire(state, 'depth', now, `The principal directed depth ("${phrase}"). Their call outranks your judgment (claim 15): likely a run, not a chat turn — write done down, and name what the task earns (thinking skills, agents, research, verification) or state why inline is enough.`, out);
+          fire(state, 'depth', now, `The principal directed depth ("${phrase}"). Their call outranks your judgment (Constitution § The One Loop, dynamic range): likely a run, not a chat turn — write done down, and name what the task earns (thinking skills, agents, research, verification) or state why inline is enough.`, out);
         }
       }
 
@@ -780,7 +780,7 @@ export function run(input: HookInput): string | null {
       const tool = input.tool_name || '';
       const filePath = String((input.tool_input as Record<string, unknown>)?.file_path || '');
 
-      // ALWAYS-ON: destructive infra op (claim 16, v8.7.0). Fires on success —
+      // ALWAYS-ON: destructive infra op (Verification rule 6, v8.7.0). Fires on success —
       // the questions are about what must be verified AFTER the op, so run-gating
       // would miss exactly the "run already declared done" case that burned us.
       if (tool === 'Bash' && cooled(state, 'destructive-infra', now)) {

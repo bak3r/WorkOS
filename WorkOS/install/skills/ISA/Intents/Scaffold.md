@@ -44,7 +44,7 @@ A populated ISA at the canonical location, new or extended in place, carrying th
 
 ## Safety gates
 
-- **Substance mismatch:** caller steers "trivial" but the request is clearly deep multi-component work (or the reverse). Surface the mismatch; the principal's explicit call outranks judgment, but the break is never silent (Algorithm criterion 15).
+- **Substance mismatch:** caller steers "trivial" but the request is clearly deep multi-component work (or the reverse). Surface the mismatch; the principal's explicit call outranks judgment, but the break is never silent (Constitution § The One Loop, dynamic range).
 - **Missing required section:** CheckCompleteness blocks the return until filled.
 
 ## Output format
@@ -96,7 +96,7 @@ Reach: /pricing → button "Start trial" ; /account/billing → button "Manage p
 - [ ] ISC-13: Anti: the webhook is idempotent on event.id.
 ```
 
-**No changelog section (Algorithm v8.7.1 criterion 12).** `git log -- <isa-path>` is the authoritative change record and commit messages are its entries. The conjecture/refuted-by/learned/criterion-now trail lives in `## Learning` (the section formerly named `## Changelog`; it sits after `## Decisions` per the order table in `../References/CompleteGuide.md`, same four-piece C/R/L format), written at close only when understanding changed.
+**No changelog section (Constitution § Run contracts).** `git log -- <isa-path>` is the authoritative change record and commit messages are its entries. The conjecture/refuted-by/learned/criterion-now trail lives in `## Learning` (the section formerly named `## Changelog`; it sits after `## Decisions` per the order table in `../References/CompleteGuide.md`, same four-piece C/R/L format), written at close only when understanding changed.
 
 **Hold fog as fog.** Each genuinely unknown question goes into `## Not yet specified` as precisely as it can currently be stated (`- fog: <question> — <what must resolve before it sharpens>`). The graduation test: statable with a nameable falsifier → an ISC (even if blocked); statable but not yet probe-able → fog; beyond the vision → Out of Scope. Omit the section entirely when the work has no fog (most tasks).
 

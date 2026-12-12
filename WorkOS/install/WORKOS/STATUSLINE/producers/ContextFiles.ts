@@ -50,7 +50,7 @@ export function contextFiles(state: State): ContextFile[] {
     fresh.push(`${bytes}\t${path}`);
     found.push({ bytes, name });
   };
-  collect(join(state.root, "WORKOS_SYSTEM_PROMPT.md"), "WORKOS_SYSTEM_PROMPT.md");
+  collect(join(state.root, "CONSTITUTION.md"), "CONSTITUTION.md");
   collect(join(state.claude, "CLAUDE.md"), "CLAUDE.md");
   for (const rel of claudeImports(state)) collect(`${state.claude}/${rel}`, basename(rel));
   // A path carrying a tab or newline is never cached.

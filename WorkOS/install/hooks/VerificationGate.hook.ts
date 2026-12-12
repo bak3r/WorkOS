@@ -149,7 +149,7 @@ const T4_CODE = /\b(tests?\s+(pass|green|passing)|\d+\s*\/\s*\d+\s+(pass|green)|
 // versions behind), then "public is at v7.1.1, last commit 2026-07-29" (that
 // commit was local-only, one ahead of origin, never pushed).
 //
-// Why THIS subclass and not "factual claims" generally: OPERATIONAL_RULES already
+// Why THIS subclass and not "factual claims" generally: PREFERENCES already
 // legislates the vocabulary ("shipped/live/released mean PUBLIC — only after
 // CreateRelease"), so the detector enforces an existing contract instead of
 // inventing a taxonomy, and the evidence set is one command rather than semantic

@@ -21,7 +21,7 @@ Defined in `WORKOS/TOOLS/MutationTier.ts` as a closed allowlist (default-deny):
 |---|---|---|
 | **A** | Auto, set-overwrite | `PRINCIPAL_MEMORY.md`, `DA_MEMORY.md` |
 | **B** | Logged append + audit | `PROJECTS.md`, `CONTACTS.md`, `MEMORY/KNOWLEDGE/**`, `MEMORY/IDEAS/**` |
-| **C** | Propose-only (terminal approval via `ProposalDecide.ts`, or auto-apply at confidence ≥ 0.70) | `PRINCIPAL_IDENTITY.md`, `DA_IDENTITY.md`, `WRITINGSTYLE.md`, `DEFINITIONS.md`, `RESUME.md`, `OPERATIONAL_RULES.md` |
+| **C** | Propose-only (terminal approval via `ProposalDecide.ts`, or auto-apply at confidence ≥ 0.70) | `PRINCIPAL_IDENTITY.md`, `DA_IDENTITY.md`, `WRITINGSTYLE.md`, `DEFINITIONS.md`, `RESUME.md`, `PREFERENCES.md` |
 | **D** | Untouchable by memory subsystem | Everything else |
 
 A new file added to `~/.claude/` is Tier D by default until a code change promotes it.
@@ -43,7 +43,7 @@ A new file added to `~/.claude/` is Tier D by default until a code change promot
 | `USER/PRINCIPAL/WRITINGSTYLE.md` | C | Same | `proposal` (kind=style) | P1 extends |
 | `USER/DEFINITIONS.md` | C | Same | `proposal` (kind=definition) | P1 extends |
 | `USER/PRINCIPAL/RESUME.md` | C | Same | `proposal` (kind=resume) | P1 extends |
-| `USER/CONFIG/OPERATIONAL_RULES.md` | C | Same | `proposal` (kind=operational-rule) | P1 extends |
+| `USER/CONFIG/PREFERENCES.md` | C | Same | `proposal` (kind=operational-rule) | P1 extends |
 
 ### Curated by OTHER autonomic pipelines (orthogonal to MutationTier)
 
@@ -75,7 +75,7 @@ These files are Tier D AND have no other writer. {{PRINCIPAL_NAME}} writes direc
 | `USER/WORK/config.yaml` | Work-hub config; principal-curated |
 | `USER/CUSTOMIZATIONS/**` | Per-skill customizations; principal-curated |
 | All of `WORKOS/DOCUMENTATION/` source files (except auto-generated summary) | Architecture docs; principal-curated (the ArchitectureSummary derives FROM these) |
-| `CLAUDE.md`, `WORKOS_SYSTEM_PROMPT.md` | Constitutional layer; principal-curated |
+| `CLAUDE.md`, `CONSTITUTION.md` | Constitutional layer; principal-curated |
 | `hooks/`, `skills/`, `Algorithm/`, `Tools/` source | Code; principal-curated (the system has no auto-codegen path) |
 | `.env`, `settings.json`, `settings.system.json` | Operational config; principal-curated |
 

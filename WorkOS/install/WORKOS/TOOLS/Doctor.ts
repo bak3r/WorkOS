@@ -451,7 +451,7 @@ const CAPS: CapSpec[] = [
         const { checkSurvivingPlaceholders } = await import(enginePath);
         const roots = [
           join(CONFIG_ROOT, 'hooks'), join(CONFIG_ROOT, 'commands'), join(CONFIG_ROOT, 'agents'),
-          join(WORKOS_DIR, 'ALGORITHM'), join(WORKOS_DIR, 'WORKOS_SYSTEM_PROMPT.md'),
+          join(WORKOS_DIR, 'ALGORITHM'), join(WORKOS_DIR, 'CONSTITUTION.md'),
           join(CONFIG_ROOT, 'CLAUDE.md'), join(CONFIG_ROOT, 'settings.json'),
         ];
         let total = 0;

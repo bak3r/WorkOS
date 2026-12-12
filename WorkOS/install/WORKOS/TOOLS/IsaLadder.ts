@@ -572,7 +572,7 @@ export const DOC_ROOTS = [
   "WORKOS/DOCUMENTATION/Bunker",
   "skills/ISA",
   "skills/Development",
-  "WORKOS/WORKOS_SYSTEM_PROMPT.md",
+  "WORKOS/CONSTITUTION.md",
   "CLAUDE.md",
 ];
 const LEGACY_OK = /legacy|retired|retire|folded|folds|formerly|was `## |previous|pre-v2\.28|v2\.2[0-7]|Spec v2\.[0-9]\b|historical|still parse|accept|moves into|moved into|becomes|replaces|leftover/i;

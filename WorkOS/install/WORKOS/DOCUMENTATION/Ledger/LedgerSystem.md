@@ -23,7 +23,7 @@ The one-line test for what belongs to Ledger: **does it decide, record, or propa
 
 ## The scheme — always three levels, Major.Feature.Patch
 
-Every live version identifier in WorkOS is exactly three levels: **`Major.Feature.Patch`**. No two-level, no four. This binds the whole version surface — the OS version (`WORKOS/VERSION`), the Algorithm (`WORKOS/ALGORITHM/LATEST`), the system prompt, the ISA Format spec, Memory, every skill's `version:`, every hook's `@version`, every living doc's frontmatter `version:`, and any new component line. **This section is the standing rule's system home.** It does not live in `OPERATIONAL_RULES.md`: that is a per-principal USER file shipped as a stub, so a system-wide rule placed there would not survive into any install. A principal may restate it there for their own tree; the source of truth is here.
+Every live version identifier in WorkOS is exactly three levels: **`Major.Feature.Patch`**. No two-level, no four. This binds the whole version surface — the OS version (`WORKOS/VERSION`), the Algorithm (`WORKOS/ALGORITHM/LATEST`), the system prompt, the ISA Format spec, Memory, every skill's `version:`, every hook's `@version`, every living doc's frontmatter `version:`, and any new component line. **This section is the standing rule's system home.** It does not live in `PREFERENCES.md`: that is a per-principal USER file shipped as a stub, so a system-wide rule placed there would not survive into any install. A principal may restate it there for their own tree; the source of truth is here.
 
 | Level | Meaning | Gate |
 |-------|---------|------|
@@ -139,6 +139,6 @@ flowchart TD
 
 ## Cross-references
 
-- Standing rule — this doc, § The scheme (a principal's `WORKOS/USER/CONFIG/OPERATIONAL_RULES.md` may restate it, but that file ships as a stub and is not the source)
+- Standing rule — this doc, § The scheme (a principal's `WORKOS/USER/CONFIG/PREFERENCES.md` may restate it, but that file ships as a stub and is not the source)
 - Master architecture — `WORKOS/DOCUMENTATION/WorkosSystemArchitecture.md` § Ledger
 - Algorithm component changelog — `WORKOS/ALGORITHM/changelog.md`

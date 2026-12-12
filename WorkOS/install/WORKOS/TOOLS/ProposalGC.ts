@@ -57,7 +57,7 @@ const SECTION = "## Memory-System Proposals";
 
 // Always-loaded files that carry an auto-appended proposals section.
 const TARGETS = [
-  "WORKOS/USER/CONFIG/OPERATIONAL_RULES.md",
+  "WORKOS/USER/CONFIG/PREFERENCES.md",
   "WORKOS/USER/PROJECTS.md",
   "WORKOS/USER/PRINCIPAL/PRINCIPAL_IDENTITY.md",
   "WORKOS/USER/DIGITAL_ASSISTANT/DA_IDENTITY.md",

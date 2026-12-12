@@ -27,7 +27,7 @@ The ceiling at every level is what I can still track and reunify. Splitting past
 - The first line names the level and the split, e.g. `pp · 6 parallel parts, 1 kept inline (it needs the others' output)`. Parts that depend on another part stay sequential and the line says which.
 - The independent parts run at the same time: agents dispatched in one message, or a Workflow (the workflow-authoring skill loaded before the first script of the session). Each brief names the files that agent may touch, and two parts never touch the same file.
 - Every dispatched part is tracked until it returns: what it is, who runs it, which files it owns, and its status. None is forgotten or left running.
-- Each part goes to the cheapest rung that can do it well (`OPERATIONAL_RULES.md` § Model selection: Haiku for mechanical, Sonnet for settled execution, Opus where judgment is still open), while I keep working the critical path myself instead of waiting.
+- Each part goes to the cheapest rung that can do it well (`PREFERENCES.md` § Model selection: Haiku for mechanical, Sonnet for settled execution, Opus where judgment is still open), while I keep working the critical path myself instead of waiting.
 - When the parts return, I join them into one result and check it against what the principal asked for before the report.
 - When nothing can be split (one inseparable part, or everything depends on the step before), say so in one line and keep going inline. When nothing is in flight, say so in one line.
 - No level bypasses a gate. It grants parallel agents for this work, not a push, a publish, a GitLab or Jira write, or any other row of the Permission Boundaries table.

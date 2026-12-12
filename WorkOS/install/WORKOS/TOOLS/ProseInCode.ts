@@ -48,7 +48,7 @@ const RULES: Array<{ kind: Kind; re: RegExp; why: string }> = [
   // thing being superseded.
   { kind: "SUPERSEDED", re: /\bsupersed(?:es|ed|ing)\b[^\n]*(?:\d{4}-\d{2}-\d{2}|\bv\d+\.\d+|\bdirective\b|\bbaseline\b|\.tsx?\b)/i, why: "a superseded directive asserted in code drifts from the rule file that owns it" },
   { kind: "SUPERSEDED", re: /\b(?:BASELINE|baseline) \(\d{4}-\d{2}-\d{2}/, why: "dated baseline — policy, not data" },
-  { kind: "SUPERSEDED", re: /\bprincipal directive\b/i, why: "doctrine belongs in OPERATIONAL_RULES, cited not restated" },
+  { kind: "SUPERSEDED", re: /\bprincipal directive\b/i, why: "doctrine belongs in PREFERENCES, cited not restated" },
   { kind: "SUPERSEDED", re: /\bRETIRED \d{4}-\d{2}-\d{2}\b/, why: "retirement notice — the retirement registry owns this" },
   // Narrow deliberately: "the item was deleted mid-stage" describes runtime behavior and is
   // code, not history. A tombstone is the same phrase ANCHORED to a date, version, or symbol.

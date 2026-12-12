@@ -5,25 +5,25 @@
 
 @WORKOS/DOCUMENTATION/ARCHITECTURE_SUMMARY.md
 # Sandbox opt-in (`ActivateImports.ts --with-system-prompt`): imports the constitution for plain `claude` sessions (sbx TUI); the `workos` launcher then skips its own copy.
-# @WORKOS/WORKOS_SYSTEM_PROMPT.md
+# @WORKOS/CONSTITUTION.md
 # Identity @-imports below are activated by the agentic `/WorkOS setup` (via `skills/WorkOS/Tools/ActivateImports.ts`) once the principal scaffolds USER files.
 # Claude Code follows nested @-imports only to a limited depth; identity files are listed here directly so the startup set is explicit in one place (upstream public issue #2233, @jacobo-ortiz).
 # @WORKOS/USER/TELOS/PRINCIPAL_TELOS.md
 # @WORKOS/USER/PRINCIPAL/PRINCIPAL_IDENTITY.md
 # @WORKOS/USER/DIGITAL_ASSISTANT/DA_IDENTITY.md
 # @WORKOS/USER/PROJECTS.md
-# @WORKOS/USER/CONFIG/OPERATIONAL_RULES.md
+# @WORKOS/USER/CONFIG/PREFERENCES.md
 
 ## Constitutional layer
 
-Constitutional rules, the unified response format, verification doctrine, hard prohibitions, security protocol, and operational rules all live in the system prompt: `WORKOS/WORKOS_SYSTEM_PROMPT.md`. The `workos` launcher appends it to Claude Code's system prompt; a sandbox install can instead @-import it above, so plain `claude` sessions get it too (never both). When this file and the system prompt disagree, the system prompt wins.
+Constitutional rules, the unified response format, the Algorithm and what makes a run complete, verification doctrine, hard prohibitions, security protocol, and operational rules all live in the Constitution: `WORKOS/CONSTITUTION.md`. The `workos` launcher appends it to Claude Code's system prompt; a sandbox install can instead @-import it above, so plain `claude` sessions get it too (never both). The principal's own rules live in `WORKOS/USER/CONFIG/PREFERENCES.md`. When this file and the Constitution disagree, the Constitution wins.
 
-This file is the **routing table** — it tells you where everything lives. The only mandatory startup `@`-import shipped with public WorkOS is `ARCHITECTURE_SUMMARY`. The five identity files (`PRINCIPAL_TELOS`, `PRINCIPAL_IDENTITY`, `DA_IDENTITY`, `PROJECTS`, `OPERATIONAL_RULES`) are commented out above — the agentic `/WorkOS setup` (via `skills/WorkOS/Tools/ActivateImports.ts`) uncomments them once the principal's USER scaffold is populated. Claude Code follows nested `@`-imports only to a limited depth; identity files are listed here directly so the startup set is explicit in one place. Everything below is **on-demand** lookup. Paths are relative to `~/.claude/` unless noted.
+This file is the **routing table** — it tells you where everything lives. The only mandatory startup `@`-import shipped with public WorkOS is `ARCHITECTURE_SUMMARY`. The five identity files (`PRINCIPAL_TELOS`, `PRINCIPAL_IDENTITY`, `DA_IDENTITY`, `PROJECTS`, `PREFERENCES`) are commented out above — the agentic `/WorkOS setup` (via `skills/WorkOS/Tools/ActivateImports.ts`) uncomments them once the principal's USER scaffold is populated. Claude Code follows nested `@`-imports only to a limited depth; identity files are listed here directly so the startup set is explicit in one place. Everything below is **on-demand** lookup. Paths are relative to `~/.claude/` unless noted.
 
 ## WorkOS System (paths under `WORKOS/DOCUMENTATION/` unless noted)
 
 - **Thesis** — `WorkOs/WorkOsThesis.md` (canonical source of truth)
-- **System prompt** — `WORKOS/WORKOS_SYSTEM_PROMPT.md` (appended via `--append-system-prompt-file` by the `workos` launcher, or @-imported above in a sandbox install; home of the constitutional rules and response format)
+- **Constitution** — `WORKOS/CONSTITUTION.md` (appended via `--append-system-prompt-file` by the `workos` launcher, or @-imported above in a sandbox install; home of the constitutional rules, the response format and the Algorithm)
 - **System architecture** — `WorkosSystemArchitecture.md` (master doc)
 - **Architecture summary** — `ARCHITECTURE_SUMMARY.md` (loaded via @-import)
 - **Core components** (canonical two-tier component map) — `CoreComponents.md`
@@ -78,7 +78,7 @@ Populated during `/WorkOS setup`. Typical layout:
 
 - Integration configs — `INTEGRATIONS/*.yaml`
 - Work system — `WORK/config.yaml`
-- Secrets — `~/.claude/.env` (canonical; see OPERATIONAL_RULES.md)
+- Secrets — `~/.claude/.env` (canonical; see PREFERENCES.md)
 
 ## Project-Specific Rules
 

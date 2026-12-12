@@ -213,9 +213,9 @@ function smokeTest(): number {
       why: "CLAUDE.md is code-doctrine, untouchable",
     },
     {
-      path: pathResolve(CLAUDE_ROOT, "WORKOS/WORKOS_SYSTEM_PROMPT.md"),
+      path: pathResolve(CLAUDE_ROOT, "WORKOS/CONSTITUTION.md"),
       expected: "D",
-      why: "WORKOS_SYSTEM_PROMPT.md is constitutional, untouchable",
+      why: "CONSTITUTION.md is constitutional, untouchable",
     },
     {
       path: pathResolve(CLAUDE_ROOT, "WORKOS/ALGORITHM/v6.9.0.md"),

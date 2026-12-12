@@ -230,7 +230,7 @@ function stampTarget(absPath: string): void {
 }
 
 export function applyProposalEdit(targetFile: string, editText: string): { ok: true } | { ok: false; reason: string } {
-  // A proposal's targetFile is root-relative (e.g. "WORKOS/USER/CONFIG/OPERATIONAL_RULES.md").
+  // A proposal's targetFile is root-relative (e.g. "WORKOS/USER/CONFIG/PREFERENCES.md").
   // Resolve it against ~/.claude so it works regardless of the process CWD: a caller running
   // from another directory resolved a bare relative path to a nonexistent nested path and every
   // apply failed with "target file missing" even though the file was present (public PR #1507,

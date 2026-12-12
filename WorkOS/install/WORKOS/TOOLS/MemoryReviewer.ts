@@ -377,7 +377,7 @@ PROPOSAL SUBTYPES (target_kind → target_file → what to emit):
   Emit when: ${PRINCIPAL_NAME} mentions a career fact (new role, certification, achievement, year of service) that should land in the resume.
   Example: edit="- 2026: promoted to senior engineer; led the payments API migration".
 
-- operational-rule → WORKOS/USER/CONFIG/OPERATIONAL_RULES.md
+- operational-rule → WORKOS/USER/CONFIG/PREFERENCES.md
   Emit when: ${PRINCIPAL_NAME} states an operating directive about HOW ${DA_NAME}/WorkOS should handle a class of work — tooling preference, deployment ritual, repo convention, environment-specific behavior.
   Example: edit="**Ship-it directive** — when ${PRINCIPAL_NAME} says 'ship it' on a service repo, deploy AND push to main in one atomic operation".
 

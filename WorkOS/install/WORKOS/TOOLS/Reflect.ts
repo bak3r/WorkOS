@@ -9,7 +9,7 @@
  * one malformed line (an unescaped \Z) made the whole file unstreamable by jq —
  * the file the /algo loop reads.
  *
- * The worse defect was `within_budget`. Algorithm claim 15 checks spend via
+ * The worse defect was `within_budget`. The Constitution's spend rule (§ The One Loop, dynamic range) is checked via
  * "SELF + reflection within_budget", and self-attestation returned true in
  * nearly all records. Over the same period SpendAuditor — which already runs
  * on its own trigger set — disagreed on the large majority of them. Two

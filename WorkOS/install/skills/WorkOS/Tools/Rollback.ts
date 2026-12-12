@@ -30,7 +30,8 @@ function arg(a: string[], flag: string): string | undefined {
   return i >= 0 && a[i + 1] && !a[i + 1].startsWith("--") ? a[i + 1] : undefined;
 }
 
-export interface Step { op: "remove" | "restore-move" | "restore-copy"; path: string; backup?: string; from: LedgerEntry }
+/** noClobber: put the file back only if nothing sits at its path now (a user-data file moved aside). */
+export interface Step { op: "remove" | "restore-move" | "restore-copy"; path: string; backup?: string; from: LedgerEntry; noClobber?: boolean }
 
 /** Reverse replay plan for one run (pure). Backups restore once, from the run's first copy. */
 export function planRollback(entries: LedgerEntry[], run: string, opts: { keepUserData?: boolean } = {}): { steps: Step[]; skipped: Step[] } {
@@ -48,8 +49,12 @@ export function planRollback(entries: LedgerEntry[], run: string, opts: { keepUs
       s = { op: "restore-copy", path: e.path, backup: e.backup, from: e };
     }
     if (!s) continue;
-    if (opts.keepUserData && isAbsolute(s.path)) skipped.push(s);
-    else steps.push(s);
+    // Keeping user data never strands it: a user file the run moved aside (a rename carry) still
+    // comes back, but never over a file that sits at its path now. Removes and overwrites are skipped.
+    if (opts.keepUserData && isAbsolute(s.path)) {
+      if (s.op === "restore-move") steps.push({ ...s, noClobber: true });
+      else skipped.push(s);
+    } else steps.push(s);
   }
   return { steps, skipped };
 }
@@ -69,7 +74,10 @@ export function executeRollback(root: string, run: string, steps: Step[], opts: 
       } else {
         const b = join(root, s.backup!);
         if (!lstatSync(b, { throwIfNoEntry: false })) { failures.push(`${show(s)}: backup missing`); continue; }
-        if (lstatSync(p, { throwIfNoEntry: false })) rmSync(p, { recursive: true, force: true });
+        if (lstatSync(p, { throwIfNoEntry: false })) {
+          if (s.noClobber) { failures.push(`${show(s)}: a file already sits at ${p}; left both in place`); continue; }
+          rmSync(p, { recursive: true, force: true });
+        }
         mkdirSync(dirname(p), { recursive: true });
         if (s.op === "restore-move") renameSync(b, p);
         else cpSync(b, p, { recursive: true, verbatimSymlinks: true, preserveTimestamps: true });
@@ -132,9 +140,10 @@ function main(): void {
     process.exit(0);
   }
 
-  const { done, failures } = executeRollback(root, run, steps, { keepBackup: a.includes("--keep-backup") });
+  // A skipped step still points at its backup, so the backup is kept whenever one was skipped.
+  const { done, failures } = executeRollback(root, run, steps, { keepBackup: a.includes("--keep-backup") || skipped.length > 0 });
   console.log(JSON.stringify({ ok: failures.length === 0, root, run, restored: done.length, skipped: skipped.map(show), failures,
-    note: failures.length ? "some steps failed — the backup was kept; fix and re-run" : "root restored to its pre-install state for this run" }, null, 2));
+    note: failures.length ? "some steps failed — the backup was kept; fix and re-run" : skipped.length ? "restored; user-data steps were skipped, so the backup was kept" : "root restored to its pre-install state for this run" }, null, 2));
   process.exit(failures.length === 0 ? 0 : 1);
 }
 

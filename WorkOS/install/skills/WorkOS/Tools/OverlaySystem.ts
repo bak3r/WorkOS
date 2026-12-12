@@ -17,7 +17,7 @@
  *
  *   hooks/ · skills/ (not skills/WorkOS, which install.sh replaces) · agents/ · commands/ ·
  *   every WORKOS/ entry the payload ships except USER, MEMORY and VERSION ·
- *   plus CLAUDE.md and WORKOS/WORKOS_SYSTEM_PROMPT.md
+ *   plus CLAUDE.md and WORKOS/CONSTITUTION.md
  *
  * Never touched: USER/ (the principal's tree), WORKOS/MEMORY/ (per-install state),
  * settings.json (hook registrations — InstallHooks owns that merge), node_modules, .git.
@@ -54,9 +54,9 @@
 import { chmodSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, rmdirSync, statSync, writeFileSync, type Stats } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, join, relative } from "node:path";
-import { detectDevTree, isTemplateFile, isTestFile } from "./InstallEngine";
+import { detectDevTree, isTemplateFile, isTestFile, setSystemPromptImport } from "./InstallEngine";
 import { atomicWriteText } from "./lib/atomic-write";
-import { blockState, buildBlock, findBlock, upsertBlock } from "./lib/claude-md";
+import { blockState, buildBlock, currentImport, findBlock, SYSTEM_PROMPT_LINE, upsertBlock } from "./lib/claude-md";
 import { Classifier, WORKOS_TOKENS, loadWorkosManifests, workosFillValues, workosReleaseMatch } from "./lib/inventory";
 import { Ledger, addedPaths, readManifest } from "./lib/ledger";
 
@@ -99,7 +99,7 @@ const SYSTEM_TREES: Array<[string, string]> = [
 ];
 
 /** WORKOS/ entries that are never overlaid: the principal's data, per-install state, the marker (written last). */
-const RUNTIME_KEEP = new Set(["USER", "MEMORY", "VERSION", "WORKOS_SYSTEM_PROMPT.md", "node_modules", ".git"]);
+const RUNTIME_KEEP = new Set(["USER", "MEMORY", "VERSION", "CONSTITUTION.md", "node_modules", ".git"]);
 
 /** install.sh replaces skills/WorkOS whole (backing up the old one); the overlay never writes there. */
 const BOOTSTRAP_OWNED = "skills/WorkOS";
@@ -126,7 +126,7 @@ function runtimeEntries(payloadInstall: string): { trees: Array<[string, string]
  * and the system prompt), so we snapshot the existing copy before overwriting it.
  */
 const SYSTEM_FILES: Array<[string, string, boolean]> = [
-  ["WORKOS/WORKOS_SYSTEM_PROMPT.md", "WORKOS/WORKOS_SYSTEM_PROMPT.md", true],
+  ["WORKOS/CONSTITUTION.md", "WORKOS/CONSTITUTION.md", true],
   ["CLAUDE.template.md", "CLAUDE.md", true],
 ];
 
@@ -141,7 +141,7 @@ function stamp(): string {
 }
 
 type Op = "create" | "update" | "beside" | "retire";
-interface Action { op: Op; src?: string; dst: string; rel: string }
+interface Action { op: Op; src?: string; dst: string; rel: string; keepSystemPrompt?: boolean }
 
 interface OverlayResult {
   what: string;
@@ -260,7 +260,11 @@ function retire(o: Owner, payloadInstall: string, inScope: (rel: string) => bool
     const st = lstatSync(abs, { throwIfNoEntry: false });
     if (!st?.isFile()) continue;
     if (!mayOverwrite(o, abs)) { r.keptYours.push(rel); continue; }
-    if (workosReleaseMatch(rel, readFileSync(abs)).equal) {
+    const match = workosReleaseMatch(rel, readFileSync(abs));
+    if (match.equal) {
+      // A retired copy still carries the install's names; a renamed file (2.1.0: the system
+      // prompt became CONSTITUTION.md) may have been the only place one was written.
+      learn(o, match.values);
       r.retired.push(rel);
       r.actions.push({ op: "retire", dst: abs, rel });
     } else r.retiredKept.push(rel);
@@ -308,6 +312,7 @@ function execute(o: Owner, r: OverlayResult): void {
       mkdirSync(dirname(a.dst), { recursive: true });
       writeFileSync(a.dst, bytes);
       chmodSync(a.dst, statSync(a.src!).mode & 0o777); // a hook runs by path: keep the payload's executable bit
+      if (a.keepSystemPrompt) setSystemPromptImport(a.dst, true, true);
     } catch (err) {
       r.failures.push(`${a.op} ${a.rel}: ${String(err)}`);
     }
@@ -347,9 +352,15 @@ function overlayFile(src: string, dst: string, what: string, apply: boolean, bac
     // WorkOS's own CLAUDE.md always differs from the template once ActivateImports has run, so
     // the release check would call it edited every time. It is replaced, backed up first, and
     // Update step 6 re-activates the imports.
-    if (workosFillValues(src, readFileSync(dst))) { r.current = 1; return r; }
+    // Compared with the constitution import put back to the template's dormant form, so a sandbox
+    // install whose only difference is that switched-on import is current, not rewritten each run.
+    const dormantSp = readFileSync(dst, "utf8").split("\n").map((l) => (l.trim() === SYSTEM_PROMPT_LINE ? `# ${SYSTEM_PROMPT_LINE}` : l)).join("\n");
+    if (workosFillValues(src, Buffer.from(dormantSp))) { r.current = 1; return r; }
     r.updated = 1;
-    r.actions.push({ op: "update", src, dst, rel: "CLAUDE.md" });
+    // A sandbox install turned the constitution import on (ActivateImports --with-system-prompt); the
+    // template ships it off, so the replacement carries it, under its current name.
+    const keepSystemPrompt = readFileSync(dst, "utf8").split("\n").some((l) => currentImport(l.trim()) === SYSTEM_PROMPT_LINE);
+    r.actions.push({ op: "update", src, dst, rel: "CLAUDE.md", keepSystemPrompt });
     if (apply) r.backupPath = o.ledger().backupPathFor(dst);
     return r;
   }
@@ -421,6 +432,8 @@ function main(): void {
     rel !== BOOTSTRAP_OWNED && !rel.startsWith(BOOTSTRAP_OWNED + "/") &&
     !rel.split("/").some((seg) => SKIP_DIRS.has(seg)) &&
     [...scope].some((d) => rel === d || rel.startsWith(d + "/")) ||
+    // the 2.0.x system prompt, renamed to WORKOS/CONSTITUTION.md in 2.1.0
+    rel === "WORKOS/WORKOS_SYSTEM_PROMPT.md" ||
     // a whole WORKOS/ subtree a past release shipped and this one dropped
     /^WORKOS\/[^/]+\//.test(rel) && !RUNTIME_KEEP.has(rel.split("/")[1])));
 

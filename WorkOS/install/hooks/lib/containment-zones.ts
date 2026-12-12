@@ -96,7 +96,7 @@ export const CONTAINMENT_ZONES: readonly ContainmentZone[] = [
     patterns: [
       "WORKOS/Backups/**",
     ],
-    description: "Pre-sanitization snapshots of SYSTEM files (e.g. WORKOS_SYSTEM_PROMPT pre-restructure copies). Legitimately retain identity literals from before sanitization; never ship publicly. Already excluded from staging by RSYNC_EXCLUDES — this zone makes DenyListCheck classify them as private-zone rather than real-leak.",
+    description: "Pre-sanitization snapshots of SYSTEM files (e.g. CONSTITUTION pre-restructure copies). Legitimately retain identity literals from before sanitization; never ship publicly. Already excluded from staging by RSYNC_EXCLUDES — this zone makes DenyListCheck classify them as private-zone rather than real-leak.",
   },
   {
     name: "skill-runtime-data",

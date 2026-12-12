@@ -8,7 +8,7 @@
  * curated file a proposal belongs to. It says nothing about SCOPE — whether the
  * rule is global doctrine or scoped to one skill, one project, or one hook.
  *
- * Without a scope axis every rule-shaped signal lands in OPERATIONAL_RULES.md,
+ * Without a scope axis every rule-shaped signal lands in PREFERENCES.md,
  * which is @-imported on EVERY turn. Audit 2026-07-31: of the 10 entries in that
  * file's proposals tail, 7 were skill- or project-scoped (FTC disclosure →
  * _SOCIALPOST, Discussions triage → _WORKOS, portal onboarding → Vector) and 2

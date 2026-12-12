@@ -70,7 +70,7 @@ export                      rewrite the redacted snapshot
 
 Values never enter the graph. Collectors read names only, and `exportSnapshot()` blanks credential attrs before the snapshot is written.
 
-**Destructive-op doctrine:** `atlas owns`/`atlas blast` are DERIVED EVIDENCE for Algorithm claim 16 — run them for the blast-radius preview, then confirm against the provider's authority API before any delete. Atlas never replaces the authority; the CLI prints this reminder on every owns/blast call.
+**Destructive-op doctrine:** `atlas owns`/`atlas blast` are DERIVED EVIDENCE for Verification rule 6 (restore-parity) — run them for the blast-radius preview, then confirm against the provider's authority API before any delete. Atlas never replaces the authority; the CLI prints this reminder on every owns/blast call.
 
 ## What it catches (live examples from first sync)
 

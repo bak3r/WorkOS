@@ -335,7 +335,7 @@ function enqueueProposal(item: TypedItem & { type: "proposal" }): { ok: true; id
   // ── Scope gate (2026-07-31) ────────────────────────────────────────────────
   // `target_kind` decides WHICH curated file a proposal belongs to; it says
   // nothing about WHO needs the rule loaded. Without a scope axis every
-  // rule-shaped signal landed in an @-imported file. Audit of OPERATIONAL_RULES'
+  // rule-shaped signal landed in an @-imported file. Audit of PREFERENCES'
   // tail: 7 of 10 entries were skill- or project-scoped, carried into every turn
   // for the benefit of one skill.
   //

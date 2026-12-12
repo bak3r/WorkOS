@@ -18,7 +18,7 @@ const countMd = (dir: string): number => { try { return readdirSync(dir).filter(
 /** Tokens a fresh session starts with, before the first API call reports any. */
 function estimateTokens(state: State): number {
   let est = 5000 + 12000; // harness system prompt + tool definitions
-  let bytes = bytesOf(join(state.root, "WORKOS_SYSTEM_PROMPT.md"));
+  let bytes = bytesOf(join(state.root, "CONSTITUTION.md"));
   if (existsSync(join(state.claude, "CLAUDE.md"))) {
     bytes += bytesOf(join(state.claude, "CLAUDE.md"));
     for (const rel of claudeImports(state)) bytes += bytesOf(`${state.claude}/${rel}`);

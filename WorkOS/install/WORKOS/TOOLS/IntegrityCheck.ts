@@ -59,6 +59,7 @@ import { createHash } from 'crypto';
 import { findRuleDuplicates } from './lib/rule-duplication';
 import { ASCENT, type AscentState } from './ascent';
 import { homedir } from "node:os";
+import { isNotMeasured } from './lib/not-measured';
 
 const HOME = process.env.HOME ?? process.env.USERPROFILE ?? homedir();
 const CLAUDE_DIR = getClaudeDir();
@@ -1125,11 +1126,11 @@ function checkCarrierProbe(): void {
 // appearing in two different rule surfaces is a duplicate — the fix is one full
 // statement + a pointer, never a second copy.
 const RULE_SURFACES: readonly string[] = [
-  'WORKOS/WORKOS_SYSTEM_PROMPT.md',
+  'WORKOS/CONSTITUTION.md',
   'CLAUDE.md',
   'WORKOS/ALGORITHM/LATEST', // sentinel — expands to the current doctrine file
   'WORKOS/RULES', // sentinel — expands to every .md in the dir
-  'WORKOS/USER/CONFIG/OPERATIONAL_RULES.md',
+  'WORKOS/USER/CONFIG/PREFERENCES.md',
   'WORKOS/USER/CONFIG/OperationalRulesExpanded.md',
 ];
 
@@ -1229,7 +1230,7 @@ function checkRetiredTokens(): void {
   for (const root of roots) {
     files.push(...findFiles(root, ['-type', 'f', '(', '-name', '*.md', '-o', '-name', '*.hbs', ')']));
   }
-  files.push(join(CLAUDE_DIR, 'CLAUDE.md'), join(CLAUDE_DIR, 'WORKOS', 'WORKOS_SYSTEM_PROMPT.md'));
+  files.push(join(CLAUDE_DIR, 'CLAUDE.md'), join(CLAUDE_DIR, 'WORKOS', 'CONSTITUTION.md'));
   // Only the CURRENT doctrine file is live; old versions, modes/, and the changelog are history.
   try {
     const v = readFileSync(join(CLAUDE_DIR, 'WORKOS', 'ALGORITHM', 'LATEST'), 'utf8').trim();
@@ -1297,7 +1298,7 @@ function checkRetirementRegistry(): void {
   const roots = [join(CLAUDE_DIR, 'WORKOS', 'DOCUMENTATION'), join(CLAUDE_DIR, 'WORKOS', 'RULES')];
   const files: string[] = [];
   for (const root of roots) files.push(...findFiles(root, ['-type', 'f', '-name', '*.md']));
-  files.push(join(CLAUDE_DIR, 'CLAUDE.md'), join(CLAUDE_DIR, 'WORKOS', 'WORKOS_SYSTEM_PROMPT.md'));
+  files.push(join(CLAUDE_DIR, 'CLAUDE.md'), join(CLAUDE_DIR, 'WORKOS', 'CONSTITUTION.md'));
 
   // date -> first place it was declared, so the finding names where to look.
   const declared = new Map<string, string>();
@@ -1404,7 +1405,7 @@ function checkGateCounts(): void {
   ];
   const files: string[] = [];
   for (const root of roots) files.push(...findFiles(root, ['-name', '*.md', '-type', 'f']));
-  files.push(join(CLAUDE_DIR, 'CLAUDE.md'), join(CLAUDE_DIR, 'WORKOS', 'WORKOS_SYSTEM_PROMPT.md'));
+  files.push(join(CLAUDE_DIR, 'CLAUDE.md'), join(CLAUDE_DIR, 'WORKOS', 'CONSTITUTION.md'));
   // Up to two intervening lowercase words so "15 security scrub gates" is caught too.
   // Negative lookbehind kills date fragments ("2026-07-16 after both gates").
   const countRe = /(?<![\d-])\b(\d{1,2})[ -](?:[a-z-]+ ){0,2}gates?\b/g;
@@ -1641,7 +1642,7 @@ function checkPermissionRuleShape(): void {
 
 // 16. model-rung-pin — the main loop actually runs the rung doctrine claims it runs.
 //
-// Algorithm §Spend and OPERATIONAL_RULES § Model selection both state the main loop is
+// Algorithm §Spend and PREFERENCES § Model selection both state the main loop is
 // pinned to the top rung "by config, not by election". v8.17.0 shipped the `//model`
 // RATIONALE STRING into settings.json and never wrote the `model` key beside it, so every
 // session since ran a rung below doctrine while both documents asserted otherwise, and
@@ -1793,7 +1794,8 @@ if (jsonOutput) {
     totalBlocking,
     totalInfo,
     changeWindow,
-    checks: checks.map(c => ({ name: c.name, ok: c.ok, blocking: c.blockingCount, info: c.infoCount, note: c.note, findings: c.findings })),
+    notMeasured: checks.filter(isNotMeasured).length,
+    checks: checks.map(c => ({ name: c.name, ok: c.ok, blocking: c.blockingCount, info: c.infoCount, notMeasured: isNotMeasured(c), note: c.note, findings: c.findings })),
   }, null, 2));
 } else {
   const G = '\x1b[32m', R = '\x1b[31m', Y = '\x1b[33m', DIM = '\x1b[2m', RST = '\x1b[0m';
@@ -1807,9 +1809,10 @@ if (jsonOutput) {
     console.log(`${DIM}Change window: no prior run stamp — first stamped run, full-tree scope${RST}\n${'─'.repeat(60)}`);
   }
   for (const c of checks) {
-    const icon = c.blockingCount > 0 ? `${R}✗${RST}` : c.infoCount > 0 ? `${Y}!${RST}` : `${G}✓${RST}`;
+    const unmeasured = isNotMeasured(c);
+    const icon = c.blockingCount > 0 ? `${R}✗${RST}` : c.infoCount > 0 ? `${Y}!${RST}` : unmeasured ? `${Y}⊘${RST}` : `${G}✓${RST}`;
     if (quiet && c.blockingCount === 0 && c.infoCount === 0) continue;
-    console.log(`${icon} ${c.name.padEnd(20)} ${DIM}${c.note ?? ''}${RST}`);
+    console.log(`${icon} ${c.name.padEnd(20)} ${DIM}${unmeasured ? 'NOT MEASURED: ' : ''}${c.note ?? ''}${RST}`);
     // Blocking findings always print. Non-blocking print only with --verbose (default rolls them to the note count).
     for (const f of c.findings) {
       if (!f.blocking && !verbose) continue;
@@ -1820,7 +1823,8 @@ if (jsonOutput) {
   console.log(`${'─'.repeat(60)}`);
   for (const se of scanErrors) console.log(`${R}⚠ SCAN ERROR${RST} ${se}`);
   const verdict = scanErrors.length > 0 ? `${R}SCAN ERROR (exit 2)${RST}` : totalBlocking > 0 ? `${R}${totalBlocking} BLOCKING${RST}` : `${G}CLEAN${RST}`;
-  console.log(`Verdict: ${verdict}  ${DIM}(${totalInfo} non-blocking info)${RST}`);
+  const notMeasuredCount = checks.filter(isNotMeasured).length;
+  console.log(`Verdict: ${verdict}  ${DIM}(${totalInfo} non-blocking info${notMeasuredCount > 0 ? `, ${notMeasuredCount} NOT MEASURED` : ''})${RST}`);
   console.log(`${DIM}Tier: deterministic (structural + reference integrity). Semantic drift — docs describing changed behavior — is only caught by /ic --deep.${RST}\n`);
   if (deep) {
     console.log(`${DIM}--deep: run the 12-agent deep audit via the release/maintenance skill's integrity-check workflow.${RST}\n`);

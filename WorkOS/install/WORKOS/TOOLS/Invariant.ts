@@ -1,7 +1,7 @@
 /**
  * Invariant — runtime assertion for impossible states in state-mutating code.
  *
- * Doctrine (OPERATIONAL_RULES § Code invariants): every function that mutates
+ * Doctrine (PREFERENCES § Code invariants): every function that mutates
  * persistent state asserts its invariants before writing. This helper is that
  * assert. It exists for "can't happen" programmer-error states, where a wrong
  * value would otherwise persist silently and corrupt every later read.

@@ -22,7 +22,7 @@ The WorkOS status line, rendered by one Bun process. Ported from upstream 8.761.
 | doctor | Doctor's capability delta line, only when there is one | `MEMORY/STATE/capabilities-statusline.txt` |
 | version | Algorithm version and default model, in a narrower pane or with `WORKOS_STATUSLINE_FULL=1` | `ALGORITHM/LATEST`, stdin |
 | models | the four Claude rungs from `TOOLS/models.ts`, each lit with its share of this session's output tokens | `TOOLS/ModelMix.ts` over the transcript |
-| context | the context meter, coloured by model mix, and the startup load (LD) | stdin `context_window`, `CLAUDE.md` and its imports, `WORKOS_SYSTEM_PROMPT.md` |
+| context | the context meter, coloured by model mix, and the startup load (LD) | stdin `context_window`, `CLAUDE.md` and its imports, `CONSTITUTION.md` |
 | account | `AMAZON BEDROCK` and the AWS region on Bedrock, else the signed-in Claude Code address | env, `~/.claude.json` |
 
 Not ported from upstream: location, weather and tide (no egress in a sandbox), life ratings, Synapse inputs, Claude and Codex plan usage and money (Bedrock bills per token through AWS and reports no plan meter), cosmos, the quote, the herdr sidebar report, and the `statusline-fast` Rust front end (the Bun path is fast enough for a 5-second refresh).

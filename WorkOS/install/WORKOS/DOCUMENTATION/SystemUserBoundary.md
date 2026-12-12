@@ -31,7 +31,7 @@ Generic code, documentation, and templates that make up the WorkOS system tree. 
 | `~/.claude/skills/WorkOS/install/install.sh` | SYSTEM (installer bootstrap — ships inside the `WorkOS/` skill; there is no root-level `install.sh` in a release) |
 | `~/.claude/LICENSE` | SYSTEM |
 | `~/.claude/.gitignore`, `.gitattributes`, `.gitmodules`, `.mcp.json`, `.lsp.json`, `bunfig.toml` | SYSTEM (config) |
-| `~/.claude/WORKOS/WORKOS_SYSTEM_PROMPT.md` | SYSTEM (after Phase C — operational rules with user-specific content move out) |
+| `~/.claude/WORKOS/CONSTITUTION.md` | SYSTEM (after Phase C — operational rules with user-specific content move out) |
 | `~/.claude/WORKOS/VERSION` | SYSTEM |
 | `~/.claude/WORKOS/WORKOS_StatusLine.sh` | SYSTEM |
 | `~/.claude/WORKOS/ALGORITHM/**` | SYSTEM |
@@ -69,7 +69,7 @@ The boundary itself — the documented contract by which SYSTEM code reads USER 
 | `~/.claude/WORKOS/TOOLS/WorkosConfig.ts` | INTERFACE — typed loader, ships in SYSTEM (after Phase F) |
 | `~/.claude/WORKOS/USER/CONFIG/WORKOS_CONFIG.{json\|yaml\|toml}` | INTERFACE — user-supplied implementation (after Phase F; format pending ISC-56.1) |
 | `WORKOS/USER/CONFIG/settings.user.json` | INTERFACE — user settings overlay (after Phase B); absent on a fresh install, created when you first add an override |
-| `~/.claude/WORKOS/USER/CONFIG/OPERATIONAL_RULES.md` | INTERFACE — user-specific operational rules (after Phase C); @-imported directly from `~/.claude/CLAUDE.md` since CC does not follow transitive @-imports |
+| `~/.claude/WORKOS/USER/CONFIG/PREFERENCES.md` | INTERFACE — user-specific operational rules (after Phase C); @-imported directly from `~/.claude/CLAUDE.md` since CC does not follow transitive @-imports |
 | `~/.claude/WORKOS/USER/INTEGRATIONS/*.yaml` | INTERFACE — typed config for integrations (homebridge, unifi, airgradient, work-system, etc.) |
 
 ### RUNTIME-STATE
@@ -117,7 +117,7 @@ This document is the Phase A deliverable. Phases B–H land progressively. Each 
 |------:|---|---|
 | A | This doc + classification CSV + violations.md | Boundary becomes legible |
 | B | `settings.json` split into system + user overlay | settings.json moves to SYSTEM, leaks → user file |
-| C | `CLAUDE.md` + `WORKOS_SYSTEM_PROMPT.md` split | Constitutional files move to SYSTEM, leaks → user/OPERATIONAL_RULES.md |
+| C | `CLAUDE.md` + `CONSTITUTION.md` split | Constitutional files move to SYSTEM, leaks → user/PREFERENCES.md |
 | D | Sanitize the 9 leak-source files | DOCUMENTATION + skills become SYSTEM-clean |
 | E | `SystemFileGuard.hook.ts` | Runtime enforcement begins |
 | F | `WorkosConfig.ts` + migrate Pulse/hooks/skills | One-way dependency direction established |

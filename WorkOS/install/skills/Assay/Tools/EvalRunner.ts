@@ -117,7 +117,7 @@ export interface EvalRunDeps {
 
 export function buildLiveSystemPrompt(): string {
   const sources = [
-    join(CLAUDE_ROOT, 'WORKOS', 'WORKOS_SYSTEM_PROMPT.md'),
+    join(CLAUDE_ROOT, 'WORKOS', 'CONSTITUTION.md'),
     join(CLAUDE_ROOT, 'WORKOS', 'USER', 'DIGITAL_ASSISTANT', 'DA_IDENTITY.md'),
   ];
   const parts = sources.filter(existsSync).map((f) => readFileSync(f, 'utf-8'));
