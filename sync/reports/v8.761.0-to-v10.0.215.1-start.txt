@@ -1,0 +1,107 @@
+v8.761.0 → 8eccb301   WorkOS: WorkOS/install
+
+    UNCHANGED           848
+    KEEP                 71
+    ALREADY               0
+    LOCAL-ONLY          159
+    FORK-REMOVED        310
+    SKIPPED            2908
+    RESOLVED              0
+  * TAKE                121
+  * ADD                 310
+  * MERGE-CLEAN          36
+  * CONFLICT            396
+  * UPSTREAM-DELETED      8
+  * MISSING             558
+    TOTAL              5725  (= 5725 paths)
+
+  rename fidelity: 875 of 1378 in-scope files WorkOS shares with v8.761.0 match the renamed upstream exactly
+
+  PENDING: 1429  (not done)
+
+  pending by area:
+    WORKOS/TOOLS                         CONFLICT 125, MISSING 147, ADD 99, TAKE 14, MERGE-CLEAN 3
+    WORKOS/DOCUMENTATION                 CONFLICT 37, MISSING 52, ADD 20, MERGE-CLEAN 2
+    USER/CUSTOMIZATIONS                  MISSING 69, ADD 32
+    hooks/lib                            CONFLICT 26, ADD 11, MISSING 38
+    skills/Assay                         MISSING 28, CONFLICT 10, ADD 18, TAKE 3, MERGE-CLEAN 1
+    hooks                                CONFLICT 37, ADD 6, MISSING 7, TAKE 1, UPSTREAM-DELETED 1
+    WORKOS/STATUSLINE                    CONFLICT 16, TAKE 9, MISSING 14, ADD 3
+    commands                             ADD 20, CONFLICT 12, TAKE 7, MERGE-CLEAN 3
+    WORKOS/ASSAY                         MISSING 17, ADD 18
+    skills/Art                           MISSING 28, ADD 5, CONFLICT 1
+    skills/Fabric                        TAKE 26, UPSTREAM-DELETED 1, CONFLICT 3, MISSING 3
+    skills/Interceptor                   UPSTREAM-DELETED 1, MISSING 12, CONFLICT 8, ADD 10, TAKE 2
+    WORKOS/ERRATA                        MISSING 22, ADD 2, CONFLICT 3, TAKE 1
+    skills/Research                      ADD 12, MISSING 5, CONFLICT 6
+    skills/Telos                         CONFLICT 4, MERGE-CLEAN 2, TAKE 6, ADD 6, MISSING 4
+    skills/Presentation                  CONFLICT 7, MISSING 8, TAKE 3, MERGE-CLEAN 1
+    skills/WorkOSHooks                   ADD 2, MISSING 16
+    USER/CONFIG                          MISSING 13, CONFLICT 3, ADD 1
+    skills/RichFormat                    ADD 7, MISSING 10
+    WORKOS/WORK                          ADD 16
+    skills/HillClimb                     CONFLICT 5, TAKE 4, MERGE-CLEAN 4, ADD 2, MISSING 1
+    skills/ISA                           CONFLICT 6, MERGE-CLEAN 3, TAKE 7
+    WORKOS/REVIEW                        ADD 5, MISSING 10
+    skills/Development                   CONFLICT 9, TAKE 2, MERGE-CLEAN 2
+    skills/Upgrade                       ADD 2, MISSING 7, MERGE-CLEAN 2, CONFLICT 2
+    WORKOS/ALGORITHM                     CONFLICT 10, TAKE 1, ADD 1
+    WORKOS/EVIDENCE                      MISSING 10
+    skills/Prompting                     TAKE 1, CONFLICT 4, MERGE-CLEAN 3, MISSING 1
+    skills/ThreatModel                   MISSING 6, ADD 1, CONFLICT 2
+    WORKOS/ATLAS                         CONFLICT 8
+    skills/Council                       CONFLICT 3, MISSING 3, ADD 2
+    skills/CreateSkill                   CONFLICT 3, TAKE 4, MERGE-CLEAN 1
+    hooks/handlers                       CONFLICT 3, TAKE 2, MERGE-CLEAN 2
+    agents                               CONFLICT 4, MISSING 1, ADD 1
+    skills/BrightData                    UPSTREAM-DELETED 5, CONFLICT 1
+    skills/Errata                        CONFLICT 2, MISSING 4
+    skills/Webdesign                     MERGE-CLEAN 1, TAKE 3, CONFLICT 2
+    USER/PRINCIPAL                       CONFLICT 1, MISSING 4
+    skills/Interview                     MISSING 4, CONFLICT 1
+    USER/DIGITAL_ASSISTANT               CONFLICT 2, ADD 1, TAKE 1
+    USER/SECURITY                        CONFLICT 1, MISSING 3
+    USER/TELOS                           MISSING 2, CONFLICT 2
+    WORKOS                               ADD 1, CONFLICT 3
+    skills/Explain                       CONFLICT 3, MISSING 1
+    skills/Trim                          CONFLICT 2, TAKE 2
+    USER/DOCUMENTATION                   ADD 3
+    WORKOS/RULES                         CONFLICT 3
+    skills/BeCreative                    MERGE-CLEAN 1, CONFLICT 1, TAKE 1
+    skills/BitterLessonEngineering       TAKE 3
+    skills/Cortex                        MISSING 1, CONFLICT 2
+    skills/ExtractWisdom                 TAKE 2, MERGE-CLEAN 1
+    skills/HTML                          TAKE 1, MERGE-CLEAN 2
+    skills/CreateCLI                     CONFLICT 2
+    skills/DetectAI                      CONFLICT 1, MISSING 1
+    skills/Hardening                     TAKE 2
+    skills/Novelty                       TAKE 2
+    skills/Superior                      CONFLICT 1, TAKE 1
+    skills/SystemsThinking               ADD 1, TAKE 1
+    skills/Unify                         MERGE-CLEAN 1, TAKE 1
+    CLAUDE.template.md                   CONFLICT 1
+    RETIREMENTS.json                     MISSING 1
+    USER/DATA                            MISSING 1
+    USER/INBOX                           MISSING 1
+    USER/INTEGRATIONS                    MISSING 1
+    USER                                 CONFLICT 1
+    USER/STATE                           MISSING 1
+    WORKOS/SETUP                         MISSING 1
+    bun.lock                             ADD 1
+    hooks/plain-lead                     ADD 1
+    install.sh                           CONFLICT 1
+    package.json                         TAKE 1
+    settings.enhancements.json           CONFLICT 1
+    settings.system.json                 CONFLICT 1
+    skills/ApertureOscillation           TAKE 1
+    skills/ArXiv                         TAKE 1
+    skills/BiasCheck                     TAKE 1
+    skills                               CONFLICT 1
+    skills/FirstPrinciples               TAKE 1
+    skills/IterativeDepth                TAKE 1
+    skills/Migrate                       CONFLICT 1
+    skills/RedTeam                       MERGE-CLEAN 1
+    skills/RootCauseAnalysis             TAKE 1
+    skills/Science                       TAKE 1
+    skills/Simplify                      CONFLICT 1
+    skills/SuggestSkills                 CONFLICT 1

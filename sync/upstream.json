@@ -3,5 +3,5 @@
   "clone": "../LifeOS",
   "payload": "LifeOS/install",
   "local": "WorkOS/install",
-  "base": "v7.40.4"
+  "base": "v8.761.0"
 }

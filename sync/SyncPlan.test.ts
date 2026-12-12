@@ -120,4 +120,25 @@ describe("SyncPlan", () => {
     expect(r.status).toBe(10);
     expect(JSON.parse(readFileSync(join(repo, "sync/upstream.json"), "utf8")).base).toBe("v1");
   });
+
+  test("--resolve-list is all or nothing, then --mark-base moves the base", () => {
+    const list = join(dir, "list.tsv");
+    const decided = () => Object.keys(JSON.parse(readFileSync(join(repo, "sync/decisions.json"), "utf8")));
+    const before = decided();
+    writeFileSync(list, lines("WORKOS/TOOLS/gone.ts\tkeep-local\tstill shipped", "WORKOS/TOOLS/keep.ts\tskip\tnot pending"));
+    expect(run("--resolve-list", list).status).toBe(2);
+    writeFileSync(list, lines("WORKOS/TOOLS/gone.ts\ttake-upstream\twrites files"));
+    expect(run("--resolve-list", list).status).toBe(2);
+    writeFileSync(list, lines("WORKOS/TOOLS/gone.ts\tkeep-local"));
+    expect(run("--resolve-list", list).status).toBe(2);
+    expect(decided()).toEqual(before); // refused lists record nothing
+    writeFileSync(list, lines("# comment", "WORKOS/TOOLS/gone.ts\tkeep-local\tstill shipped", "skills/Changed/SKILL.md\tskip\tremoved at the fork"));
+    expect(run("--resolve-list", list).status).toBe(0);
+    const { code, j } = plan();
+    expect(cls(j, "WORKOS/TOOLS/gone.ts")).toBe("RESOLVED");
+    expect(cls(j, "skills/Changed/SKILL.md")).toBe("RESOLVED");
+    expect(code).toBe(0);
+    expect(run("--mark-base").status).toBe(0);
+    expect(JSON.parse(readFileSync(join(repo, "sync/upstream.json"), "utf8")).base).toBe("v2");
+  });
 });

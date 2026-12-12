@@ -33,7 +33,7 @@ Usage:
                        [--list CLASS[,CLASS]] [--only <path-prefix>] [--by-dir] [--json]
                        [--diff <path>] [--apply]
                        [--resolve <path> --as keep-local|take-upstream|accept-delete|skip --reason "<why>"]
-                       [--mark-base] [--fetch]
+                       [--resolve-list <file>] [--mark-base] [--fetch]
 
   --target TAG     upstream release to bring in (default: newest tag in the clone)
   --base TAG       release WorkOS matches (default: sync/upstream.json "base")
@@ -48,6 +48,8 @@ Usage:
   --apply          write TAKE, ADD, MERGE-CLEAN files (refuses unless WorkOS/install is clean in git)
   --resolve PATH --as D --reason R   record a decision for a pending path in sync/decisions.json
                    (take-upstream also writes the renamed target file)
+  --resolve-list FILE  the same for many paths: one "path<TAB>decision<TAB>reason" per line,
+                   keep-local|accept-delete|skip only; any bad line and nothing is recorded
   --mark-base      set sync/upstream.json "base" to the target; refuses while anything is pending
 
 Classes (done):
@@ -272,6 +274,33 @@ if (resolvePath) {
   const sorted = Object.fromEntries(Object.entries(decisions).sort(([a], [b]) => a.localeCompare(b)));
   writeFileSync(decisionsPath, JSON.stringify(sorted, null, 2) + "\n");
   process.stdout.write(`recorded ${as} for ${resolvePath} (was ${cls}) against ${target}\n`);
+  process.exit(0);
+}
+
+// Bulk form of --resolve: one "path<TAB>decision<TAB>reason" per line. All lines are checked
+// before anything is written, so a bad line records nothing. take-upstream is refused here,
+// because it writes files; use --resolve or --apply for that.
+const resolveList = flag("--resolve-list");
+if (resolveList) {
+  if (!existsSync(resolveList)) die(`no such file: ${resolveList}`);
+  const rows = readFileSync(resolveList, "utf8").split("\n").filter((l) => l.trim() && !l.startsWith("#"));
+  const errors: string[] = [], seen = new Set<string>();
+  const ok: { p: string; as: string; reason: string; cls: string }[] = [];
+  for (const [i, row] of rows.entries()) {
+    const [p, as, reason] = row.split("\t");
+    const cls = plan.get(p);
+    if (!p || !as || !reason?.trim()) errors.push(`line ${i + 1}: needs path<TAB>decision<TAB>reason`);
+    else if (!DECISIONS.has(as) || as === "take-upstream") errors.push(`line ${i + 1}: ${as} is not keep-local|accept-delete|skip`);
+    else if (!cls || !PENDING.has(cls)) errors.push(`line ${i + 1}: ${p} is ${cls ?? "not in the universe"}, nothing to resolve`);
+    else if (seen.has(p)) errors.push(`line ${i + 1}: ${p} listed twice`);
+    else { seen.add(p); ok.push({ p, as, reason: reason.trim(), cls }); }
+  }
+  if (errors.length) die(`refusing, nothing recorded:\n  ${errors.slice(0, 20).join("\n  ")}${errors.length > 20 ? `\n  … ${errors.length - 20} more` : ""}`);
+  const at = new Date().toISOString();
+  for (const r of ok) decisions[r.p] = { as: r.as, target, localSha: localFiles.get(r.p) ?? null, reason: r.reason, at };
+  const sorted = Object.fromEntries(Object.entries(decisions).sort(([a], [b]) => a.localeCompare(b)));
+  writeFileSync(decisionsPath, JSON.stringify(sorted, null, 2) + "\n");
+  process.stdout.write(`recorded ${ok.length} decision(s) against ${target}\n`);
   process.exit(0);
 }
 
