@@ -3,10 +3,11 @@
  * @version 1.0.1
  * DestructiveGuard.hook.ts — hard-blocks destructive and credential-exfil Bash shapes.
  *
- * Why this exists: Safety.hook.ts only runs on PermissionRequest, which never
- * fires in bypassPermissions / dontAsk mode (the Docker Sandboxes TUI launches
+ * Why this exists: permission prompts never happen in bypassPermissions /
+ * dontAsk mode (the Docker Sandboxes TUI launches
  * `claude --dangerously-skip-permissions`). There, a dangerous-shape command
- * would run with no prompt at all. This guard runs on PreToolUse in EVERY mode
+ * would run with no prompt at all. (Safety.hook.ts no longer answers
+ * PermissionRequest at all since 2.1.0.) This guard runs on PreToolUse in EVERY mode
  * (principal decision 2026-10-21: "always block") and refuses the shapes below.
  *
  * Scope is deliberately narrower than the classifier's `dangerous-shape` set:

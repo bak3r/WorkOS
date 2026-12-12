@@ -30,6 +30,7 @@
  */
 
 import { getClaudeDir } from "./Paths";
+import { claudeChildEnv } from "./lib/ClaudeChildEnv";
 import { spawn } from "child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync, readdirSync } from "fs";
 import { join } from "path";
@@ -94,16 +95,9 @@ function resolveClaudeBin(): string {
  * Inference.ts subprocess recipe exactly (billing + nested-session handling). */
 function runChild(): Promise<{ envelope: Record<string, unknown> | null; raw: string }> {
   return new Promise((resolve) => {
-    const env = { ...process.env } as Record<string, string | undefined>;
-    // Nested-session guard: hooks run inside Claude Code's environment.
-    delete env.CLAUDECODE;
-    // BILLING: subscription via OAuth — both keys outrank the OAuth token in
-    // Anthropic's precedence chain, and bun auto-loads ~/.claude/.env. Scrub.
-    delete env.ANTHROPIC_API_KEY;
-    delete env.ANTHROPIC_AUTH_TOKEN;
-    // Headless subprocess: mark the child so LoadContext skips interactive context.
-    env.WORKOS_NOTIFICATION_CHANNEL = env.WORKOS_NOTIFICATION_CHANNEL || 'headless';
-    delete env.ANTHROPIC_BASE_URL;
+    // The one headless-child rule (lib/ClaudeChildEnv.ts): scrubbed keys and guard, headless
+    // channel, `@path` mentions off.
+    const env = claudeChildEnv(process.env);
 
     const prompt =
       'Use your agent-dispatch tool (named Agent or Task) exactly once: ' +

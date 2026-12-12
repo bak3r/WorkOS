@@ -34,6 +34,7 @@ import { planSettingsMerge, retirePermissions, securityKeysIn } from "./lib/sett
 import { join } from "node:path";
 import { homedir } from "node:os";
 import { detectDevTree } from "./InstallEngine";
+import { twinSettingsRoot, unsafeConfigRootReason } from "./lib/root-twin";
 
 interface Args { configRoot: string; skillRoot: string; apply: boolean; allowDev: boolean; }
 
@@ -84,6 +85,11 @@ if (detectDevTree(args.configRoot) && !args.allowDev) {
   console.log(JSON.stringify({ ok: false, error: "dev tree detected — refusing to touch the author's live settings (--allow-dev to override)" }, null, 2));
   process.exit(2);
 }
+const unsafeRoot = unsafeConfigRootReason(home, args.configRoot);
+if (unsafeRoot) {
+  console.log(JSON.stringify({ ok: false, error: `${unsafeRoot} Nothing was written.` }, null, 2));
+  process.exit(2);
+}
 if (!existsSync(templatePath)) {
   console.log(JSON.stringify({ ok: false, error: `payload settings.system.json not found at ${templatePath}` }, null, 2));
   process.exit(1);
@@ -98,7 +104,12 @@ const tplEnvRoots = template.env as Record<string, unknown> | undefined;
 if (tplEnvRoots && "WORKOS_DIR" in tplEnvRoots) tplEnvRoots.WORKOS_DIR = join(args.configRoot, "WORKOS");
 if (tplEnvRoots && "WORKOS_CONFIG_DIR" in tplEnvRoots && process.env.WORKOS_CONFIG_DIR) tplEnvRoots.WORKOS_CONFIG_DIR = process.env.WORKOS_CONFIG_DIR;
 
-const report: Record<string, unknown> = { ok: true, apply: args.apply, target: targetPath, envValuesExpanded: expandedCount };
+// The shipped rules name the root as ~/.claude. On a relocated root (sbx) each one gets a twin on
+// the real root, so the .env and root-removal guards cover the directory the session actually uses
+// (upstream GHSA-9mrq-6fc8-fmc7; lib/root-twin.ts). At the default root this adds nothing.
+const rootTwins = twinSettingsRoot(template, home, args.configRoot);
+
+const report: Record<string, unknown> = { ok: true, apply: args.apply, target: targetPath, envValuesExpanded: expandedCount, rootTwinsAdded: rootTwins };
 
 if (!existsSync(targetPath)) {
   report.mode = "create";
@@ -136,9 +147,10 @@ if (!existsSync(targetPath)) {
   const retiredPath = join(args.skillRoot, "install", "settings.retired.json");
   const retiredRules = existsSync(retiredPath) ? JSON.parse(readFileSync(retiredPath, "utf8")).permissions ?? {} : {};
   const toRules = (xs: unknown) => (Array.isArray(xs) ? xs.map((x: { rule: string }) => x.rule) : []);
-  const { merged: final, removed } = retirePermissions(plan.merged, {
-    allow: toRules(retiredRules.allow), deny: toRules(retiredRules.deny), ask: toRules(retiredRules.ask),
-  });
+  // A retired rule retires its root twin too, or a relocated install would keep the twin forever.
+  const retiring = { permissions: { allow: toRules(retiredRules.allow), deny: toRules(retiredRules.deny), ask: toRules(retiredRules.ask) } };
+  twinSettingsRoot(retiring, home, args.configRoot);
+  const { merged: final, removed } = retirePermissions(plan.merged, retiring.permissions);
   const removedCount = removed.allow.length + removed.deny.length + removed.ask.length;
   if (removedCount > 0) report[args.apply ? "permissionRulesRetired" : "permissionRulesToRetire"] = removed;
   if (args.apply && (plan.changed || removedCount > 0)) {

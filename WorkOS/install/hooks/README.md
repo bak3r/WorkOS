@@ -29,7 +29,7 @@ Hooks are TypeScript scripts that execute at specific lifecycle events in Claude
 
 - **Event nudges**: `AlgorithmNudge` fires bounded, deterministic questions at answerable moments (skill USE WHEN matches, depth directives, run state) — the mode/tier classifier (`TheRouter`) and the MINIMAL/NATIVE/ALGORITHM modes were retired 2026-07-11
 - **Memory capture**: session summaries, work tracking, learnings, relationship notes, throttled background maintenance (`MaintenanceJobs`: memory jobs + work sweeps)
-- **Security**: native `permissions.deny` + a single `Safety.hook.ts` that dispatches by event — gates outgoing tool calls (PermissionRequest) and tags external content (PostToolUse)
+- **Security**: native `permissions.deny`/`ask` + `Safety.hook.ts` on PostToolUse, which tags external content as data (the PermissionRequest auto-approver was removed in 2.1.0 (upstream GHSA-mvr8-hph6-wxhm); native permission rules and the auto-mode judge decide)
 - **Context injection**: identity, dynamic context, post-compaction restoration
 
 ### Design Principles
@@ -92,7 +92,6 @@ Hooks are TypeScript scripts that execute at specific lifecycle events in Claude
 │         └──► MemoryHealthGate   (autonomic memory health check)     │
 │                                                                     │
 │  StopFailure ──► EventLogger (API error logging)                    │
-│  PermissionRequest ──► Safety (shape-classifier allow gate)         │
 │  TaskCreated ──► TaskGovernance (rate-limit + quality gate)         │
 │  ConfigChange ──► EventLogger (settings.json diff log)              │
 │                                                                     │
@@ -120,7 +119,6 @@ Hooks are TypeScript scripts that execute at specific lifecycle events in Claude
 | `PostToolUseFailure` | Tool execution fails | Error tracking, failure-state nudges, repeat-failure detection |
 | `Stop` | Claude responds | Tab updates, ISA render, spend audit, output gates, memory cadence |
 | `StopFailure` | Turn ends due to API error | Error logging |
-| `PermissionRequest` | Native permission engine asks | Shape-classifier auto-allow for safe tool calls |
 | `TaskCreated` | Subagent creates a task | Rate-limit + quality gate |
 | `ConfigChange` | settings.json modified | Security audit trail |
 | `SessionEnd` | Session terminates | Learning extraction, cleanup, counts, memory health, doc integrity, integrity check |
@@ -197,7 +195,7 @@ interface StopPayload extends BasePayload {
 | Hook | Matcher | Purpose | Blocking | Dependencies |
 |------|---------|---------|----------|--------------|
 | `AgentInvocation.hook.ts` | `Agent` | Log subagent_stop with duration | No | `MEMORY/OBSERVABILITY/` |
-| `Safety.hook.ts` | `WebFetch`, `WebSearch`, `mcp__.*`, `ToolSearch` | Tag external content with "treat as data" warning + injection-shape marker. The MCP matcher is every MCP tool — it was widened from the old mail/drive/calendar subset. Same file as the PermissionRequest hook below; dispatches by event. | No | `lib/safety-classifier.ts` (timeout 5) |
+| `Safety.hook.ts` | `WebFetch`, `WebSearch`, `mcp__.*`, `ToolSearch` | Tag external content with "treat as data" warning + injection-shape marker. The MCP matcher is every MCP tool — it was widened from the old mail/drive/calendar subset. PostToolUse only since 2.1.0. | No | `lib/safety-classifier.ts` (timeout 5) |
 | `TabState.hook.ts` | `AskUserQuestion` | Reset tab state after question answered | No | Kitty terminal |
 | `ISASync.hook.ts` | `Write`, `Edit`, `MultiEdit` | Sync ISA frontmatter (incl. `phase:`/`progress:`) → `work.json` + KV push | No | `MEMORY/WORK/`, `work.json` |
 | `CheckpointPerISC.hook.ts` | `Write`, `Edit`, `MultiEdit` | Auto-commit per-ISC durability checkpoint — stages only paths dirty at-or-after the ISA's `started`, never the whole tree | No | Opt-in allowlist `checkpoint-repos.txt` at the config root, one repo path per line (absent on a fresh install, so the hook commits nothing until you create it; timeout 30) |
@@ -209,9 +207,7 @@ interface StopPayload extends BasePayload {
 
 ### PermissionRequest Hooks
 
-| Hook | Matcher | Purpose | Blocking | Dependencies |
-|------|---------|---------|----------|--------------|
-| `Safety.hook.ts` | `Write\|Edit\|MultiEdit\|Bash`, `mcp__.*` | Shape-classifier gate on outgoing tool calls. Auto-allows safe shapes (read-only commands, dev binaries, trusted-workspace paths, shell-control-flow over data, mcp pre-vetted). Falls through to the native engine prompt on dangerous/credential/injection shapes or unknown commands. Cache + observability. Same file as the PostToolUse hook above; dispatches by event. | Yes (allow JSON when safe) | `lib/safety-classifier.ts`, `MEMORY/STATE/permission-cache.json`, `MEMORY/OBSERVABILITY/permission-decisions.jsonl` |
+None. `Safety.hook.ts` answered `allow` here until 2.1.0; the PermissionRequest auto-approver was removed in 2.1.0 (upstream GHSA-mvr8-hph6-wxhm); native permission rules and the auto-mode judge decide. `hooks/retired.json` removes the old registration on update.
 
 ### PostToolUseFailure Hooks (in fire order)
 
@@ -486,14 +482,6 @@ Hooks are configured in `settings.json` under the `hooks` key:
           { "type": "command", "command": "$HOME/.claude/hooks/Safety.hook.ts" }
         ]
       }
-    ],
-    "PermissionRequest": [
-      {
-        "matcher": "Write|Edit|MultiEdit|Bash",
-        "hooks": [
-          { "type": "command", "command": "$HOME/.claude/hooks/Safety.hook.ts" }
-        ]
-      }
     ]
   }
 }
@@ -642,11 +630,9 @@ When modifying ANY hook:
 1. Verify `Safety.hook.ts` registered on `PostToolUse` with matcher `WebFetch` and `WebSearch`
 2. Test: `echo '{"session_id":"t","hook_event_name":"PostToolUse","tool_name":"WebFetch","tool_input":{},"tool_response":"hello"}' | bun hooks/Safety.hook.ts`
 
-### Permission Auto-Approval
+### Permission Requests
 
-1. Verify `Safety.hook.ts` registered on `PermissionRequest` with matcher `Write|Edit|MultiEdit|Bash`
-2. Test: `echo '{"session_id":"t","hook_event_name":"PermissionRequest","tool_name":"Bash","tool_input":{"command":"ls /tmp"}}' | bun hooks/Safety.hook.ts` — should emit `{"hookSpecificOutput":{"hookEventName":"PermissionRequest","decision":{"behavior":"allow"}}}`
-3. Tail observability: `tail -f ~/.claude/WORKOS/MEMORY/OBSERVABILITY/permission-decisions.jsonl`
+No hook answers PermissionRequest. Check: `echo '{"hook_event_name":"PermissionRequest","tool_name":"Bash","tool_input":{"command":"ls"}}' | bun hooks/Safety.hook.ts` prints nothing (`hooks/Safety.test.ts` holds this).
 
 ---
 

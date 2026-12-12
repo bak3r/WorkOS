@@ -74,7 +74,7 @@ The design bias is deliberate: a small number of deterministic, auditable contro
 ## Secrets and containment
 
 - The **secret store** is a single environment file, referenced everywhere by indirection. It lives inside the private installation boundary and is never part of any public artifact.
-- An **egress secret scan** inspects outbound tool calls for secret-shaped strings before they can be auto-approved, refusing the auto-allow (and redacting the log) on a match.
+- **Nothing auto-approves a tool call.** The PermissionRequest auto-approver (and the egress secret scan that guarded it) was removed in 2.1.0 (upstream GHSA-mvr8-hph6-wxhm); native permission rules and the auto-mode judge decide, and the `.env` read rules keep secret values out of reach.
 - There is **no public release path**. Nothing from the installation or from employer repositories leaves the machine except via employer-approved private remotes.
 
 ## Monitoring

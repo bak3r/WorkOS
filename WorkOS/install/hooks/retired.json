@@ -51,6 +51,12 @@
       "file": "SpendAuditor.hook.ts",
       "since": "2.0.0",
       "reason": "Spawned a detached model-inference audit after heavy turns, which costs Bedrock tokens with no one reading the verdicts; upstream retired it in 8.x."
+    },
+    {
+      "file": "Safety.hook.ts",
+      "events": ["PermissionRequest"],
+      "since": "2.1.0",
+      "reason": "The PermissionRequest auto-approver answered allow where it should have asked (upstream GHSA-mvr8-hph6-wxhm). Native permission rules and the auto-mode judge decide; the PostToolUse annotation still ships."
     }
   ]
 }

@@ -48,6 +48,7 @@
  */
 
 import { workosPath } from "./Paths";
+import { claudeChildEnv } from "./lib/ClaudeChildEnv";
 import { spawn } from "child_process";
 import { appendFileSync, existsSync, mkdirSync, unlinkSync, writeFileSync } from "fs";
 import { join } from "path";
@@ -101,9 +102,10 @@ export interface InferenceOptions {
   level?: InferenceLevel;
   expectJson?: boolean;
   timeout?: number;
-  /** Optional image file paths. When provided, Read tool is enabled and paths
-   * are prepended to the user prompt as @-references so Claude reads them as
-   * image attachments. Routes through subscription like all other inference. */
+  /** Optional image file paths. When provided, the Read tool is enabled and the paths are
+   * listed ahead of the user prompt for the model to Read. They are not `@` mentions: file
+   * mentions are off for every headless child (lib/ClaudeChildEnv.ts, GHSA-3vv7). No caller
+   * passes images today; upstream 10.x sends them as inline image blocks instead. */
   imagePaths?: string[];
   /** Optional cap (ms) for the max→high fallback attempt. Set it when a max-level caller
    * runs under a hook ceiling, so the top-rung attempt plus its fallback both fit inside
@@ -213,28 +215,11 @@ async function inferenceAttempt(options: InferenceOptions, modelOverride?: strin
   const model = modelOverride ?? config.model;
 
   return new Promise((resolve) => {
-    // Unset CLAUDECODE so nested `claude` invocations don't trigger the
-    // nested-session guard (hooks run inside Claude Code's environment).
-    const env = { ...process.env };
-    delete env.CLAUDECODE;
-
-    // AUTH: inherit the harness's auth, never a stray key. The child keeps whatever the
-    // parent authenticates with (Bedrock env — CLAUDE_CODE_USE_BEDROCK + AWS credentials —
-    // in the sandbox; OAuth subscription elsewhere). Anthropic's credential precedence chain
-    // (https://code.claude.com/docs/en/authentication#authentication-precedence) puts
-    // ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN above OAuth, and Bun auto-loads
-    // ~/.claude/.env into child processes, so a key lying around would silently win.
-    // Scrub both; Bedrock auth does not use them.
-    delete env.ANTHROPIC_API_KEY;
-    delete env.ANTHROPIC_AUTH_TOKEN;
-    // Headless subprocess: mark the child so LoadContext skips interactive-session
-    // context injection. An explicit channel set by the caller passes through.
-    env.WORKOS_NOTIFICATION_CHANNEL = env.WORKOS_NOTIFICATION_CHANNEL || 'headless';
-    // Also scrub ANTHROPIC_BASE_URL: a local proxy (e.g. a LiteLLM gateway) would
-    // still be targeted after the child loses its credentials above, so every
-    // nested call fails auth (401) and retries until timeout. (Bedrock uses its own
-    // endpoint settings, not ANTHROPIC_BASE_URL, so this does not affect it.)
-    delete env.ANTHROPIC_BASE_URL;
+    // One rule for a headless claude child (lib/ClaudeChildEnv.ts): scrubs stray API keys,
+    // the proxy base URL and the nested-session guard, marks the child headless, and switches
+    // off `@path` file mentions so outside text in a prompt cannot attach local files
+    // (upstream GHSA-3vv7-x96m-jjhp). Bedrock auth passes through untouched.
+    const env = claudeChildEnv(process.env);
 
     const hasImages = options.imagePaths && options.imagePaths.length > 0;
 
@@ -270,7 +255,7 @@ async function inferenceAttempt(options: InferenceOptions, modelOverride?: strin
     ];
 
     const userPromptWithImages = hasImages
-      ? `${options.imagePaths!.map((p) => `@${p}`).join('\n')}\n\n${options.userPrompt}`
+      ? `Read these image files first:\n${options.imagePaths!.join('\n')}\n\n${options.userPrompt}`
       : options.userPrompt;
 
     let stdout = '';

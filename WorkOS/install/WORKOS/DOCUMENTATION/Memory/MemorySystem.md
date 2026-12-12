@@ -542,7 +542,7 @@ This is the actual "firehose" — every message, tool call, and response. WorkOS
 
 ### SECURITY/ — Security Events (Active — v3.0)
 
-**What populates it:** `Safety.hook.ts` (PermissionRequest path) on tool-call classification
+**What populates it:** Nothing since 2.1.0 (the `Safety.hook.ts` PermissionRequest path that wrote here was removed) on tool-call classification
 **Content:** Security audit events (blocks, confirmations, alerts)
 **Format:** `SECURITY/security-events.jsonl`
 **Purpose:** Security decision audit trail

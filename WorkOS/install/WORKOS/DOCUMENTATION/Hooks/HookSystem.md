@@ -30,12 +30,12 @@ The WorkOS hook system is an event-driven automation infrastructure built on the
 **Core Capabilities:**
 - **Session Management** - Auto-load context, capture summaries, manage state
 - **History Capture** - Automatic work/learning documentation to `~/.claude/WORKOS/MEMORY/`
-- **Security Validation** - Active (v5+, consolidated 2026-05-14) — Single `Safety.hook.ts` dispatching by `hook_event_name`: PermissionRequest gates outgoing tool calls via the shape classifier in `lib/safety-classifier.ts` (auto-allows safe shapes, neutral on dangerous/credential/injection); PostToolUse tags WebFetch/WebSearch responses with the "treat as data" warning + injection marker. Replaces the prior split between `SmartApprover.hook.ts` and `PromptInjection.hook.ts`. The v4.0 Inspector Pipeline was deleted 2026-05-06. See `WORKOS/DOCUMENTATION/Security/README.md`.
+- **Security Validation** - Active (v5+, consolidated 2026-05-14) — `Safety.hook.ts` on PostToolUse tags WebFetch/WebSearch responses with the "treat as data" warning + injection marker. Its PermissionRequest auto-approver was removed in 2.1.0 (upstream GHSA-mvr8-hph6-wxhm). The v4.0 Inspector Pipeline was deleted 2026-05-06. See `WORKOS/DOCUMENTATION/Security/README.md`.
 - **Multi-Agent Support** - Agent-specific hooks for subagent start/stop capture
 - **Tab Titles** - Dynamic terminal tab updates with task context
 - **Unified Event Stream** - The advisory checkers emit structured events to `events.jsonl`, read back at SessionStart (see § Unified Event System for the emitters that participate)
 
-**Key Principle:** Most hooks run asynchronously and fail gracefully. Security hooks (e.g. `hooks/Safety.hook.ts`) are synchronous — the PermissionRequest path emits `decision: allow` JSON when safe (otherwise stdout is empty and the native engine prompts). All `.ts` hooks have `#!/usr/bin/env bun` shebangs and `+x` permissions — settings.json references them directly (e.g., `$HOME/.claude/hooks/Safety.hook.ts`) without a `bun` prefix.
+**Key Principle:** Most hooks run asynchronously and fail gracefully. Security hooks (e.g. `hooks/Safety.hook.ts`, `DestructiveGuard.hook.ts`) are synchronous. No hook answers PermissionRequest: the native engine and the auto-mode judge decide. All `.ts` hooks have `#!/usr/bin/env bun` shebangs and `+x` permissions — settings.json references them directly (e.g., `$HOME/.claude/hooks/Safety.hook.ts`) without a `bun` prefix.
 
 **Freshness Authority:** When adding or modifying hooks, consult the `claude-code-guide` agent to verify current hook event types, return value schemas, and available fields.
 
@@ -533,19 +533,11 @@ To restore: `git revert 31a4b9ad9` (or `git show pre-bpe-cuts-2026-05-06:hooks/T
 **When:** The native permission engine is about to prompt for a tool call
 **Status:** Active — `Safety.hook.ts` (PermissionRequest branch), 2 matcher blocks
 
-**Current Hooks (per settings.json — 1 hook, 2 matchers):**
-```json
-{
-  "PermissionRequest": [
-    { "matcher": "Write|Edit|MultiEdit|Bash", "hooks": [ { "type": "command", "command": "$HOME/.claude/hooks/Safety.hook.ts" } ] },
-    { "matcher": "mcp__.*", "hooks": [ { "type": "command", "command": "$HOME/.claude/hooks/Safety.hook.ts" } ] }
-  ]
-}
-```
+**Current Hooks:** none since 2.1.0. `hooks/retired.json` removes the old `Safety.hook.ts` registration on update.
 <!-- regenerated from hooks/hooks.json 2026-10-21 -->
 
 **What It Does:**
-- `Safety.hook.ts` *(PermissionRequest branch)* - Shape-classifier auto-approve. `lib/safety-classifier.ts` allows safe shapes (read-only commands, dev binaries, trusted-workspace targets, pre-vetted MCP calls, shell control flow over data) by emitting `decision: allow` JSON; on dangerous, credential, or injection shapes it stays silent and the native engine prompts as normal. Writes a decision cache (`MEMORY/STATE/permission-cache.json`) and an observability trail (`MEMORY/OBSERVABILITY/permission-decisions.jsonl`). Same file as the PostToolUse content-tagging branch (Section 6); it dispatches on `hook_event_name`.
+- Nothing. `Safety.hook.ts` used to auto-approve shapes its classifier judged safe here; it was removed in 2.1.0 (upstream GHSA-mvr8-hph6-wxhm): it allowed what should have been asked.
 
 ---
 
@@ -1367,14 +1359,8 @@ STOP FAILURE (1 hook):
 SUBAGENT START / SUBAGENT STOP (not registered):
   (keys absent — tracked at PreToolUse:Agent / PostToolUse:Agent → AgentInvocation.hook.ts)
 
-PERMISSION REQUEST (1 hook, 2 matchers):
-  Safety.hook.ts                 Shape-classifier auto-approve [Write|Edit|MultiEdit|Bash, mcp__.*]
-                                 — same file as PostToolUse hook above; dispatches by event.
-                                 PermissionRequest path uses lib/safety-classifier.ts to allow safe shapes
-                                 (read-only commands, dev binaries, trusted-workspace targets,
-                                 shell-control-flow over data). Every mcp__ call defers to the native
-                                 prompt, so ask-listed MCP tools still ask. Falls through to native prompt on
-                                 dangerous/credential/injection shapes. Cache + observability JSONL.
+PERMISSION REQUEST (no hooks):
+  Safety.hook.ts's auto-approver was removed in 2.1.0 (upstream GHSA-mvr8-hph6-wxhm): it allowed what should have been asked.
 
 TASK CREATED (1 hook):
   TaskGovernance.hook.ts         Empty-description block + task rate limit

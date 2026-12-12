@@ -56,7 +56,7 @@ These files are Tier D from the memory subsystem's POV (untouchable by the revie
 | `MEMORY/WORK/**/ISA.md` | `hooks/ISASync.hook.ts` | Algorithm phase transitions | Per Edit (debounced 30s) |
 | `MEMORY/LEARNING/**` | `WorkCompletionLearning`, `SatisfactionCapture`, `FailureCapture` hooks | UserPromptSubmit, Stop, tool failures | Per event |
 | `MEMORY/WISDOM/**` | `WisdomFrameUpdater`, `WisdomCrossFrameSynthesizer` | Algorithm LEARN phase | Per LEARN; planned monthly cron in P3 |
-| `MEMORY/SECURITY/**` | `Safety.hook.ts` (PermissionRequest path) | Tool calls | Per event |
+| `MEMORY/SECURITY/**` | Nothing since 2.1.0 (the `Safety.hook.ts` PermissionRequest path that wrote here was removed) | Tool calls | Per event |
 | `MEMORY/OBSERVABILITY/**` | Many hooks (EventLogger, MemoryReviewer, etc.) | Tool events | Continuous |
 | `MEMORY/STATE/work.json` | `hooks/ISASync.hook.ts` | Phase transitions | Per change |
 | `MEMORY/STATE/session-names.json` | `WORKOS/TOOLS/SessionRename.ts` (manual), `SessionAnalysis` (auto-name) | First prompt at session start; manual rename | One-shot per session |
