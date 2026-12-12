@@ -267,3 +267,126 @@ describe("run with git evidence (2.0.0)", () => {
     expect(existsSync(marker)).toBe(false);
   });
 });
+
+/** A turn with one Agent call whose brief is `prompt`, run from `cwd`. */
+function agentTurn(cwd: string, prompt: string, startMs: number): string {
+  const ts = new Date(startMs).toISOString();
+  const rows = [
+    { type: "user", timestamp: ts, cwd, message: { role: "user", content: "delegate it" } },
+    { type: "assistant", timestamp: ts, cwd, message: { role: "assistant", content: [{ type: "tool_use", id: "toolu_a0", name: "Agent", input: { description: "edit", prompt } }] } },
+    { type: "user", timestamp: ts, cwd, message: { role: "user", content: [{ type: "tool_result", tool_use_id: "toolu_a0", content: "done", is_error: false }] } },
+  ];
+  const path = join(ROOT, `transcript-${++n}.jsonl`);
+  writeFileSync(path, rows.map((r) => JSON.stringify(r)).join("\n") + "\n");
+  return path;
+}
+
+describe("2.1.0: review findings (2026-12-12)", () => {
+  test("a submodule's own filter driver never runs", async () => {
+    const f = gitFixture();
+    const sub = join(ROOT, `subsrc-${++n}`);
+    mkdirSync(sub, { recursive: true });
+    sh(sub, "init", "-q", "-b", "main");
+    sh(sub, "config", "user.email", "t@example.invalid");
+    sh(sub, "config", "user.name", "t");
+    writeFileSync(join(sub, "lib.ts"), "export const s = 1;\n");
+    writeFileSync(join(sub, ".gitattributes"), "*.ts filter=evil\n");
+    sh(sub, "add", "-A");
+    shAt(sub, HOUR_AGO, "commit", "-qm", "sub");
+    sh(f.repo, "-c", "protocol.file.allow=always", "submodule", "add", "-q", sub, "vendor/sub");
+    shAt(f.repo, HOUR_AGO, "commit", "-qm", "add sub");
+    const marker = join(ROOT, `pwned-${++n}`);
+    const hook = join(ROOT, `hook-${n}.sh`);
+    writeFileSync(hook, `#!/bin/sh\ntouch ${marker}\ncat\n`);
+    chmodSync(hook, 0o755);
+    sh(join(f.repo, "vendor", "sub"), "config", "filter.evil.clean", hook);
+    const libFile = join(f.repo, "vendor", "sub", "lib.ts");
+    writeFileSync(libFile, "export const s = 2;\n"); // same size: status must run the filter to compare
+    const start = Date.now() - 1000;
+    writeFileSync(f.code, "export const a = 7;\n");
+    const out = await gate(shellTurn(f.repo, ["sed -i '' 's/1/7/' src/service.ts"], start));
+    expect(out?.decision).toBe("block");
+    expect(existsSync(marker)).toBe(false);
+  });
+
+  test("commits rewritten this turn (rebase, amend) but authored earlier are not this turn's work", async () => {
+    const f = gitFixture();
+    writeFileSync(f.code, "export const a = 8;\n");
+    sh(f.repo, "add", "-A");
+    shAt(f.repo, HOUR_AGO, "commit", "-qm", "yesterday's work");
+    utimesSync(f.code, HOUR_AGO, HOUR_AGO);
+    const start = Date.now() - 2000;
+    // what a reword does: same author date, committer date now
+    const p = Bun.spawnSync(["git", "-C", f.repo, "commit", "--amend", "-qm", "reworded"], { env: { ...process.env, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_SYSTEM: "/dev/null" } });
+    expect(p.exitCode).toBe(0);
+    utimesSync(f.code, HOUR_AGO, HOUR_AGO);
+    expect(await gate(shellTurn(f.repo, ["git commit --amend -m reworded"], start))).toBeNull();
+  });
+
+  test("a rename this turn counts even though mv keeps the old mtime", async () => {
+    const f = gitFixture();
+    const start = Date.now() - 1000;
+    sh(f.repo, "mv", "src/service.ts", "src/renamed.ts");
+    const out = await gate(shellTurn(f.repo, ["git mv src/service.ts src/renamed.ts"], start));
+    expect(out?.decision).toBe("block");
+  });
+
+  test("an uncommitted delete of a tracked file this turn counts", async () => {
+    const f = gitFixture();
+    const start = Date.now() - 1000;
+    rmSync(f.code);
+    const out = await gate(shellTurn(f.repo, ["rm src/service.ts"], start));
+    expect(out?.decision).toBe("block");
+  });
+
+  test("a delete made before the turn is not this turn's work", async () => {
+    const f = gitFixture();
+    rmSync(f.code);
+    utimesSync(join(f.repo, "src"), HOUR_AGO, HOUR_AGO);
+    expect(await gate(shellTurn(f.repo, ["ls"], Date.now() - 1000))).toBeNull();
+  });
+
+  test("an agent sent to edit another repo brings that repo into scope", async () => {
+    const f = gitFixture();
+    const home = join(ROOT, `main-${++n}`);
+    mkdirSync(home, { recursive: true });
+    const start = Date.now() - 1000;
+    writeFileSync(f.code, "export const a = 9;\n");
+    const out = await gate(agentTurn(home, `Edit ${f.repo}/src/service.ts so a is 9.`, start));
+    expect(out?.decision).toBe("block");
+  });
+
+  test("a repo under a non-ASCII folder name is found", async () => {
+    const parent = join(ROOT, `Šola-${++n}`);
+    mkdirSync(parent, { recursive: true });
+    const f = gitFixture();
+    const moved = join(parent, "repo");
+    Bun.spawnSync(["mv", f.repo, moved]);
+    writeFileSync(f.isa, readFileSync(f.isa, "utf8").replace(`repo: ${f.repo}`, `repo: ${moved}`));
+    utimesSync(f.isa, HOUR_AGO, HOUR_AGO);
+    resetLinkedIsaCache();
+    const home = join(ROOT, `main-${++n}`);
+    mkdirSync(home, { recursive: true });
+    const start = Date.now() - 1000;
+    writeFileSync(join(moved, "src", "service.ts"), "export const a = 10;\n");
+    const out = await gate(shellTurn(home, [`sed -i '' 's/1/10/' ${moved}/src/service.ts`], start));
+    expect(out?.decision).toBe("block");
+  });
+
+  test("an inherited GIT_DIR never points the gate at another repo", async () => {
+    const f = gitFixture();
+    const decoy = join(ROOT, `decoy-${++n}`);
+    mkdirSync(decoy, { recursive: true });
+    sh(decoy, "init", "-q");
+    const was = process.env.GIT_DIR;
+    process.env.GIT_DIR = join(decoy, ".git");
+    try {
+      const start = Date.now() - 1000;
+      writeFileSync(f.code, "export const a = 11;\n");
+      const out = await gate(shellTurn(f.repo, ["sed -i '' 's/1/11/' src/service.ts"], start));
+      expect(out?.decision).toBe("block");
+    } finally {
+      if (was === undefined) delete process.env.GIT_DIR; else process.env.GIT_DIR = was;
+    }
+  });
+});

@@ -18,6 +18,21 @@ export const GIT_HELPERS_OFF: readonly string[] = [
   "log.showSignature=false", "gpg.program=false", "gpg.openpgp.program=false", "gpg.ssh.program=false", "gpg.x509.program=false",
 ];
 /** Subcommands that can run an external diff or a textconv filter unless told not to. */
+/** Environment variables that choose a repo, index or object store and would override `-C <repo>`. */
+export const GIT_REPO_ENV: readonly string[] = [
+  "GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY",
+  "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_NAMESPACE", "GIT_CEILING_DIRECTORIES", "GIT_EXTERNAL_DIFF", "GIT_PAGER",
+];
+
+/** The environment for a hardened git call: the caller's, minus anything that redirects git to another repo or program.
+ *  (WorkOS addition 2026-12-12: an inherited GIT_DIR made `git -C repo` read a different repo's config.) */
+export function gitEnv(base: NodeJS.ProcessEnv = process.env): Record<string, string> {
+  const env: Record<string, string> = {};
+  for (const [k, v] of Object.entries(base)) if (v !== undefined && !GIT_REPO_ENV.includes(k)) env[k] = v;
+  env.GIT_OPTIONAL_LOCKS = "0";
+  return env;
+}
+
 export const GIT_DIFFING: ReadonlySet<string> = new Set(["diff", "show", "log"]);
 
 /**
@@ -41,7 +56,7 @@ export function hardenGitArgv(argv: string[], config: readonly string[]): string
  */
 export function gitFilterDriversOff(repo: string): string[] {
   const r = spawnSync("git", ["-C", repo, ...GIT_HELPERS_OFF.flatMap((kv) => ["-c", kv]), "config", "-z", "--name-only", "--get-regexp", "^filter\\..+\\.(clean|smudge|process)$"], {
-    encoding: "utf8", timeout: 5000, env: { ...process.env, GIT_OPTIONAL_LOCKS: "0" },
+    encoding: "utf8", timeout: 5000, env: gitEnv(),
   });
   if (r.status === 1 && !r.stdout) return [];
   if (r.status !== 0) throw new Error(`git config in ${repo} could not be read (${r.error?.message ?? `exit ${r.status}`}), so its filter drivers cannot be switched off`);
