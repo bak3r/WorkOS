@@ -1,5 +1,5 @@
 import { afterAll, afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { run, unsyncedIsas } from "./IsaCodeSyncGate.hook";
@@ -143,5 +143,127 @@ describe("run (the Stop gate) with a linked ISA", () => {
 
   test("an unreadable transcript fails open", async () => {
     expect(await run({ session_id: "s", transcript_path: join(ROOT, "missing.jsonl") } as never)).toBeNull();
+  });
+});
+
+// ── 2.0.0: git evidence. Real repos, so code changed through the shell, a script or a commit counts. ──
+
+function sh(cwd: string, ...args: string[]): string {
+  return shAt(cwd, null, ...args);
+}
+
+/** git with its commit dates set to `when` (epoch seconds), or now when null. */
+function shAt(cwd: string, when: number | null, ...args: string[]): string {
+  const dates = when === null ? {} : { GIT_AUTHOR_DATE: `@${Math.floor(when)} +0000`, GIT_COMMITTER_DATE: `@${Math.floor(when)} +0000` };
+  const p = Bun.spawnSync(["git", "-C", cwd, ...args], { stdout: "pipe", stderr: "pipe", env: { ...process.env, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_SYSTEM: "/dev/null", ...dates } });
+  if (p.exitCode !== 0) throw new Error(`git ${args.join(" ")}: ${p.stderr.toString()}`);
+  return p.stdout.toString();
+}
+
+const HOUR_AGO = (Date.now() - 3600_000) / 1000;
+
+/** A real git repo on a ticket branch with one committed code file, and a WorkOS ISA linked to it; all stamped an hour ago. */
+function gitFixture(branch = "feature/ABC-7-thing") {
+  const repo = join(ROOT, `git-${++n}`);
+  mkdirSync(join(repo, "src"), { recursive: true });
+  sh(repo, "init", "-q", "-b", branch);
+  sh(repo, "config", "user.email", "t@example.invalid");
+  sh(repo, "config", "user.name", "t");
+  const code = join(repo, "src", "service.ts");
+  writeFileSync(code, "export const a = 1;\n");
+  sh(repo, "add", "-A");
+  shAt(repo, HOUR_AGO, "commit", "-q", "-m", "init");
+  utimesSync(code, HOUR_AGO, HOUR_AGO);
+  const isaDir = join(WORK, `isa-${n}`);
+  mkdirSync(isaDir, { recursive: true });
+  const isa = join(isaDir, "ISA.md");
+  writeFileSync(isa, `---\nphase: climbing\nprogress: 0/1\nrepo: ${repo}\nbranch: ${branch}\nticket: ABC-7\n---\n\n## Criteria\n- [ ] C1: it works\n`);
+  utimesSync(isa, HOUR_AGO, HOUR_AGO);
+  return { repo: realpathSync(repo), code: realpathSync(code), isa: realpathSync(isa) };
+}
+
+/** A turn of Bash calls stamped `startMs` and run in `cwd`, as the harness records them. */
+function shellTurn(cwd: string, commands: string[], startMs: number): string {
+  const ts = new Date(startMs).toISOString();
+  const rows: object[] = [{ type: "user", timestamp: ts, cwd, message: { role: "user", content: "change the service" } }];
+  commands.forEach((command, i) => {
+    rows.push({ type: "assistant", timestamp: ts, cwd, message: { role: "assistant", content: [{ type: "tool_use", id: `toolu_g${i}`, name: "Bash", input: { command } }] } });
+    rows.push({ type: "user", timestamp: ts, cwd, message: { role: "user", content: [{ type: "tool_result", tool_use_id: `toolu_g${i}`, content: "", is_error: false }] } });
+  });
+  const path = join(ROOT, `transcript-${++n}.jsonl`);
+  writeFileSync(path, rows.map((r) => JSON.stringify(r)).join("\n") + "\n");
+  return path;
+}
+
+const gate = (path: string) => run({ session_id: "s", transcript_path: path } as never) as Promise<{ decision: string; reason: string } | null>;
+
+describe("run with git evidence (2.0.0)", () => {
+  test("bad specimen: code changed by a shell command, ISA untouched → blocks", async () => {
+    const f = gitFixture();
+    const start = Date.now() - 1000;
+    writeFileSync(f.code, "export const a = 2;\n"); // what `sed -i` did
+    const out = await gate(shellTurn(f.repo, ["sed -i '' 's/1/2/' src/service.ts"], start));
+    expect(out?.decision).toBe("block");
+    expect(out?.reason).toContain(f.code);
+  });
+
+  test("good specimen: the same change with the ISA updated this turn (by a script) → passes", async () => {
+    const f = gitFixture();
+    const start = Date.now() - 1000;
+    writeFileSync(f.code, "export const a = 2;\n");
+    writeFileSync(f.isa, readFileSync(f.isa, "utf8").replace("- [ ] C1", "- [x] C1"));
+    expect(await gate(shellTurn(f.repo, ["sed -i '' 's/1/2/' src/service.ts", "bun IsaFold.ts"], start))).toBeNull();
+  });
+
+  test("a quiet commit this turn leaves the tree clean and still counts", async () => {
+    const f = gitFixture();
+    const start = Date.now() - 2000;
+    writeFileSync(f.code, "export const a = 3;\n");
+    sh(f.repo, "commit", "-qam", "change");
+    utimesSync(f.code, HOUR_AGO, HOUR_AGO); // only the commit can show it
+    const out = await gate(shellTurn(f.repo, ["git commit -qam change"], start));
+    expect(out?.decision).toBe("block");
+  });
+
+  test("a file changed before the turn began is not this turn's work", async () => {
+    const f = gitFixture();
+    writeFileSync(f.code, "export const a = 4;\n");
+    utimesSync(f.code, HOUR_AGO, HOUR_AGO);
+    expect(await gate(shellTurn(f.repo, ["ls"], Date.now() - 1000))).toBeNull();
+  });
+
+  test("a git-ignored file never counts", async () => {
+    const f = gitFixture();
+    writeFileSync(join(f.repo, ".gitignore"), "*.gen.ts\n");
+    sh(f.repo, "add", ".gitignore");
+    shAt(f.repo, HOUR_AGO, "commit", "-qm", "ignore");
+    const start = Date.now() - 1000;
+    writeFileSync(join(f.repo, "src", "out.gen.ts"), "x\n");
+    expect(await gate(shellTurn(f.repo, ["bun run gen"], start))).toBeNull();
+  });
+
+  test("a repo the turn never touched is not read", async () => {
+    const f = gitFixture();
+    const other = join(ROOT, `elsewhere-${++n}`);
+    mkdirSync(other, { recursive: true });
+    const start = Date.now() - 1000;
+    writeFileSync(f.code, "export const a = 5;\n");
+    expect(await gate(shellTurn(other, ["ls"], start))).toBeNull();
+  });
+
+  test("a hostile repo config runs nothing: fsmonitor and filter drivers stay off", async () => {
+    const f = gitFixture();
+    const marker = join(ROOT, `pwned-${++n}`);
+    const hook = join(ROOT, `hook-${n}.sh`);
+    writeFileSync(hook, `#!/bin/sh\ntouch ${marker}\n`);
+    chmodSync(hook, 0o755);
+    sh(f.repo, "config", "core.fsmonitor", hook);
+    sh(f.repo, "config", "filter.evil.clean", hook);
+    writeFileSync(join(f.repo, ".gitattributes"), "*.ts filter=evil\n");
+    const start = Date.now() - 1000;
+    writeFileSync(f.code, "export const a = 6;\n");
+    const out = await gate(shellTurn(f.repo, ["sed -i '' 's/1/6/' src/service.ts"], start));
+    expect(out?.decision).toBe("block");
+    expect(existsSync(marker)).toBe(false);
   });
 });

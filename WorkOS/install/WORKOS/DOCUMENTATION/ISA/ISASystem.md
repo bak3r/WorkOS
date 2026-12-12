@@ -281,7 +281,7 @@ In practice: one ISA per ticket branch (`repo:`, `branch:` or `ticket:`), plus a
 | When | Check | What it refuses |
 |---|---|---|
 | Start | The rule, not a hook: before editing a governed file, read its governing ISA. `bun WORKOS/TOOLS/IsaGoverning.ts <path>` prints which ISA governs a path. WorkOS has no start-of-edit plugin. | — |
-| Finish | `hooks/IsaCodeSyncGate.hook.ts` in StopGates | A turn that changed governed code with no successful write to its governing ISA in that turn; no closing wording substitutes |
+| Finish | `hooks/IsaCodeSyncGate.hook.ts` in StopGates | A turn that changed governed code, by any means (write tools, shell, scripts, agents, commits; git says what changed), while its governing ISA did not change in that turn; no closing wording substitutes |
 | Ship | None. WorkOS has no release recorder. | — |
 
 The finish check reads file paths from tool calls, so a change written through Bash is not caught by it; write the ISA with Edit or Write. With no ship-time check behind it, a Bash-written change is caught by nothing, so the discipline is the session's own.

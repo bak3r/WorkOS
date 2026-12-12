@@ -167,6 +167,8 @@ export interface ToolCall {
   resultOrder: number;
   /** Epoch-ms timestamp of the entry that carried the result; null when unanswered or it carries none. */
   resultTs: number | null;
+  /** The working directory the harness recorded on the entry that made the call; null when it carries none. */
+  cwd?: string | null;
 }
 
 /** A strict read refuses any malformed line in scope; a lenient one skips it and counts it in `malformed`. */
@@ -281,6 +283,7 @@ export function transcriptToolCalls(path: unknown, scope: "turn" | "session", op
           id: b.id, name: b.name, input: b.input && typeof b.input === "object" ? b.input : {},
           answered: false, ok: false, resultText: "", sidechain: r.entry.isSidechain === true,
           ts: entryMs(r.entry), resultOrder: -1, resultTs: null,
+          cwd: typeof r.entry.cwd === "string" && r.entry.cwd ? r.entry.cwd : null,
         };
         calls.push(c);
         byId.set(b.id, c);
