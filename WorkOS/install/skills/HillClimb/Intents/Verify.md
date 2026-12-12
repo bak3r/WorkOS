@@ -17,7 +17,7 @@ Check whether a landed climb actually made things better where it counts. For a 
 
 ## Safety gates
 
-- A climb or an Upgrades record is verified only by an `improved` verdict from the records, the evidence that the target got better where it counts. A passing suite on its own is the climb's result, not its verification.
+- A climb is verified only by an `improved` verdict from the records, the evidence that the target got better where it counts. A passing suite on its own is the climb's result, not its verification. That verdict goes onto the Upgrades record as a note; the record itself reaches `verified` only through a proof whose control arm failed and fixed arm passed on the miss it answers (Review ISA ISC-119, `Review.ts prove`).
 
 ## Tool contract
 
@@ -26,7 +26,8 @@ bun ~/.claude/skills/HillClimb/Tools/HillClimb.ts list
 bun ~/.claude/skills/HillClimb/Tools/HillClimb.ts verify <id> [--days 14] [--dry-run]
 bun WORKOS/ERRATA/Errata.ts impact --skill <Skill> --since <YYYY-MM-DD> [--days 14] --json
 bun WORKOS/ERRATA/Errata.ts impact --landed [--days 14] --json
-bun WORKOS/TOOLS/Upgrades.ts verify <upgrade-id> --note "<before → after>"
+bun WORKOS/TOOLS/Upgrades.ts note <upgrade-id> --note "<before → after>"   # impact reading, never the status
+bun WORKOS/REVIEW/Review.ts prove <upgrade-id>                     # the only path to verified
 ```
 
 ### Intent-to-Flag Mapping
