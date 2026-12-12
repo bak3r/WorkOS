@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * @version 1.1.2
+ * @version 1.2.0
  * MemoryTurnStart.hook.ts — the ONE UserPromptSubmit memory hook.
  *
  * Consolidation (2026-07-11, hooks BPE pass): merges the three per-prompt
@@ -11,7 +11,7 @@
  *   1. MemoryReviewTrigger.run()  — cadence tick (state only, no output)
  *   2. LoadMemory.run()           — <workos-memory> hot-layer injection
  *   3. MemoryDeltaSurface.run()   — <workos-memory-health>? + <workos-memory-delta>
- *   4. getRelevantContext(prompt) — <workos-ground> task-scoped BM25 retrieval
+ *   (4. the per-prompt <workos-ground> BM25 retrieval was removed in 1.2.0, 2026-12-12: recall is on demand)
  *
  * Step 4 (public issue #1573, @christauff): the ranked retriever previously
  * fired only on remote channels (ln), never on the CLI turn path — so prior
@@ -31,7 +31,6 @@
 import { getClaudeDir } from "./lib/paths";
 import { run as loadMemory } from "./LoadMemory.hook";
 import { run as deltaSurface } from "./MemoryDeltaSurface.hook";
-import { getRelevantContext } from "../WORKOS/TOOLS/MemoryRetriever";
 import { clearLedger as clearSystemDelta } from "./SystemChangeSurface.hook";
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -117,20 +116,9 @@ async function readStdin(): Promise<string> {
   const delta = deltaSurface();
   if (delta) process.stdout.write(delta);
 
-  // Task-scoped retrieval (public issue #1573, @christauff) — CLI parity with
-  // the remote-channel ln() path. Empty markdownBlock (below threshold, empty
-  // corpus, or trivial prompt) injects nothing.
-  if (prompt.trim().length > 0) {
-    try {
-      // allowStaleIndex (MemoryRetriever 1.5.1): the prompt never waits on a freshness walk or a
-      // rebuild; the async Stop hook MemoryIndexRefresh refreshes the index after the turn.
-      const ground = getRelevantContext(prompt, { topK: 5, threshold: 0.20, allowStaleIndex: true });
-      if (ground.markdownBlock) {
-        process.stdout.write(`<workos-ground>\n${ground.markdownBlock}\n</workos-ground>\n`);
-      }
-    } catch (e) {
-      process.stderr.write(`MemoryTurnStart ground error: ${(e as Error)?.message || String(e)}\n`);
-    }
-  }
+  // No per-prompt retrieval (2026-12-12, from upstream 10.0: "terminal sessions retrieve memory on demand to
+  // avoid injecting low-relevance notes"). The <workos-ground> block ran a BM25 search on every prompt and injected
+  // whatever crossed 0.20; recall is now on demand: Cortex recall, or `bun WORKOS/TOOLS/MemoryRetriever.ts "<query>"`.
+  void prompt;
   process.exit(0);
 })().catch(() => process.exit(0));

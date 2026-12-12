@@ -5,7 +5,7 @@ Changes, fixes or removes behavior in an app whose ISA already describes it. The
 ## Ideal State
 
 - The change is in the ISA before the code: new behavior has new criteria with rows, changed behavior has its criteria edited, and removed behavior has its criteria removed with a Decisions line saying why. Nothing leaves the ISA silently.
-- A bug fix leaves a criterion behind: the fix added or tightened the criterion whose eval would have caught the bug, and that eval was seen failing before the fix made it pass.
+- A bug fix leaves a criterion behind: the fix added or tightened the criterion whose eval would have caught the bug, and that eval was seen failing before the fix made it pass. Once the fix and its test are committed, `bun WORKOS/TOOLS/ProveFix.ts <test> --name "<case>"` reads PROVEN.
 - A change asked to behave the way the app already behaves elsewhere ("the same way it works for all other accounts") runs through the path that behavior already uses; a new branch special-cased for one instance is a miss (ERR-20261010-042100-5009).
 - Direction is checked only when it moves: if the change alters L3 or L2, the principal confirmed the new ladder (`Skill("ISA", "restate <isa>")`) before code; otherwise no restate runs.
 - New and edited criteria are atomic, one row each (`IsaCheck.ts bar` reports no finding on a new or edited criterion), and each carries its eval at the cheapest honest Assay tier (SKILL.md purpose paragraph).

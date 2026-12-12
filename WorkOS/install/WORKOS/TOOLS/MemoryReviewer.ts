@@ -282,33 +282,69 @@ export function extractRecentExchanges(transcriptPath: string, maxExchanges: num
     }
   }
 
-  // Walk forward, pair user→assistant. Cap each message so a single giant turn
-  // (huge tool dumps, pasted reports) can't blow the inference budget — the
-  // reviewer only needs the gist to extract durable facts, not full transcripts.
-  // Keeps the curation pass bounded regardless of how large any one turn was.
+  // Walk forward, pair user→assistant. Every exchange piece is at most
+  // MAX_MSG_CHARS on each side and the pieces taken are bounded by maxExchanges,
+  // so a single giant turn (huge tool dumps, pasted reports) can't blow the
+  // inference budget: the curation pass stays bounded however large any one turn was.
+  // (Ported from upstream 10.0.215.1 on 2026-12-12, without its Tex thread parts.)
   const MAX_MSG_CHARS = 2000;
-  const cap = (s: string): string =>
-    s.length > MAX_MSG_CHARS ? s.slice(0, MAX_MSG_CHARS) + " …[truncated]" : s;
-  const exchanges: Exchange[] = [];
-  // Every user event since the last reply belongs to this exchange: typed words
-  // followed by a pasted-image line or a skill body used to lose the typed words.
-  // Consecutive assistant events after a reply are dropped, as before; a trailing
-  // user message with no reply yet is not an exchange.
-  // public issue #2238, @IvanLeontev-stack
+  /** Assistant replies keep a short head and the ending, because a tool-using reply states its conclusion last.
+   *  public issue #2312 / PR #2314, @maikschneider; public PR #2408, @Bowlerjim */
+  const capReply = (s: string): string => {
+    if (s.length <= MAX_MSG_CHARS) return s;
+    const head = 400;
+    const marker = (n: number): string => ` …[${n} chars omitted]… `;
+    const tail = MAX_MSG_CHARS - head - marker(s.length).length;
+    return s.slice(0, head) + marker(s.length - head - tail) + s.slice(s.length - tail);
+  };
+  // One group per exchange. Every user event since the last reply belongs to it (typed words followed
+  // by a pasted-image line or a skill body used to lose the typed words; public issue #2238,
+  // @IvanLeontev-stack), and every assistant event up to the next user message is its reply (a reply
+  // that used tools is several text blocks; public issue #2312, @maikschneider). The principal's
+  // words are never cut: a long message is reviewed in pieces of at most MAX_MSG_CHARS, with the
+  // reply on the last piece (public issue #2389, @IvanLeontev-stack). A trailing user message with
+  // no reply yet is not an exchange.
+  const groups: Exchange[][] = [];
   let pending: string[] = [];
+  let reply: string[] = [];
   let pendingTs = "";
+  const flush = (): void => {
+    if (pending.length > 0 && reply.length > 0) {
+      const parts = pieces(pending.join("\n"), MAX_MSG_CHARS);
+      const assistant = capReply(reply.join("\n\n"));
+      groups.push(parts.map((user, k) => ({ user, assistant: k === parts.length - 1 ? assistant : "", ts: pendingTs })));
+    }
+    pending = [];
+    reply = [];
+  };
   for (const ev of events) {
     if (ev.role === "user") {
+      if (reply.length > 0) flush();
       if (pending.length === 0) pendingTs = ev.ts;
       pending.push(ev.text);
     } else if (pending.length > 0) {
-      exchanges.push({ user: cap(pending.join("\n")), assistant: cap(ev.text), ts: pendingTs });
-      pending = [];
+      reply.push(ev.text);
     }
   }
+  flush();
 
-  // Return last N
-  return exchanges.slice(-maxExchanges);
+  // Newest whole groups first until the piece count reaches maxExchanges, so the payload ceiling
+  // stays maxExchanges x MAX_MSG_CHARS. The newest group is always taken, limited to its last pieces.
+  const picked: Exchange[] = [];
+  for (let k = groups.length - 1; k >= 0; k--) {
+    const g = groups[k]!;
+    if (picked.length === 0) { picked.unshift(...g.slice(-maxExchanges)); continue; }
+    if (picked.length + g.length > maxExchanges) break;
+    picked.unshift(...g);
+  }
+  return picked;
+}
+
+/** `text` cut into pieces of at most `max` characters, so nothing past a cap is dropped. */
+export function pieces(text: string, max: number): string[] {
+  const out: string[] = [];
+  for (let k = 0; k < text.length; k += max) out.push(text.slice(k, k + max));
+  return out.length > 0 ? out : [text];
 }
 
 // ── Reviewer prompt ──
@@ -478,8 +514,11 @@ export function buildReviewerUserPrompt(exchanges: Exchange[], currentMemory?: C
     lines.push(`--- Exchange ${i + 1} (${ex.ts}) ---`);
     lines.push(`${PRINCIPAL_NAME}: ${stripPrivateContent(ex.user)}`);
     lines.push(``);
-    lines.push(`${DA_NAME}: ${stripPrivateContent(ex.assistant)}`);
-    lines.push(``);
+    // A long message is reviewed in pieces; only its last piece carries the reply.
+    if (ex.assistant) {
+      lines.push(`${DA_NAME}: ${stripPrivateContent(ex.assistant)}`);
+      lines.push(``);
+    } else lines.push(`(message continues in the next exchange)`, ``);
   }
   lines.push("Curate memory (return the full desired list per file you change via op:\"set\") and extract any idea/knowledge/proposal items. Return JSON only.");
   return lines.join("\n");

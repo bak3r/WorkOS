@@ -156,7 +156,7 @@ Defined in `WORKOS/TOOLS/MutationTier.ts` — code-only allowlist, default-deny 
 - **`WORKOS/TOOLS/MemoryStatus.ts`** — read-only memory-status viewer for terminal use.
 - **`hooks/MemoryReviewFire.hook.ts`** — Stop handler, v2 (2026-07-11: tick + decide + fire in one pass; absorbed the MemoryReviewTrigger cadence gate). Increments turn count, sets `pending_review=true` when cadence gates fire.
 - **`hooks/MemoryIndexRefresh.hook.ts`** — async Stop hook (`async: true`, 60 s timeout) that refreshes the retriever's persisted index after each turn, so the per-prompt retrieval never waits on a rebuild.
-- **Per-turn context injection** (`hooks/MemoryTurnStart.hook.ts`, `WORKOS/TOOLS/MemoryRetriever.ts`) — adds `## PRINCIPAL MEMORY` and `## DA MEMORY` blocks to the per-turn WorkOS CONTEXT injection (mtime-cached 60s).
+- **Per-turn context injection** (`hooks/MemoryTurnStart.hook.ts`, `WORKOS/TOOLS/MemoryRetriever.ts`) — adds `## PRINCIPAL MEMORY` and `## DA MEMORY` blocks to the per-turn WorkOS CONTEXT injection (mtime-cached 60s). The hot layer is re-sent only on a session's first prompt, when the memory files change, or every 20 prompts. No search runs per prompt (2026-12-12, from upstream: it injected low-relevance notes); recall is on demand through Cortex recall or `bun WORKOS/TOOLS/MemoryRetriever.ts "<query>"`.
 - **`WORKOS/TOOLS/lib/memory-proposals.ts`** — proposal queue API; surfaces Tier-C proposals on the inline 🧠 MEMORY line, and owns the four decision writers (accept / reject / edit / applied-elsewhere) plus `TERMINAL_STATUSES`. High-confidence (≥ 0.70) proposals still auto-apply; everything below the threshold is resolved by a human through `bun WORKOS/TOOLS/ProposalDecide.ts`.
 
 ### Reviewer cadence
