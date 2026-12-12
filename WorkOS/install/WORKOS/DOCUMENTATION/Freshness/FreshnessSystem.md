@@ -6,7 +6,7 @@ version: 1.3.2
 
 > Freshness protects the loop's inputs. The WorkOS (`WorkOs/WorkOsThesis.md`) hill-climbs against its picture of your current state and your work goals (TELOS) — if those files silently age, the OS optimizes toward a situation that no longer exists. The convention below makes constitutional staleness visible before it becomes drift.
 
-Every file that loads into the DA's context at session start carries a known recency. This is the freshness convention — `pai-freshness-v1`. It exists because constitutional context that drifts silently is worse than missing context: the model behaves with confidence on stale ground and the principal can't tell.
+Every file that loads into the DA's context at session start carries a known recency. This is the freshness convention — `workos-freshness-v1`. It exists because constitutional context that drifts silently is worse than missing context: the model behaves with confidence on stale ground and the principal can't tell.
 
 ## Why
 
@@ -31,7 +31,7 @@ Without a freshness signal, a 6-month-old PROJECTS table looks identical to one 
 ---
 last_updated: 2026-05-04T03:00:00-07:00
 last_updated_by: <da-name>
-convention: pai-freshness-v1
+convention: workos-freshness-v1
 last_reviewed: 2026-05-04T18:27:00.868Z
 last_reviewed_by: <principal>
 ---
@@ -64,7 +64,7 @@ Files like `PRINCIPAL_TELOS.md` and `ARCHITECTURE_SUMMARY.md` are generated from
 ---
 last_updated: 2026-05-04T05:37:23.268Z
 last_updated_by: GenerateTelosSummary
-convention: pai-freshness-v1
+convention: workos-freshness-v1
 derived_from: WORKOS/USER/TELOS/TELOS.md
 generator: WORKOS/TOOLS/GenerateTelosSummary.ts
 ---

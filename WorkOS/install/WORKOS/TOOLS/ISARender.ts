@@ -25,10 +25,10 @@ const TOOLS_DIR = workosPath("TOOLS");
 const TEMPLATE_HTML = join(TOOLS_DIR, "ISARender/template.html");
 const TEMPLATE_CSS = join(TOOLS_DIR, "ISARender/template.css");
 // Brand logo: user override via WORKOS_BRAND_LOGO_PATH env var (absolute path),
-// else system default under PAI/ASSETS/, else inert (empty src).
+// else system default under WORKOS/ASSETS/, else inert (empty src).
 const BRAND_LOGO_PATH_OVERRIDE = process.env.WORKOS_BRAND_LOGO_PATH ?? "";
 
-const BRAND_LOGO_PATH_DEFAULT = workosPath("ASSETS", "pai-logo.png");
+const BRAND_LOGO_PATH_DEFAULT = workosPath("ASSETS", "workos-logo.png");
 const WORK_DIR = workosPath("MEMORY", "WORK");
 const WORK_JSON = workosPath("MEMORY", "STATE", "work.json");
 

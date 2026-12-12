@@ -40,7 +40,7 @@ function memoryFile(title: string, entries: string[]): string {
     "cap_chars_per_entry: 256",
     "last_updated: 2026-01-01",
     "last_updated_by: bootstrap-template",
-    "convention: pai-freshness-v1",
+    "convention: workos-freshness-v1",
     "---",
     "",
     `# ${title}`,

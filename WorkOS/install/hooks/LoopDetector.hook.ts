@@ -6,7 +6,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'fs';
 import { join } from 'path';
 import { createHash } from 'crypto';
-import { paiPath } from './lib/paths';
+import { workosPath } from './lib/paths';
 import { getISOTimestamp } from './lib/time';
 
 interface PostToolUseInput { session_id?: string; tool_name?: string; tool_input?: unknown; tool_response?: unknown; error?: unknown; hook_event_name?: string; }
@@ -43,9 +43,9 @@ function sanitizeSessionId(sessionId: unknown): string {
   return safe || 'unknown';
 }
 function statePaths(sessionId: unknown): StatePaths {
-  const dir = paiPath('MEMORY', 'STATE', 'loop-detector');
+  const dir = workosPath('MEMORY', 'STATE', 'loop-detector');
   const sessionFile = `${sanitizeSessionId(sessionId)}.json`;
-  return { dir, file: paiPath('MEMORY', 'STATE', 'loop-detector', sessionFile) };
+  return { dir, file: workosPath('MEMORY', 'STATE', 'loop-detector', sessionFile) };
 }
 function isWindowEntry(item: unknown): item is WindowEntry {
   if (!item || typeof item !== 'object') return false;

@@ -439,10 +439,6 @@ function extractRefs(content: string, referringFile: string): RefHit[] {
       // Nothing should exist at those paths; flagging them trains the reader to
       // ignore the checker. public issue #1679, @christauff
       if (PLACEHOLDER_NAME_RE.test(raw)) continue;
-      // The pre-7.x `PAI/` tree is retired and deliberately absent. Migration
-      // prose names its old paths so an installer can find and remove stale
-      // aliases — those mentions are historical, never live references.
-      if (raw.startsWith('PAI/')) continue;
       // Skip obvious non-path strings
       if (raw.length < 3 || raw.length > 200) continue;
 

@@ -18,9 +18,9 @@
 import { getSettingsPath } from './Paths';
 import { readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
-import { paiUserDir } from './WorkosConfig';
+import { workosUserDir } from './WorkosConfig';
 
-const PRINCIPAL_PATH = join(paiUserDir(), 'PRINCIPAL/PRINCIPAL_IDENTITY.md');
+const PRINCIPAL_PATH = join(workosUserDir(), 'PRINCIPAL/PRINCIPAL_IDENTITY.md');
 const SETTINGS_PATH = getSettingsPath();
 const VERBOSE = process.argv.includes('--verbose');
 

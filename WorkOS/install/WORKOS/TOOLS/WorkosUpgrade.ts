@@ -162,14 +162,14 @@ const MIGRATIONS: Migration[] = [
         const content = readFileSync(hookPath, "utf8");
         // Generic marker comments the installer writes — no principal-bound
         // repo name in this check. The augmented hook is identified by the
-        // "# pai-user-data-sync" marker block AND the lfs handoff line.
-        return content.includes("# pai-user-data-sync") && content.includes("git lfs pre-push");
+        // "# workos-user-data-sync" marker block AND the lfs handoff line.
+        return content.includes("# workos-user-data-sync") && content.includes("git lfs pre-push");
       } catch {
         return false;
       }
     },
     apply: () => {
-      throw new Error("m-007 apply not implemented — pre-push hook installation belongs to Phase G execution session (G.4b). The auto-install path requires the user's USER-data repo to exist first; once Phase G EXECUTE runs, this migration's apply will write the hook content (including the `# pai-user-data-sync` marker comment) and back up the original to ~/.claude/.git/hooks/pre-push.pre-G-backup.");
+      throw new Error("m-007 apply not implemented — pre-push hook installation belongs to Phase G execution session (G.4b). The auto-install path requires the user's USER-data repo to exist first; once Phase G EXECUTE runs, this migration's apply will write the hook content (including the `# workos-user-data-sync` marker comment) and back up the original to ~/.claude/.git/hooks/pre-push.pre-G-backup.");
     },
   },
 ];

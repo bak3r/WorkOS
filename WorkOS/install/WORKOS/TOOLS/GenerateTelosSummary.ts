@@ -20,9 +20,9 @@
 import { getSettingsPath } from './Paths';
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { join } from 'path';
-import { paiUserDir } from './WorkosConfig';
+import { workosUserDir } from './WorkosConfig';
 
-const TELOS_DIR = join(paiUserDir(), 'TELOS');
+const TELOS_DIR = join(workosUserDir(), 'TELOS');
 const OUTPUT_PATH = join(TELOS_DIR, 'PRINCIPAL_TELOS.md');
 
 interface ParsedItem {
@@ -573,7 +573,7 @@ function parseWrong(): string[] {
  */
 function principalDisplayName(): string {
   const looksLikeToken = (s: string) => s.includes('{{') || s.includes('<INTERVIEW');
-  const idPath = join(paiUserDir(), 'PRINCIPAL', 'PRINCIPAL_IDENTITY.md');
+  const idPath = join(workosUserDir(), 'PRINCIPAL', 'PRINCIPAL_IDENTITY.md');
   let coreName = '';
   if (existsSync(idPath)) {
     const content = readFileSync(idPath, 'utf-8');
@@ -675,7 +675,7 @@ function generate(): string {
     '---',
     `last_updated: ${now}`,
     'last_updated_by: GenerateTelosSummary',
-    'convention: pai-freshness-v1',
+    'convention: workos-freshness-v1',
     'derived_from: WORKOS/USER/TELOS/TELOS.md',
     'generator: WORKOS/TOOLS/GenerateTelosSummary.ts',
     '---',

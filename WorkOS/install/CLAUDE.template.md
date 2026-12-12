@@ -1,4 +1,4 @@
-# WorkOS 3.0.0 — the work operating system
+# WorkOS 3.0.1 — the work operating system
 
 > **WorkOS is the AI harness that moves your work from current state to ideal state — an intent engineering platform. The DA is the principal's AI assistant.**
 > Canonical thesis: `WORKOS/DOCUMENTATION/WorkOs/WorkOsThesis.md`. Everyone running WorkOS names their own DA.
@@ -45,7 +45,7 @@ This file is the **routing table** — it tells you where everything lives. The 
 - Configuration — `Config/ConfigSystem.md`
 - Containment policy — `Tools/Containment.md`
 - Fabric — `Fabric/FabricSystem.md`
-- Freshness convention (`pai-freshness-v1`) — `Freshness/FreshnessSystem.md`
+- Freshness convention (`workos-freshness-v1`) — `Freshness/FreshnessSystem.md`
 - Terminal tabs — `Terminal/TerminalTabs.md`
 - Tools reference — `Tools/Tools.md`
 - ISA — `ISA/ISASystem.md`

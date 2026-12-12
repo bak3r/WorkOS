@@ -153,11 +153,11 @@ export function validateEdges(claims: FrontierClaim[]): string[] {
 
 // ── Lock protocol ─────────────────────────────────────────────────────────
 
-function paiRoot(): string {
+function workosRoot(): string {
   return process.env.WORKOS_ROOT || join(homedir(), '.claude');
 }
 
-export function lockDirFor(isaPath: string, root = paiRoot()): string {
+export function lockDirFor(isaPath: string, root = workosRoot()): string {
   // realpathSync, never bare resolve: WORKOS/MEMORY is a symlink, so the same
   // ISA reached by its two legal paths must hash to ONE lock dir or two
   // sessions each "atomically" win the same claim (Forge F1; the exact class
@@ -169,7 +169,7 @@ export function lockDirFor(isaPath: string, root = paiRoot()): string {
   return join(root, 'WORKOS', 'MEMORY', 'STATE', 'isa-locks', hash);
 }
 
-export function readLocks(isaPath: string, ttlMs = STALE_TTL_MS_DEFAULT, root = paiRoot()): LockInfo[] {
+export function readLocks(isaPath: string, ttlMs = STALE_TTL_MS_DEFAULT, root = workosRoot()): LockInfo[] {
   const dir = lockDirFor(isaPath, root);
   if (!existsSync(dir)) return [];
   const locks: LockInfo[] = [];
@@ -199,7 +199,7 @@ export function claimLock(
   claimId: string,
   session: string,
   ttlMs = STALE_TTL_MS_DEFAULT,
-  root = paiRoot(),
+  root = workosRoot(),
 ): ClaimResult {
   const dir = lockDirFor(isaPath, root);
   mkdirSync(dir, { recursive: true });
@@ -251,7 +251,7 @@ export function releaseLock(
   claimId: string,
   session: string,
   force = false,
-  root = paiRoot(),
+  root = workosRoot(),
 ): { ok: boolean; reason?: string } {
   const file = join(lockDirFor(isaPath, root), `${claimId}.lock`);
   if (!existsSync(file)) return { ok: true }; // idempotent

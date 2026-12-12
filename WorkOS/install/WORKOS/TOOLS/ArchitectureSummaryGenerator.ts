@@ -213,19 +213,19 @@ function generate(): string {
 
   const archContent = fs.readFileSync(ARCH_SOURCE, "utf-8");
   const topology = extractTopology(archContent);
-  const paiVersion = detectWorkosVersion();
+  const workosVersion = detectWorkosVersion();
   const algorithmVersion = detectAlgorithmVersion();
   const systemPromptVersion = detectSystemPromptVersion();
   const memoryVersion = detectMemoryVersion();
 
-  // Build the summary — frontmatter first (pai-freshness-v1 convention).
+  // Build the summary — frontmatter first (workos-freshness-v1 convention).
   // Auto-generated derivative; effective freshness inherits from derived_from.
   const nowIso = new Date().toISOString();
   const lines: string[] = [
     "---",
     `last_updated: ${nowIso}`,
     "last_updated_by: ArchitectureSummaryGenerator",
-    "convention: pai-freshness-v1",
+    "convention: workos-freshness-v1",
     "derived_from: WORKOS/DOCUMENTATION/WorkosSystemArchitecture.md",
     "generator: WORKOS/TOOLS/ArchitectureSummaryGenerator.ts",
     "---",
@@ -239,7 +239,7 @@ function generate(): string {
     "WorkOS — a **work operating system** — is the AI harness that moves your work from its current state to its ideal state: an intent engineering platform that captures what you are trying to achieve in your role and conveys that intent to your AI on every task, then verifies the output against it.",
     "Everything below is the machinery of that one loop: Current State → Ideal State via verifiable iteration (ISC). Canonical thesis: `WORKOS/DOCUMENTATION/WorkOs/WorkOsThesis.md`.",
     "",
-    `**Current versions:** WorkOS ${paiVersion} | Algorithm v${algorithmVersion} | Constitution v${systemPromptVersion} | Cortex (Memory) v${memoryVersion}`,
+    `**Current versions:** WorkOS ${workosVersion} | Algorithm v${algorithmVersion} | Constitution v${systemPromptVersion} | Cortex (Memory) v${memoryVersion}`,
     "",
     "Doc routing lives in CLAUDE.md; founding principles + full section map in the master doc.",
     "",

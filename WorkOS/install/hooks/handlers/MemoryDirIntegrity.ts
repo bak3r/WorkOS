@@ -37,13 +37,13 @@
 
 import { readFileSync, readdirSync, existsSync, statSync } from 'fs';
 import { join } from 'path';
-import { paiPath, getWorkosDir } from '../lib/paths';
+import { workosPath, getWorkosDir } from '../lib/paths';
 import { emitFindingSet } from '../lib/events';
 
 const TAG = '[MemoryDirIntegrity]';
 const WORKOS_DIR = getWorkosDir();
 const MEMORY_DIR = join(WORKOS_DIR, 'MEMORY');
-const INVENTORY_DOC = paiPath('DOCUMENTATION/Memory/MemorySystem.md');
+const INVENTORY_DOC = workosPath('DOCUMENTATION/Memory/MemorySystem.md');
 
 // Directories that exist on disk but are not subsystems and should be ignored.
 const IGNORED_NAMES = new Set(['.DS_Store', '.git', 'node_modules']);

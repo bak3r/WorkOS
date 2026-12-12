@@ -56,27 +56,27 @@ If `--focus` is not specified, auto-detect from content:
 ### Step 3: Extract Knowledge Using WorkOS Services
 
 **For Security Content:**
-- Use `mcp__pai__extract_primary_problem` and `mcp__pai__extract_primary_solution`
+- Use the Fabric `extract_primary_problem` pattern and the Fabric `extract_primary_solution` pattern
 - Extract attack vectors, vulnerabilities, defensive measures
 - Generate technical security recommendations
 
 **For Business Content:**
-- Use `mcp__pai__extract_primary_problem` and `mcp__pai__extract_primary_solution`
+- Use the Fabric `extract_primary_problem` pattern and the Fabric `extract_primary_solution` pattern
 - Extract revenue opportunities, market insights, growth strategies
 - Generate business action items
 
 **For Research Content:**
-- Use `mcp__pai__analyze_paper` if academic content
+- Use the Fabric `analyze_paper` pattern if academic content
 - Extract key findings, methodology insights, technical details
 - Rate research quality and reproducibility
 
 **For Wisdom Content:**
-- Use `mcp__pai__author_wisdom_aphorism` and `mcp__pai__create_quotes`
+- Use the Fabric `author_wisdom_aphorism` pattern and the Fabric `create_quotes` pattern
 - Extract life principles, philosophical insights, practical wisdom
 - Generate memorable quotes and aphorisms
 
 **For General Content:**
-- Use `mcp__pai__create_expanded_summary` and `mcp__pai__rate`
+- Use the Fabric `create_expanded_summary` pattern and the Fabric `rate` pattern
 - Extract key concepts, important facts, learning opportunities
 
 ### Step 4: Structure Output

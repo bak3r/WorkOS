@@ -73,8 +73,6 @@ const EXCLUDED_PATHS = [
 
 // High-priority paths that always warrant documentation
 const HIGH_PRIORITY_PATHS = [
-  'PAI/',
-  'PAISYSTEMARCHITECTURE.md',
   'SKILLSYSTEM.md',
   'MEMORYSYSTEM.md',
   'THEHOOKSYSTEM.md',
@@ -85,7 +83,6 @@ const HIGH_PRIORITY_PATHS = [
 
 // Philosophical/architectural patterns in paths
 const PHILOSOPHICAL_PATTERNS = [
-  /PAI\//i,
   /ARCHITECTURE/i,
   /PRINCIPLES/i,
   /FOUNDING/i,
@@ -244,7 +241,6 @@ export function categorizeChange(path: string): ChangeCategory | null {
     const skillMatch = path.match(/skills\/(_[^/]+)/);
     if (skillMatch) return null;
     if (path.includes('/Workflows/')) return 'workflow';
-    if (path.match(/PAI\/(?:DOCUMENTATION\/)?(?:PAISYSTEM|THEHOOKSYSTEM|THEDELEGATION|MEMORYSYSTEM)/)) return 'core-system';
     return 'skill';
   }
 
@@ -531,7 +527,7 @@ export function generateDescriptiveTitle(changes: FileChange[]): string {
   const hasTools = paths.some(p => p.includes('/Tools/') && p.endsWith('.ts'));
   const hasHooks = paths.some(p => p.includes('hooks/'));
   const hasConfig = paths.some(p => p.endsWith('settings.json'));
-  const hasCoreSystem = paths.some(p => p.match(/PAI\/(?:DOCUMENTATION\/)?(?:PAISYSTEM|THEHOOKSYSTEM|THEDELEGATION|MEMORYSYSTEM)/));
+  const hasCoreSystem = paths.some(p => p.match(/WORKOS\/DOCUMENTATION\/[\w/]*System\.md$/));
   const hasCoreUser = paths.some(p => p.includes('WORKOS/USER/'));
 
   let title = '';
@@ -588,7 +584,7 @@ export function generateDescriptiveTitle(changes: FileChange[]): string {
   // Core system changes
   else if (hasCoreSystem) {
     const docNames = paths
-      .filter(p => p.match(/PAI\/(?:DOCUMENTATION\/)?(?:PAISYSTEM|THEHOOKSYSTEM|THEDELEGATION|MEMORYSYSTEM)/))
+      .filter(p => p.match(/WORKOS\/DOCUMENTATION\/[\w/]*System\.md$/))
       .map(p => basename(p, '.md'));
     if (docNames.length === 1) {
       title = `${docNames[0]} Documentation Updated`;

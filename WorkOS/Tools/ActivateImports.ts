@@ -7,12 +7,10 @@
  * Two shapes of CLAUDE.md:
  *   - WorkOS's own (DeployCore placed the template because none existed): edited in place,
  *     exactly as before.
- *   - Someone else's (the developer's, or one LifeOS left): NEVER replaced. A marked block
+ *   - Someone else's (the developer's): NEVER replaced. A marked block
  *       <!-- WORKOS:BEGIN --> …template: imports + routing table… <!-- WORKOS:END -->
  *     is inserted at the top, the developer's text kept byte-for-byte below it. Re-runs
- *     rebuild the block in place from the template (idempotent). `--fix-lifeos-paths` also
- *     rewrites `~/.claude/LIFEOS/…` / `LIFEOS/…` references in the developer's text to the
- *     WORKOS path — only where that WORKOS path exists; the rest are listed, not touched.
+ *     rebuild the block in place from the template (idempotent).
  * Dry-run prints the unified diff (stderr) and writes nothing; --apply backs CLAUDE.md up
  * through the ledger first.
  *
@@ -23,7 +21,7 @@
  *
  * Usage:
  *   bun ActivateImports.ts [--config-root <dir>] [--skill-root <dir>] [--apply] [--allow-dev]
- *                          [--with-system-prompt | --without-system-prompt] [--fix-lifeos-paths]
+ *                          [--with-system-prompt | --without-system-prompt]
  */
 
 import { existsSync, readFileSync } from "node:fs";
@@ -31,7 +29,7 @@ import { join } from "node:path";
 import { homedir } from "node:os";
 import { activateImports, detectDevTree, setSystemPromptImport, SYSTEM_PROMPT_IMPORT } from "./InstallEngine";
 import { atomicWriteText } from "./lib/atomic-write";
-import { blockState, buildBlock, findBlock, fixLifeosPaths, unifiedDiff, upsertBlock } from "./lib/claude-md";
+import { blockState, buildBlock, findBlock, unifiedDiff, upsertBlock } from "./lib/claude-md";
 import { Ledger, addedPaths } from "./lib/ledger";
 
 /** WorkOS placed this CLAUDE.md itself (manifest add, or a pre-ledger whole-template file). */
@@ -54,7 +52,6 @@ function main(): void {
   const allowDev = a.includes("--allow-dev");
   const withSp = a.includes("--with-system-prompt");
   const withoutSp = a.includes("--without-system-prompt");
-  const fixPaths = a.includes("--fix-lifeos-paths");
   if (withSp && withoutSp) {
     console.log(JSON.stringify({ ok: false, error: "--with-system-prompt and --without-system-prompt are mutually exclusive" }, null, 2));
     process.exit(2);
@@ -121,16 +118,13 @@ function main(): void {
   const { block, activated, skipped } = buildBlock(readFileSync(templatePath, "utf-8"), state,
     (imp) => existsSync(join(configRoot, imp.replace(/^@/, ""))));
   const up = upsertBlock(before, block);
-  const workosHas = (rel: string) => existsSync(join(configRoot, "WORKOS", rel)) || existsSync(join(skillRoot, "install", "WORKOS", rel));
-  const fix = fixPaths ? fixLifeosPaths(up.text, workosHas) : null;
-  const after = fix ? fix.text : up.text;
+  const after = up.text;
   const report = {
     mode: "block",
     block: up.action,
     activated,
     skipped,
     systemPromptActive: state.systemPrompt,
-    ...(fix ? { pathsFixed: fix.fixed, pathsLeft: fix.unresolved } : {}),
   };
 
   if (!apply) {
@@ -142,7 +136,7 @@ function main(): void {
   }
   if (after !== before) {
     new Ledger(configRoot, "ActivateImports").beforeWrite(claudeMd, "claude-md-block",
-      `${up.action} WorkOS block${fix?.fixed.length ? `, ${fix.fixed.length} LIFEOS path(s) → WORKOS` : ""}`);
+      `${up.action} WorkOS block`);
     atomicWriteText(claudeMd, after);
   }
   console.log(JSON.stringify({ ok: true, written: after !== before, ...report }, null, 2));

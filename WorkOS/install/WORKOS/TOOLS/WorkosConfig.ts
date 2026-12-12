@@ -112,7 +112,7 @@ export function clearWorkosConfigCache(): void {
  * Used by Banner tools, hooks/lib/identity, and any other
  * system module that needs to compose paths under the user zone.
  */
-export function paiUserDir(): string {
+export function workosUserDir(): string {
   try {
     return loadWorkosConfig().paths.userDir;
   } catch {

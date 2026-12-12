@@ -20,14 +20,14 @@
 import { writeFileSync, readdirSync, statSync, existsSync, mkdirSync, appendFileSync } from 'fs';
 import { join, basename } from 'path';
 import { createHash } from 'crypto';
-import { paiPath } from './paths';
+import { workosPath } from './paths';
 import { appendWorkEvents, diffRegistry, foldToSnapshot, readLiveRegistry, workEventsPath } from './work-events';
 import { PHASE_TO_ASCENT, ascentTag, deriveAscent, isRunActive } from '../../WORKOS/TOOLS/ascent';
 
 // ── v6.9.0: Resume After Complete tunables ────────────────────────────────
 // Constants live here per v6.9.0 doctrine "Tunable Parameters" section.
 const BUMP_COMPLETE_TIME_BOUND_MS = 24 * 60 * 60 * 1000; // 24h — bumpLastToolActivity skip threshold for complete sessions
-const ISA_REWORK_JSONL = paiPath('MEMORY', 'OBSERVABILITY', 'isa-rework.jsonl');
+const ISA_REWORK_JSONL = workosPath('MEMORY', 'OBSERVABILITY', 'isa-rework.jsonl');
 
 /** SHA-256 of the post-frontmatter body. Stable input for v6.9.0 B2 diff gate. */
 export function hashBody(content: string): string {
@@ -60,13 +60,13 @@ function appendDecisionRow(content: string, ts: string, newIteration: number): s
  *  must never block the sync. */
 function appendISAReworkEvent(record: Record<string, unknown>): void {
   try {
-    mkdirSync(join(paiPath('MEMORY'), 'OBSERVABILITY'), { recursive: true });
+    mkdirSync(join(workosPath('MEMORY'), 'OBSERVABILITY'), { recursive: true });
     appendFileSync(ISA_REWORK_JSONL, JSON.stringify(record) + '\n');
   } catch { /* silent — observability must not break sync */ }
 }
 
-export const WORK_DIR = paiPath('MEMORY', 'WORK');
-export const WORK_JSON = paiPath('MEMORY', 'STATE', 'work.json');
+export const WORK_DIR = workosPath('MEMORY', 'WORK');
+export const WORK_JSON = workosPath('MEMORY', 'STATE', 'work.json');
 
 // Canonical artifact filename (v4.1.0+) and the legacy fallback we still read.
 export const ARTIFACT_FILENAME = 'ISA.md';
@@ -498,7 +498,7 @@ export function parseCapabilities(content: string): string[] {
  */
 export function getSessionAgents(sessionUUID: string): AgentEntry[] {
   try {
-    const eventsPath = paiPath('MEMORY', 'OBSERVABILITY', 'subagent-events.jsonl');
+    const eventsPath = workosPath('MEMORY', 'OBSERVABILITY', 'subagent-events.jsonl');
     if (!existsSync(eventsPath)) return [];
 
     // Use execSync with tail for performance — only read last 200 lines
@@ -666,7 +666,7 @@ export function findActiveSessionByUUID(
 }
 
 export function writeRegistry(reg: { sessions: Record<string, any> }, src?: string): void {
-  mkdirSync(join(paiPath('MEMORY'), 'STATE'), { recursive: true });
+  mkdirSync(join(workosPath('MEMORY'), 'STATE'), { recursive: true });
   // Event-sourced write path (2026-06-10): emit field-level diff events to
   // work-events.jsonl, then fold log → snapshot under the lock. work.json is
   // now a DERIVED view — hand-edits to it are erased by the next fold.
@@ -687,7 +687,7 @@ export function writeRegistry(reg: { sessions: Record<string, any> }, src?: stri
     if (suppressed.length > 0) {
       try {
         appendFileSync(
-          join(paiPath('MEMORY'), 'OBSERVABILITY', 'work-anomalies.jsonl'),
+          join(workosPath('MEMORY'), 'OBSERVABILITY', 'work-anomalies.jsonl'),
           JSON.stringify({
             ts: new Date().toISOString(),
             type: 'work-events.fallback-baseline-suppressed',
@@ -716,8 +716,8 @@ export function writeRegistry(reg: { sessions: Record<string, any> }, src?: stri
 
 export function syncToWorkJson(fm: Record<string, string>, isaPath: string, content?: string, sessionId?: string): void {
   if (!fm.slug) return;
-  const paiDir = paiPath();
-  const relativeIsa = isaPath.replace(paiDir + '/', '');
+  const workosDir = workosPath();
+  const relativeIsa = isaPath.replace(workosDir + '/', '');
   const registry = readRegistry();
 
   // Wave 1 (2026-05-23): frontmatter field-name normalization. ISAs in the wild
@@ -889,9 +889,9 @@ export function syncToWorkJson(fm: Record<string, string>, isaPath: string, cont
           // sink so the disagreement is inspectable. (public issue #1839,
           // @jacobo-ortiz)
           try {
-            mkdirSync(join(paiPath('MEMORY'), 'OBSERVABILITY'), { recursive: true });
+            mkdirSync(join(workosPath('MEMORY'), 'OBSERVABILITY'), { recursive: true });
             appendFileSync(
-              paiPath('MEMORY', 'OBSERVABILITY', 'isa-progress-mismatch.jsonl'),
+              workosPath('MEMORY', 'OBSERVABILITY', 'isa-progress-mismatch.jsonl'),
               JSON.stringify({
                 ts: new Date().toISOString(), slug: fm.slug, isa: relativeIsa,
                 frontmatter: `${fmDone}/${fmTotal}`, body: `${bodyDone}/${bodyTotal}`,
@@ -1026,7 +1026,7 @@ export function syncToWorkJson(fm: Record<string, string>, isaPath: string, cont
 
     const collisionGroups = Array.from(uuidSlugs.entries()).filter(([, slugs]) => slugs.length >= 2);
     if (collisionGroups.length > 0) {
-      const observabilityDir = join(paiPath('MEMORY'), 'OBSERVABILITY');
+      const observabilityDir = join(workosPath('MEMORY'), 'OBSERVABILITY');
       mkdirSync(observabilityDir, { recursive: true });
       for (const [uuid, slugs] of collisionGroups) {
         console.error('[work-anomaly] UUID collision', uuid, '→', slugs.join(', '));
@@ -1062,7 +1062,7 @@ const BUMP_DEBOUNCE_MS = 30 * 1000;
  */
 export function slugFromPath(filePath: string): string | null {
   if (!filePath) return null;
-  const workDir = paiPath('MEMORY', 'WORK') + '/';
+  const workDir = workosPath('MEMORY', 'WORK') + '/';
   if (!filePath.startsWith(workDir)) return null;
   const rest = filePath.slice(workDir.length);
   const slug = rest.split('/')[0];

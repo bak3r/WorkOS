@@ -28,7 +28,7 @@
  *   - byte-identical to a file a past release shipped there → an untouched older copy, updated;
  *   - anything else WorkOS owns → the developer edited it: kept, with the new version written
  *     beside it as <file>.new to merge by hand;
- *   - not WorkOS's (a LifeOS copy, an edited LifeOS file, the developer's own) → never written.
+ *   - not WorkOS's (the developer's own) → never written.
  * A file a past release shipped that the new payload no longer does is RETIRED: an untouched
  * copy moves to the backup (a retired skill leaves the install), an edited one is kept and
  * reported. Nothing else is ever removed. A skill dir that is not WorkOS's is never written
@@ -64,9 +64,8 @@ interface Owner { configRoot: string; classifier: Classifier; legacy: boolean; l
 
 /**
  * Is this existing file WorkOS's to update? WorkOS's own (manifest add, payload match,
- * WORKOS/ runtime) yes; LifeOS copies / edited LifeOS files never; the developer's files
- * never — except on a pre-manifest WorkOS install (`legacy`), where WorkOS-path files that
- * no LifeOS release knows are taken to be WorkOS's. Whether it is then overwritten or gets a
+ * WORKOS/ runtime) yes; the developer's files never — except on a pre-manifest WorkOS
+ * install (`legacy`), where files at WorkOS paths are taken to be WorkOS's. Whether it is then overwritten or gets a
  * .new beside it is the release check's call (plan()).
  */
 function mayOverwrite(o: Owner, abs: string): boolean {
@@ -74,8 +73,7 @@ function mayOverwrite(o: Owner, abs: string): boolean {
   const cls = o.classifier.file(rel).cls;
   if (cls === "workos") return true;
   if (cls === "user" && o.legacy) return true;
-  // A path a past WorkOS release shipped is WorkOS's even where a LifeOS release ships the
-  // same path (many skill files are byte-identical in both). Only an exact past-release copy
+  // A path a past WorkOS release shipped is WorkOS's. Only an exact past-release copy
   // is ever overwritten or retired; anything else there gets a .new beside it.
   return workosReleaseMatch(rel, readFileSync(abs)).known;
 }

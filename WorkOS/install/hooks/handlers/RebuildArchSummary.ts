@@ -22,7 +22,7 @@ import { spawn } from "child_process";
 import { getWorkosDir, getClaudeDir } from "../lib/paths";
 
 export async function handleRebuildArchSummary(): Promise<void> {
-  const paiDir = getWorkosDir();
+  const workosDir = getWorkosDir();
   const claudeDir = getClaudeDir();
   // Both paths were wrong, in ways that hid each other.
   //   1. The generator writes ARCHITECTURE_SUMMARY.md (ArchitectureSummaryGenerator.ts
@@ -33,8 +33,8 @@ export async function handleRebuildArchSummary(): Promise<void> {
   //   2. The directory is TOOLS, not Tools. existsSync only resolved on case-insensitive
   //      macOS; on Linux — which install.sh explicitly supports — the guard below
   //      returned early and the summary was never regenerated, silently.
-  const output = join(paiDir, "DOCUMENTATION", "ARCHITECTURE_SUMMARY.md");
-  const generator = join(paiDir, "TOOLS/ArchitectureSummaryGenerator.ts");
+  const output = join(workosDir, "DOCUMENTATION", "ARCHITECTURE_SUMMARY.md");
+  const generator = join(workosDir, "TOOLS/ArchitectureSummaryGenerator.ts");
 
   if (!existsSync(generator)) return;
 
@@ -42,18 +42,18 @@ export async function handleRebuildArchSummary(): Promise<void> {
     const outputStat = existsSync(output) ? statSync(output) : null;
     if (!outputStat) {
       console.error("[RebuildArchSummary] Architecture summary missing - regenerating");
-      await rebuild(generator, paiDir);
+      await rebuild(generator, workosDir);
       return;
     }
 
     const trackedDirs = [
-      join(paiDir, ""),
-      join(paiDir, "DOCUMENTATION"),
+      join(workosDir, ""),
+      join(workosDir, "DOCUMENTATION"),
       join(claudeDir, "hooks"),
-      join(paiDir, "ALGORITHM"),
-      join(paiDir, "TOOLS"),
-      join(paiDir, "USER", "CONFIG"),
-      join(paiDir, "USER", "SECURITY"),
+      join(workosDir, "ALGORITHM"),
+      join(workosDir, "TOOLS"),
+      join(workosDir, "USER", "CONFIG"),
+      join(workosDir, "USER", "SECURITY"),
     ];
 
     const trackedExtensions = new Set([".ts", ".md", ".yaml", ".yml", ".sh", ".json"]);
@@ -94,7 +94,7 @@ export async function handleRebuildArchSummary(): Promise<void> {
     if (newestMtime > outputStat.mtimeMs) {
       const rel = newestSystemFile.replace(claudeDir + "/", "");
       console.error(`[RebuildArchSummary] System file changed (${rel}) - regenerating`);
-      await rebuild(generator, paiDir);
+      await rebuild(generator, workosDir);
     } else {
       console.error("[RebuildArchSummary] DOCUMENTATION/ARCHITECTURE_SUMMARY.md is current");
     }

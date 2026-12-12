@@ -89,7 +89,6 @@ describe("frame", () => {
     expect(r.plain).toContain("23.0%");
     expect(r.plain).toContain("CC: dev@example.com");
     expect(r.plain).not.toContain("WORK ");
-    expect(r.plain).not.toMatch(/LifeOS|LIFEOS/);
   });
 
   test("no line is wider than the pane, at any width", () => {

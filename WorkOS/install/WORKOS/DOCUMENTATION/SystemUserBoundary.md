@@ -1,7 +1,7 @@
 ---
 last_updated: 2026-06-13T00:00:00Z
 last_updated_by: WorkOS docs reframe wave (refs re-verified against live tree)
-convention: pai-freshness-v1
+convention: workos-freshness-v1
 applies_to: WorkOS v6.0.0+ (proposed)
 version: 1.2.7
 ---

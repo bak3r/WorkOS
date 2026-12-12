@@ -1,7 +1,7 @@
 ---
 last_updated: 2026-05-13
 last_updated_by: da
-convention: pai-freshness-v1
+convention: workos-freshness-v1
 status: redirect
 ---
 

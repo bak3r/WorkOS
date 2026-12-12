@@ -3,7 +3,7 @@ last_updated: 2026-08-08
 last_updated_by: da
 last_reviewed: 2026-08-08
 last_reviewed_by: da
-convention: pai-freshness-v1
+convention: workos-freshness-v1
 version: 1.4.3
 ---
 
@@ -76,7 +76,7 @@ Claude Code supports the following hook events:
 - `KittyEnvPersist.hook.ts` - Persists Kitty terminal env vars both to the shared `MEMORY/STATE/kitty-env.json` and to a per-session `MEMORY/STATE/kitty-sessions/{sessionId}.json` (required by out-of-process consumers), then resets tab title to clean state
 - `LoadContext.hook.ts` - Injects dynamic context (relationship, learning, work summary) as `<system-reminder>` at session start
 - `MaintenanceJobs.hook.ts` *(timeout 5)* - Throttled background maintenance that re-homes the recurring jobs, without cron or any OS scheduler (Docker Sandboxes guarantee no systemd). Each job has its own interval and its own stamp: `memory-consolidation` (20 h — `SessionHarvester.ts --recent 20 && LearningPatternSynthesis.ts --week`, 10 min timeout), `proposal-gc` (20 h — `ProposalGC.ts --auto`), `worksweep` (1 h — `WorkSweep.ts`), `commitment-sweep` (20 h — `CommitmentSweep.ts`), `observability-prune` (20 h — runs in the worker itself, not as a script), `ledger-compact` (168 h — `CortexLedger.ts maintain`, which checkpoints and compacts the memory ledger once 200 rows follow its last checkpoint; see `Memory/MemorySystem.md`). **observability-prune** is the local stand-in for upstream's nightly `observability-prune` workflow (`ObservabilityPrune.ts`), which archives every row older than 30 days out of the logs by rewriting them. This job keeps the 30-day window but never rewrites a file: a top-level `*.jsonl` / `*.log` (or numbered rotation such as `*.jsonl.1`) in `MEMORY/OBSERVABILITY` whose last write is more than 30 days old holds no newer row, so the whole file moves to `OBSERVABILITY/ARCHIVE/<name>.until-<date>.gz` (renamed first so a racing writer just starts a fresh file, gzipped, read back and size-checked, then the original is unlinked; nothing is deleted). A file still being written is never touched; if its first row is already past the window the run only reports it. Symlinks, subdirectories and everything outside `MEMORY/OBSERVABILITY` are never touched, and a symlinked `ARCHIVE` aborts the run. Differences from upstream: no row-level trimming of live logs (so a busy log such as `tool-activity.jsonl` grows until it goes quiet; `CortexHealth` still flags it past its byte cap), no 1 MB floor, and no `bunker-runs` 7-day rule (no Bunker here). Manual run, dry unless `--apply`: `bun hooks/MaintenanceJobs.hook.ts --prune-observability [--apply] [--days=N]`. Default (SessionStart) mode: if any job is due and no worker holds the lock, spawn itself detached/unref'd with `--run` and exit immediately (never blocks session start; skips subagents; exits 0 on every path). `--run` worker: take the one exclusive-create lock (a lock older than 2 h is treated as a crashed worker and reclaimed), run only the due jobs with per-job timeouts, stamping each job when it starts, appending output to the log. A failing job is retried once per its interval, not on every session start. State: `MEMORY/STATE/maintenance-jobs.json` (`{ jobs: { <name>: { last_start, last_end, exit } } }`) + `.lock`; log: `MEMORY/OBSERVABILITY/maintenance-jobs.log`.
-- `FreshnessCache.ts` *(a `WORKOS/TOOLS/` script, not a `hooks/` file)* - Warms the `pai-freshness-v1` staleness cache (async)
+- `FreshnessCache.ts` *(a `WORKOS/TOOLS/` script, not a `hooks/` file)* - Warms the `workos-freshness-v1` staleness cache (async)
 - `SettingsBackport.ts` + `MergeSettings.ts` *(TOOLS, not hooks)* - Backport source-vs-generated drift, then regenerate `settings.json` from `settings.system.json` + `settings.user.json` (async). This is why `settings.json` is a generated artifact.
 
 ---
@@ -447,7 +447,7 @@ Each Stop hook is a self-contained `.hook.ts` file that reads stdin via shared `
 
 **What It Does:**
 - `EventLogger.hook.ts` *(ConfigChange branch; formerly `ConfigAudit.hook.ts`, merged 2026-07-10)* - Appends config change events (config key, old → new summary, session ID, timestamp) to `MEMORY/OBSERVABILITY/config-changes.jsonl`; flags sensitive keys (permissions, hooks, env, mcpServers). Lightweight, file append only, no inference calls.
-- **One improvement over the pre-merge behavior:** the settings-diff baseline snapshot moved from volatile `/tmp/pai-settings-snapshot.json` to `MEMORY/STATE/pai-settings-snapshot.json`, so the diff baseline now survives reboots.
+- **One improvement over the pre-merge behavior:** the settings-diff baseline snapshot moved from volatile `/tmp/workos-settings-snapshot.json` to `MEMORY/STATE/workos-settings-snapshot.json`, so the diff baseline now survives reboots.
 
 ---
 
@@ -803,7 +803,7 @@ else if (hookData.cwd && hookData.cwd.includes('/agents/')) {
 execSync(`printf '\\033]0;${titleWithEmoji}\\007' >&2`);
 
 // Launch background process for Haiku summary (slow)
-Bun.spawn(['bun', `${paiDir}/hooks/PromptProcessing.hook.ts`, prompt], {
+Bun.spawn(['bun', `${workosDir}/hooks/PromptProcessing.hook.ts`, prompt], {
   stdout: 'ignore',
   stderr: 'ignore',
   stdin: 'ignore'
@@ -1302,7 +1302,7 @@ SESSION START (4 hooks + 2 TOOLS):
   bun HookHealer.hook.ts         Self-heal registered-script exec bits [timeout 10]
   KittyEnvPersist.hook.ts        Persist Kitty env vars + tab reset
   LoadContext.hook.ts            Dynamic context injection (relationship, learning, work)
-  bun FreshnessCache.ts          (TOOL) warm pai-freshness cache [timeout 5, async]
+  bun FreshnessCache.ts          (TOOL) warm workos-freshness cache [timeout 5, async]
   MaintenanceJobs.hook.ts        Per-job throttled detached jobs: memory consolidation + ProposalGC (20 h), WorkSweep (1 h), CommitmentSweep (20 h), observability-prune (20 h), ledger-compact (168 h) [timeout 5]
   bun SettingsBackport.ts; MergeSettings.ts  (TOOLS) regenerate settings.json [timeout 15, async]
 

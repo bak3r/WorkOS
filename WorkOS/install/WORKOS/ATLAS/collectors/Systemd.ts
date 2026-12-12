@@ -1,5 +1,5 @@
 /**
- * Systemd collector — WorkOS background services (com.workos.* / com.pai.*) on this
+ * Systemd collector — WorkOS background services (com.workos.*) on this
  * machine. Reads unit files directly — no `systemctl show` shelling per unit,
  * since OnUnitActiveSec/OnBootSec are plain text in the .timer file and this
  * stays a pure fs read.
@@ -46,7 +46,7 @@ export const systemd: Collector = {
     // a machine without this dir (a fresh Linux box pre-install) reports
     // incompleteness rather than a permanent sync failure.
     if (!existsSync(UNITS_DIR)) return { complete: false, assets: [], edges: [] };
-    const files = readdirSync(UNITS_DIR).filter((f) => /^com\.(workos|pai)\..*\.(service|timer)$/.test(f));
+    const files = readdirSync(UNITS_DIR).filter((f) => /^com\.workos\..*\.(service|timer)$/.test(f));
     // Group by label (strip .service/.timer) so a paired unit reports one asset
     // with both its schedule (from the .timer) and its exec (from the .service).
     const labels = new Map<string, { service?: string; timer?: string }>();

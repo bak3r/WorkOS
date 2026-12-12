@@ -58,7 +58,7 @@
 
 import { existsSync, mkdirSync, appendFileSync, readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
-import { paiPath, getClaudeDir } from './lib/paths';
+import { workosPath, getClaudeDir } from './lib/paths';
 import { getISOTimestamp } from './lib/time';
 import { EFFORT_MODEL } from '../WORKOS/TOOLS/models';
 import { liveModel } from './ModelRungGuard.hook';
@@ -102,7 +102,7 @@ interface ToolHookInput {
   transcript_path?: string;
 }
 
-const OBS_DIR = paiPath('MEMORY', 'OBSERVABILITY');
+const OBS_DIR = workosPath('MEMORY', 'OBSERVABILITY');
 const EVENTS_FILE = join(OBS_DIR, 'subagent-events.jsonl');
 const STARTS_FILE = join(OBS_DIR, 'agent-starts.json');
 

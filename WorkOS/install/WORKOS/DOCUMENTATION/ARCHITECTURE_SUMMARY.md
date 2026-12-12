@@ -1,7 +1,7 @@
 ---
 last_updated: 2026-12-12T08:00:54.344Z
 last_updated_by: ArchitectureSummaryGenerator
-convention: pai-freshness-v1
+convention: workos-freshness-v1
 derived_from: WORKOS/DOCUMENTATION/WorkosSystemArchitecture.md
 generator: WORKOS/TOOLS/ArchitectureSummaryGenerator.ts
 ---
@@ -15,7 +15,7 @@ generator: WORKOS/TOOLS/ArchitectureSummaryGenerator.ts
 WorkOS — a **work operating system** — is the AI harness that moves your work from its current state to its ideal state: an intent engineering platform that captures what you are trying to achieve in your role and conveys that intent to your AI on every task, then verifies the output against it.
 Everything below is the machinery of that one loop: Current State → Ideal State via verifiable iteration (ISC). Canonical thesis: `WORKOS/DOCUMENTATION/WorkOs/WorkOsThesis.md`.
 
-**Current versions:** WorkOS 3.0.0 | Algorithm v10.1.0 | Constitution v5.0.0 | Cortex (Memory) v8.4.0
+**Current versions:** WorkOS 3.0.1 | Algorithm v10.1.0 | Constitution v5.0.0 | Cortex (Memory) v8.4.0
 
 Doc routing lives in CLAUDE.md; founding principles + full section map in the master doc.
 

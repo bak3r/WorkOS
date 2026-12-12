@@ -18,7 +18,7 @@ import { setTabState, readTabState, persistKittySession } from './lib/tab-setter
 import { getDAName } from './lib/identity';
 import { isSubagentContext } from './lib/subagent';
 
-const paiDir = getWorkosDir();
+const workosDir = getWorkosDir();
 
 // Read session_id + source from stdin (SessionStart hook input)
 // source ∈ {"startup", "resume", "compact", "clear"}; absent on older CC versions.
@@ -43,7 +43,7 @@ if (isSubagentContext(parsed)) process.exit(0);
 const kittyListenOn = process.env.KITTY_LISTEN_ON;
 const kittyWindowId = process.env.KITTY_WINDOW_ID;
 if (kittyListenOn && kittyWindowId) {
-  const stateDir = join(paiDir, 'MEMORY', 'STATE');
+  const stateDir = join(workosDir, 'MEMORY', 'STATE');
   if (!existsSync(stateDir)) mkdirSync(stateDir, { recursive: true });
   writeFileSync(
     join(stateDir, 'kitty-env.json'),

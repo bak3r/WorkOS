@@ -18,7 +18,7 @@ if (!mdPath) {
 const content = await readFile(mdPath, "utf-8");
 const title = basename(mdPath, ".md");
 
-const tempDir = await mkdtemp(join(tmpdir(), "pai-preview-"));
+const tempDir = await mkdtemp(join(tmpdir(), "workos-preview-"));
 const htmlPath = join(tempDir, "preview.html");
 
 const html = `<!DOCTYPE html>

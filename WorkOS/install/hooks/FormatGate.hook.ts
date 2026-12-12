@@ -92,13 +92,11 @@ export function systemDeltaThisTurn(rawTranscript: string): boolean {
 }
 
 /**
- * Readers accept BOTH prefixes; emitters write only `workos-`. A stale in-flight
- * session or a replayed transcript still carries `pai-` blocks, and a gate that
- * only knew the new name would silently stop enforcing the memory line — the
- * exact half-rename failure raised in public issue #1592 / PR #1594
- * (@anikinsasha). Drop the legacy prefix once no `pai-` transcripts remain.
+ * The block prefix the emitters write. Readers and emitters must never move
+ * separately, or the gate silently stops enforcing the memory line (public
+ * issue #1592 / PR #1594, @anikinsasha).
  */
-const TAG_PREFIXES = ["workos-", "pai-"] as const;
+const TAG_PREFIXES = ["workos-"] as const;
 
 function deltaThisTurn(rawTranscript: string, suffix: string): boolean {
   if (!rawTranscript) return false;

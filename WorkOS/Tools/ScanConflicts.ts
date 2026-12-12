@@ -2,8 +2,8 @@
 /**
  * ScanConflicts — Setup step 2. READ-ONLY conflict report. Surfaces everything
  * the Setup workflow must reconcile before any write: existing settings hooks,
- * a populated user config tree, WorkOS skill-name collisions, LifeOS presence and every
- * Inventory collision (lib/inventory.ts — the same classification Adopt uses), and discoverable
+ * a populated user config tree, WorkOS skill-name collisions, every Inventory collision
+ * (lib/inventory.ts), and discoverable
  * API keys (names only — never values). Produces no mutations.
  *
  * Thin entry point over InstallEngine; the branch decision for LinkUser/Install
@@ -27,7 +27,7 @@ interface SkillCollision {
   existing: string;
   /** true = same exact name (prior install / user skill with identical name); false = case-variant foreign dir. */
   exact: boolean;
-  /** Inventory class of the existing dir (collision = yours or edited; lifeos-copy = Adopt replaces it). */
+  /** Inventory class of the existing dir (collision = yours, kept). */
   cls?: string;
 }
 
@@ -44,9 +44,7 @@ interface ConflictReport {
    * skills/ (CLAUDE.md) are not skills and are not listed.
    */
   skillCollisions: SkillCollision[];
-  /** LifeOS presence, from Inventory (hash-classified). */
-  lifeos: { present: boolean; version: string | null; copies: number; edited: number; data: number; hookRegistrations: number };
-  /** Every unit Inventory marks `collision` (yours/edited at a path WorkOS ships). */
+  /** Every unit Inventory marks `collision` (yours, at a path WorkOS ships). */
   collisions: Array<{ path: string; base?: string; note?: string }>;
   /** Provider names with a discoverable key in shell/config (VALUES never emitted). */
   apiKeyProviders: string[];
@@ -99,12 +97,11 @@ function main(): void {
     existingUserContent,
     workosSkillPresent,
     skillCollisions,
-    lifeos: { ...inv.lifeos, hookRegistrations: inv.settings.lifeosRegistrations },
     collisions,
     apiKeyProviders,
     needsReconciliation:
       settingsHooks.hookEntryCount > 0 || existingUserContent.populated || (workosSkillPresent && !isSelf) ||
-      skillCollisions.length > 0 || inv.lifeos.present || collisions.length > 0,
+      skillCollisions.length > 0 || collisions.length > 0,
   };
 
   console.log(JSON.stringify(report, null, 2));

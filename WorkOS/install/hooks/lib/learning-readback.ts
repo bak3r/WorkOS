@@ -111,9 +111,9 @@ function getRecentLearnings(baseDir: string, subdir: string, count: number, maxA
  * Load recent learning signals from ALGORITHM and SYSTEM directories.
  * Returns the 3 most recent from each, formatted as a compact bullet list.
  */
-export function loadLearningDigest(paiDir: string): string | null {
-  const algorithmInsights = getRecentLearnings(paiDir, 'ALGORITHM', 3);
-  const systemInsights = getRecentLearnings(paiDir, 'SYSTEM', 3);
+export function loadLearningDigest(workosDir: string): string | null {
+  const algorithmInsights = getRecentLearnings(workosDir, 'ALGORITHM', 3);
+  const systemInsights = getRecentLearnings(workosDir, 'SYSTEM', 3);
 
   if (algorithmInsights.length === 0 && systemInsights.length === 0) return null;
 
@@ -136,8 +136,8 @@ export function loadLearningDigest(paiDir: string): string | null {
  * Reads all WISDOM/FRAMES/*.md files and extracts principle headers
  * (lines matching "### Name [CRYSTAL: N%]").
  */
-export function loadWisdomFrames(paiDir: string): string | null {
-  const framesDir = join(paiDir, 'MEMORY', 'WISDOM', 'FRAMES');
+export function loadWisdomFrames(workosDir: string): string | null {
+  const framesDir = join(workosDir, 'MEMORY', 'WISDOM', 'FRAMES');
   if (!existsSync(framesDir)) return null;
 
   const principles: string[] = [];
@@ -172,8 +172,8 @@ export function loadWisdomFrames(paiDir: string): string | null {
  * Reads the 5 most recent FAILURES directories and extracts the CONTEXT.md
  * first paragraph for a compact summary of what went wrong.
  */
-export function loadFailurePatterns(paiDir: string): string | null {
-  const failuresDir = join(paiDir, 'MEMORY', 'LEARNING', 'FAILURES');
+export function loadFailurePatterns(workosDir: string): string | null {
+  const failuresDir = join(workosDir, 'MEMORY', 'LEARNING', 'FAILURES');
   if (!existsSync(failuresDir)) return null;
 
   const patterns: string[] = [];
@@ -239,8 +239,8 @@ export function loadFailurePatterns(paiDir: string): string | null {
  * (written by LearningPatternSynthesis.ts) and extracts the average rating
  * plus the top issue clusters so every session is primed with current themes.
  */
-export function loadSynthesisPatterns(paiDir: string): string | null {
-  const synthesisDir = join(paiDir, 'MEMORY', 'LEARNING', 'SYNTHESIS');
+export function loadSynthesisPatterns(workosDir: string): string | null {
+  const synthesisDir = join(workosDir, 'MEMORY', 'LEARNING', 'SYNTHESIS');
   if (!existsSync(synthesisDir)) return null;
 
   try {
@@ -295,8 +295,8 @@ export function loadSynthesisPatterns(paiDir: string): string | null {
  * Load performance signal trends from the pre-computed learning-cache.sh.
  * Extracts numeric averages and trend direction for a compact status line.
  */
-export function loadSignalTrends(paiDir: string): string | null {
-  const cachePath = join(paiDir, 'MEMORY', 'STATE', 'learning-cache.sh');
+export function loadSignalTrends(workosDir: string): string | null {
+  const cachePath = join(workosDir, 'MEMORY', 'STATE', 'learning-cache.sh');
   if (!existsSync(cachePath)) return null;
 
   try {

@@ -7,10 +7,8 @@
  * writing. REFUSES on a dev tree (the author's live source) unless --allow-dev.
  *
  * Same-named hook files: WorkOS never registers its commands onto a file that is not
- * its own. If `<configRoot>/hooks/<name>` exists and is not WorkOS's (a LifeOS copy
- * Adopt has not moved, an edited LifeOS hook, or the developer's own file), the tool
- * STOPS before writing anything and names the files — run Adopt.ts first, or rename
- * them. (Before this, 92 of 95 WorkOS registrations deduped onto the upstream install's files.)
+ * its own. If `<configRoot>/hooks/<name>` exists and is not WorkOS's (the developer's own
+ * file), the tool STOPS before writing anything and names the files — rename them.
  *
  * The skill's Setup workflow shows the user the exact change (from the dry-run
  * counts) and gets explicit permission BEFORE calling this with --apply.
@@ -132,7 +130,7 @@ function main(): void {
     console.log(JSON.stringify({
       ok: false, apply, settingsPath, blocked: "foreign-hook-files", foreign,
       error: `${foreign.length} file(s) under hooks/ share a name with a WorkOS hook but are not WorkOS's — refusing to register WorkOS commands onto them. ` +
-        "LifeOS copies: run `bun Tools/Adopt.ts --apply` first. Edited or your own: rename or move them, then re-run. Nothing was written.",
+        "Rename or move them, then re-run. Nothing was written.",
     }, null, 2));
     process.exit(1);
   }

@@ -5,7 +5,7 @@
  *
  * WHY THIS EXISTS:
  * the archive had THREE competing frontmatter dialects with nothing enforcing any
- * of them (v2.0 28% / pai-memory-v1 2.7% / undocumented blog-import 69%), so it
+ * of them (v2.0 28% / memory-v1 2.7% / undocumented blog-import 69%), so it
  * couldn't be queried on the dimensions that matter (source, author, tags, dates,
  * references). This module is the pure-data authority — the Core Envelope, the
  * per-type required fields, the relation vocabulary — PLUS the shared, body-safe
@@ -568,7 +568,7 @@ Section after a horizontal rule. Should be preserved byte-for-byte.
   const migrated = serializeNote(norm.fields, parsed.body);
   check("normalize: body byte-identical after migrate", migrated.endsWith(parsed.body));
 
-  // pai-memory-v1 knowledge note
+  // memory-v1 knowledge note
   const v1 = `---
 type: knowledge
 entity_type: research
@@ -580,7 +580,7 @@ confidence: 0.95
 related:
   - slug: grovers-algorithm
     type: contradicts
-convention: pai-memory-v1
+convention: memory-v1
 ---
 
 # Shor's Algorithm

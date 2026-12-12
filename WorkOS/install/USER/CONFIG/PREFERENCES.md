@@ -2,7 +2,7 @@
 provenance: template
 last_updated: 1970-01-01T00:00:00Z
 last_updated_by: template
-convention: pai-freshness-v1
+convention: workos-freshness-v1
 ---
 
 # PREFERENCES.md — Your principal-specific operational rules

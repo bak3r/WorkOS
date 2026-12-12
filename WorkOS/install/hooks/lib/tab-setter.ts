@@ -91,10 +91,10 @@ const GENERIC_PHASE_GERUNDS = new Set([
   'Executing the planned work.', 'Verifying ideal state criteria.',
   'Recording the session learnings.',
 ]);
-import { paiPath } from './paths';
+import { workosPath } from './paths';
 
-const TAB_TITLES_DIR = paiPath('MEMORY', 'STATE', 'tab-titles');
-const KITTY_SESSIONS_DIR = paiPath('MEMORY', 'STATE', 'kitty-sessions');
+const TAB_TITLES_DIR = workosPath('MEMORY', 'STATE', 'tab-titles');
+const KITTY_SESSIONS_DIR = workosPath('MEMORY', 'STATE', 'kitty-sessions');
 
 /**
  * Resolve the `kitten` binary path. When tab-setter runs from the Claude Code
@@ -394,7 +394,7 @@ const SESSION_NOISE = new Set([
  */
 export function getSessionOneWord(sessionId: string): string | null {
   try {
-    const namesPath = paiPath('MEMORY', 'STATE', 'session-names.json');
+    const namesPath = workosPath('MEMORY', 'STATE', 'session-names.json');
     let names: Record<string, string> | null = null;
     try {
       if (existsSync(namesPath)) names = JSON.parse(readFileSync(namesPath, 'utf-8'));

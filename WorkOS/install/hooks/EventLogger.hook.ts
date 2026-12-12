@@ -28,8 +28,8 @@
  *   ConfigChange       → config-audit
  *
  * ONE IMPROVEMENT over the pre-merge behavior: ConfigAudit's settings snapshot
- * moved from volatile /tmp/pai-settings-snapshot.json to
- * MEMORY/STATE/pai-settings-snapshot.json so the diff baseline survives reboots
+ * moved from volatile /tmp/workos-settings-snapshot.json to
+ * MEMORY/STATE/workos-settings-snapshot.json so the diff baseline survives reboots
  * (previously it lost its baseline on every restart, forcing an "initial
  * snapshot" no-diff on the first ConfigChange after boot).
  *
@@ -48,7 +48,7 @@ import {
 } from 'fs';
 import { dirname, join } from 'path';
 import { execFileSync, spawn } from 'child_process';
-import { paiPath, getSettingsPath } from './lib/paths';
+import { workosPath, getSettingsPath } from './lib/paths';
 import { resolveBun } from './lib/resolve-bin';
 import { getISOTimestamp, getPSTDate, getYearMonth } from './lib/time';
 import { bumpLastToolActivity, bumpLastToolActivityByUUID } from './lib/isa-utils';
@@ -102,10 +102,10 @@ interface ToolUseInput {
   agent_type?: string;
 }
 
-const OBS_DIR = paiPath('MEMORY', 'OBSERVABILITY');
+const OBS_DIR = workosPath('MEMORY', 'OBSERVABILITY');
 const ACTIVITY_FILE = join(OBS_DIR, 'tool-activity.jsonl');
 
-const SKILLS_DIR = paiPath('MEMORY', 'SKILLS');
+const SKILLS_DIR = workosPath('MEMORY', 'SKILLS');
 const EXECUTION_FILE = join(SKILLS_DIR, 'execution.jsonl');
 
 // Tools that mutate filesystem state — capture extra ground truth.
@@ -236,7 +236,7 @@ function handlePostToolUse(raw: string): void {
     // Spawn gate: state-file mtime check keeps this to one detached spawn per
     // minute; the tool itself debounces again internally.
     try {
-      const reconcileState = paiPath('MEMORY', 'STATE', 'work-reconcile.json');
+      const reconcileState = workosPath('MEMORY', 'STATE', 'work-reconcile.json');
       let due = true;
       try {
         due = Date.now() - statSync(reconcileState).mtimeMs > 60_000;
@@ -247,7 +247,7 @@ function handlePostToolUse(raw: string): void {
         // this sync try/catch — so it was swallowed, WorkReconcile never wrote
         // its state file, and `due` stayed true on every single tool call.
         // (ported from public PR #1738, @elhoim)
-        const proc = spawn(resolveBun(), [paiPath('TOOLS', 'WorkReconcile.ts')], {
+        const proc = spawn(resolveBun(), [workosPath('TOOLS', 'WorkReconcile.ts')], {
           detached: true,
           stdio: 'ignore',
         });
@@ -350,7 +350,7 @@ function handleStopFailure(raw: string): void {
 
   const timestamp = getISOTimestamp();
   const [year, month] = getYearMonth().split('-');
-  const logDir = paiPath('MEMORY', 'SECURITY', year, month);
+  const logDir = workosPath('MEMORY', 'SECURITY', year, month);
 
   // Log the failure
   if (!existsSync(logDir)) {
@@ -406,7 +406,7 @@ interface ConfigChangeEvent {
 const AUDIT_FILE = join(OBS_DIR, 'config-changes.jsonl');
 // IMPROVEMENT (2026-07-10): moved from volatile /tmp so the diff baseline
 // survives reboots. STATE dir is created on demand before writing the snapshot.
-const SNAPSHOT_PATH = paiPath('MEMORY', 'STATE', 'pai-settings-snapshot.json');
+const SNAPSHOT_PATH = workosPath('MEMORY', 'STATE', 'workos-settings-snapshot.json');
 
 // Sensitive keys that warrant extra logging
 const SENSITIVE_KEYS = new Set([

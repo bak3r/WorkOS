@@ -8043,18 +8043,18 @@
     "at": "2026-12-12T07:24:19.408Z"
   },
   "WORKOS/DOCUMENTATION/WorkOs/RenameMap.json": {
-    "as": "keep-local",
+    "as": "skip",
     "target": "v8.761.0",
-    "localSha": "e4639d0231acee63f704f3fd9f99a89d91b72669",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "localSha": null,
+    "reason": "Deleted in WorkOS 3.0.1: upstream rename planning, read by nothing, and it named the upstream project.",
+    "at": "2026-12-12T13:32:28.407Z"
   },
   "WORKOS/DOCUMENTATION/WorkOs/RenamePlan.md": {
-    "as": "keep-local",
+    "as": "skip",
     "target": "v8.761.0",
-    "localSha": "cc6d8879ab0ac38e4754f842e43b2a5451546492",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "localSha": null,
+    "reason": "Deleted in WorkOS 3.0.1: upstream rename planning, read by nothing, and it named the upstream project.",
+    "at": "2026-12-12T13:32:28.407Z"
   },
   "WORKOS/DOCUMENTATION/WorkOs/WorkOsSchema.md": {
     "as": "skip",

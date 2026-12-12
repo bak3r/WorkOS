@@ -27,11 +27,11 @@ import { getWorkosDir, getClaudeDir } from '../lib/paths';
  * Refresh usage cache from Anthropic OAuth API.
  * Called by stop hook so status line never needs to make this 700ms API call.
  */
-async function refreshUsageCache(paiDir: string): Promise<void> {
+async function refreshUsageCache(workosDir: string): Promise<void> {
   // Bedrock/Vertex sessions have no Claude OAuth token and api.anthropic.com is a
   // denied host in the sandbox — skip both usage and cost fetches entirely.
   if (process.env.CLAUDE_CODE_USE_BEDROCK === '1' || process.env.CLAUDE_CODE_USE_VERTEX === '1') return;
-  const usageCachePath = join(paiDir, 'MEMORY/STATE/usage-cache.json');
+  const usageCachePath = join(workosDir, 'MEMORY/STATE/usage-cache.json');
 
   try {
     // Extract OAuth token — macOS Keychain or Linux credentials file
@@ -114,8 +114,8 @@ async function refreshUsageCache(paiDir: string): Promise<void> {
  * Now does ONLY the OAuth usage cache refresh.
  */
 export async function handleUpdateCounts(): Promise<void> {
-  const paiDir = getWorkosDir();
-  await refreshUsageCache(paiDir);
+  const workosDir = getWorkosDir();
+  await refreshUsageCache(workosDir);
 }
 
 if (import.meta.main) {

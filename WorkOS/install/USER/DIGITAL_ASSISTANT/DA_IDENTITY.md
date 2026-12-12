@@ -2,7 +2,7 @@
 provenance: template
 last_updated: 1970-01-01T00:00:00Z
 last_updated_by: bootstrap-template
-convention: pai-freshness-v1
+convention: workos-freshness-v1
 schema_version: 1
 # DA Identity Schema v1.0; populated by /interview. Absent
 # fields stay absent; never invent identity content to fill a schema slot.

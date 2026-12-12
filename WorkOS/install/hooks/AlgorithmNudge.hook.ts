@@ -68,17 +68,17 @@ import { join } from 'path';
 import { resolveBun } from './lib/resolve-bin';
 import { deriveAscent, type AscentState } from '../WORKOS/TOOLS/ascent';
 
-const PAI = getClaudeDir();
+const CLAUDE_DIR = getClaudeDir();
 // Overridable so tests can PRODUCE a state-machine edge instead of hand-writing
 // its precondition, and so test runs stop appending to the production diagnostic
 // log (Forge delta audit H-B, M-E — the log was 7 lines, all of them test noise).
 const WORK_JSON = process.env.WORKOS_WORK_JSON
-  || join(PAI, 'WORKOS', 'MEMORY', 'STATE', 'work.json');
+  || join(CLAUDE_DIR, 'WORKOS', 'MEMORY', 'STATE', 'work.json');
 const SELFHEAL_LOG = process.env.WORKOS_SELFHEAL_LOG
-  || join(PAI, 'WORKOS', 'MEMORY', 'OBSERVABILITY', 'hook-selfheal.jsonl');
-const STATE_DIR = join(PAI, 'WORKOS', 'MEMORY', 'STATE', 'isa-nudge');
-const SKILLS_DIR = join(PAI, 'skills');
-const INDEX_PATH = join(PAI, 'WORKOS', 'MEMORY', 'STATE', 'skill-usewhen-index.json');
+  || join(CLAUDE_DIR, 'WORKOS', 'MEMORY', 'OBSERVABILITY', 'hook-selfheal.jsonl');
+const STATE_DIR = join(CLAUDE_DIR, 'WORKOS', 'MEMORY', 'STATE', 'isa-nudge');
+const SKILLS_DIR = join(CLAUDE_DIR, 'skills');
+const INDEX_PATH = join(CLAUDE_DIR, 'WORKOS', 'MEMORY', 'STATE', 'skill-usewhen-index.json');
 
 const STALE_ISA_THRESHOLD = 15;            // tool calls with zero ISA edits (run-scoped)
 const LATE_ISA_THRESHOLD = 25;             // tool calls with NO registered run (always-on, once)
@@ -105,7 +105,7 @@ export const ISA_PATH_RE_FOR_TEST = ISA_PATH_RE;
  */
 const IN_FLIGHT: ReadonlySet<AscentState> = new Set<AscentState>(['marking', 'ascending', 'anchoring']);
 const CAPABILITIES_PATH = process.env.WORKOS_CAPABILITIES_PATH
-  || join(PAI, 'WORKOS', 'MEMORY', 'STATE', 'capabilities.json');
+  || join(CLAUDE_DIR, 'WORKOS', 'MEMORY', 'STATE', 'capabilities.json');
 const CAP_COOLDOWN_MS = 60 * 60 * 1000;    // per-capability; moment-of-need, never nagging
 const SILENCE_TRACE_THRESHOLD = 100;       // delegate events with zero primary before tracing
 
@@ -405,7 +405,7 @@ function logRoutingFire(sessionId: string, prompt: string, matches: Array<{ skil
       prompt_head: prompt.slice(0, 80),
       fired: matches.map(m => `${m.skill}:${m.phrase}`),
     });
-    const path = join(PAI, 'WORKOS', 'MEMORY', 'OBSERVABILITY', 'algo-nudge-routing.jsonl');
+    const path = join(CLAUDE_DIR, 'WORKOS', 'MEMORY', 'OBSERVABILITY', 'algo-nudge-routing.jsonl');
     // Bounded append (Forge audit 2026-07-11): tuning telemetry, not a system of
     // record — stop growing past the cap rather than accumulate prompt fragments
     // unbounded. Newest lines are lost when full; that's fine for floor-tuning.
@@ -876,7 +876,7 @@ if (import.meta.main) {
   if (process.argv.includes('--rebuild-index')) {
     try {
       const idx = buildIndex();
-      mkdirSync(join(PAI, 'WORKOS', 'MEMORY', 'STATE'), { recursive: true });
+      mkdirSync(join(CLAUDE_DIR, 'WORKOS', 'MEMORY', 'STATE'), { recursive: true });
       writeFileSync(INDEX_PATH, JSON.stringify(idx));
       console.log(`index: ${idx.entries.length} skills, ${idx.entries.reduce((n, e) => n + e.phrases.length, 0)} phrases`);
     } catch (e) {

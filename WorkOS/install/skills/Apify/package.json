@@ -1,5 +1,5 @@
 {
-  "name": "@pai/filesystem-mcp-apify",
+  "name": "@workos/filesystem-mcp-apify",
   "version": "1.0.0",
   "type": "module",
   "description": "Code-first Apify interface for WorkOS - replaces token-heavy MCP calls",

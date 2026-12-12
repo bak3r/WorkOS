@@ -34,11 +34,11 @@ Holds one question constant and answers it at two zoom levels: narrow (what the 
 **Example 1: Feature design within a system**
 ```
 Tactical target: "Build a caching layer for session data"
-Strategic context: "WorkOS is a Life OS that needs responsive, session-spanning AI assistance"
+Strategic context: "WorkOS is a work OS that needs responsive, session-spanning AI assistance"
 
 Pass 1 (Narrow): Redis with TTL, standard session cache patterns
-Pass 2 (Wide): Cache must survive session boundaries, integrate with memory system, serve the Life OS vision
-Pass 3 (Synthesis): Tension — standard session cache expires data that the Life OS needs to persist. Resolution: hybrid cache with session-scoped fast layer + memory-backed persistent layer.
+Pass 2 (Wide): Cache must survive session boundaries, integrate with memory system, serve the work OS vision
+Pass 3 (Synthesis): Tension — standard session cache expires data that the work OS needs to persist. Resolution: hybrid cache with session-scoped fast layer + memory-backed persistent layer.
 ```
 
 **Example 2: Architecture decision**

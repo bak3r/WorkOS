@@ -1,7 +1,7 @@
 ---
 last_updated: 2026-10-21T00:00:00Z
 last_updated_by: da
-convention: pai-freshness-v1
+convention: workos-freshness-v1
 version: 1.1.0
 generator: WORKOS/TOOLS/Services.ts (run `bun Services.ts doc` to regenerate the table)
 ---

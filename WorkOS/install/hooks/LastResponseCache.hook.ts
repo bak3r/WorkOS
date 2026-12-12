@@ -44,8 +44,8 @@ async function main() {
 
   if (lastResponse) {
     try {
-      const paiDir = getWorkosDir();
-      const cachePath = join(paiDir, 'MEMORY', 'STATE', 'last-response.txt');
+      const workosDir = getWorkosDir();
+      const cachePath = join(workosDir, 'MEMORY', 'STATE', 'last-response.txt');
       writeFileSync(cachePath, lastResponse.slice(0, 2000), 'utf-8');
     } catch (err) {
       console.error('[LastResponseCache] Failed to write:', err);

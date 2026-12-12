@@ -144,13 +144,13 @@ interface SystemStats {
   repoUrl: string;
   skills: number;
   hooks: number;
-  paiVersion: string;
+  workosVersion: string;
   algorithmVersion: string;
 }
 
 function getStats(): SystemStats {
   let name = "WorkOS";
-  let paiVersion = "3.0";
+  let workosVersion = "3.0";
   let algorithmVersion = "0.2";
   let catchphrase = "{name} here, ready to go";
   let repoUrl = "work operating system";
@@ -173,7 +173,7 @@ function getStats(): SystemStats {
     // WorkOS version: ~/.claude/WORKOS/VERSION (single source of truth)
     const versionPath = join(CLAUDE_DIR, "WORKOS", "VERSION");
     if (existsSync(versionPath)) {
-      paiVersion = readFileSync(versionPath, "utf-8").trim() || paiVersion;
+      workosVersion = readFileSync(versionPath, "utf-8").trim() || workosVersion;
     }
     // Algorithm version: ~/.claude/WORKOS/ALGORITHM/LATEST
     const latestPath = join(CLAUDE_DIR, "WORKOS", "ALGORITHM", "LATEST");
@@ -206,7 +206,7 @@ function getStats(): SystemStats {
     repoUrl,
     skills,
     hooks,
-    paiVersion,
+    workosVersion,
     algorithmVersion,
   };
 }
@@ -264,7 +264,7 @@ function createNavyBanner(stats: SystemStats, width: number): string {
   const infoLines = [
     `${C.slate}"${RESET}${C.lightBlue}${stats.catchphrase}${RESET}${C.slate}..."${RESET}`,
     `${C.steel}${BOX.h.repeat(24)}${RESET}`,
-    `${C.navy}\u2B22${RESET}  ${C.slate}WorkOS${RESET}    ${C.silver}${stats.paiVersion}${RESET}`,                            // ⬢ hexagon (tech/AI)
+    `${C.navy}\u2B22${RESET}  ${C.slate}WorkOS${RESET}    ${C.silver}${stats.workosVersion}${RESET}`,                            // ⬢ hexagon (tech/AI)
     `${C.navy}\u2699${RESET}  ${C.slate}Algo${RESET}      ${C.silver}${stats.algorithmVersion}${RESET}`,                      // ⚙ gear (algorithm)
     `${C.lightBlue}\u2726${RESET}  ${C.slate}SKILLS${RESET}    ${C.silver}${stats.skills}${RESET}`,             // ✦ four-pointed star (skills)
     `${C.royalBlue}\u21AA${RESET}  ${C.slate}HOOKS${RESET}     ${C.periwinkle}${stats.hooks}${RESET}`,         // ↪ hook arrow
@@ -386,7 +386,7 @@ function createNavyMediumBanner(stats: SystemStats, width: number): string {
   const infoLines = [
     `${C.slate}"${RESET}${C.lightBlue}${stats.catchphrase}${RESET}${C.slate}..."${RESET}`,
     `${C.steel}${BOX.h.repeat(24)}${RESET}`,
-    `${C.navy}\u2B22${RESET}  ${C.slate}WorkOS${RESET}    ${C.silver}${stats.paiVersion}${RESET}`,
+    `${C.navy}\u2B22${RESET}  ${C.slate}WorkOS${RESET}    ${C.silver}${stats.workosVersion}${RESET}`,
     `${C.navy}\u2699${RESET}  ${C.slate}Algo${RESET}      ${C.silver}${stats.algorithmVersion}${RESET}`,
     `${C.lightBlue}\u2726${RESET}  ${C.slate}SK${RESET}        ${C.silver}${stats.skills}${RESET}`,
     `${C.royalBlue}\u21AA${RESET}  ${C.slate}HOOKS${RESET}     ${C.periwinkle}${stats.hooks}${RESET}`,
@@ -449,7 +449,7 @@ function createNavyCompactBanner(stats: SystemStats, width: number): string {
   const infoLines = [
     `${C.slate}"${RESET}${C.lightBlue}${shortCatchphrase}${RESET}${C.slate}"${RESET}`,
     `${C.steel}${BOX.h.repeat(18)}${RESET}`,
-    `${C.navy}\u2B22${RESET} ${C.slate}WorkOS${RESET} ${C.silver}${stats.paiVersion}${RESET} ${C.navy}\u2699${RESET} ${C.silver}${stats.algorithmVersion}${RESET}`,
+    `${C.navy}\u2B22${RESET} ${C.slate}WorkOS${RESET} ${C.silver}${stats.workosVersion}${RESET} ${C.navy}\u2699${RESET} ${C.silver}${stats.algorithmVersion}${RESET}`,
     `${C.lightBlue}\u2726${RESET} ${C.slate}SKILLS${RESET} ${C.silver}${stats.skills}${RESET}  ${C.royalBlue}\u21AA${RESET} ${C.slate}HOOKS${RESET} ${C.periwinkle}${stats.hooks}${RESET}`,
     `${C.steel}${BOX.h.repeat(18)}${RESET}`,
   ];
@@ -490,7 +490,7 @@ function createNavyMinimalBanner(stats: SystemStats, width: number): string {
   // Minimal info beside logo
   const infoLines = [
     `${C.lightBlue}${stats.name}${RESET}${C.slate}@workos${RESET}`,
-    `${C.slate}${stats.paiVersion}${RESET} ${C.navy}\u2699${RESET}${C.silver}${stats.algorithmVersion}${RESET}`,
+    `${C.slate}${stats.workosVersion}${RESET} ${C.navy}\u2699${RESET}${C.silver}${stats.algorithmVersion}${RESET}`,
     `${C.steel}${BOX.h.repeat(14)}${RESET}`,
     `${C.lightBlue}\u2726${RESET}${C.silver}${stats.skills}${RESET} ${C.royalBlue}\u21AA${RESET}${C.periwinkle}${stats.hooks}${RESET}`,
     ``,
@@ -519,7 +519,7 @@ function createNavyUltraCompactBanner(stats: SystemStats, width: number): string
 
   const lines: string[] = [""];
   lines.push(center(workosColored, width));
-  lines.push(center(`${C.lightBlue}${stats.name}${RESET}${C.slate}@workos ${stats.paiVersion}${RESET} ${C.navy}\u2699${RESET}${C.silver}${stats.algorithmVersion}${RESET}`, width));
+  lines.push(center(`${C.lightBlue}${stats.name}${RESET}${C.slate}@workos ${stats.workosVersion}${RESET} ${C.navy}\u2699${RESET}${C.silver}${stats.algorithmVersion}${RESET}`, width));
   lines.push(center(`${C.steel}${BOX.h.repeat(Math.min(20, width - 4))}${RESET}`, width));
   lines.push(center(`${C.lightBlue}\u2726${RESET}${C.silver}${stats.skills}${RESET} ${C.royalBlue}\u21AA${RESET}${C.periwinkle}${stats.hooks}${RESET}`, width));
   lines.push("");

@@ -76,7 +76,7 @@ const PATTERNS = {
   workflows: /Workflows\/.*\.md$/,
   tools: /skills\/[^/]+\/Tools\/.*\.ts$/,
   hooks: /hooks\/.*\.ts$/,
-  architecture: /(ARCHITECTURE|PAISYSTEMARCHITECTURE|SKILLSYSTEM)\.md$/i,
+  architecture: /(ARCHITECTURE|SKILLSYSTEM)\.md$/i,
   documentation: /\.(md|txt)$/,
 };
 

@@ -41,7 +41,7 @@
 
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'fs';
 import { join, basename } from 'path';
-import { paiPath, getWorkosDir, getClaudeDir, getHooksDir } from '../lib/paths';
+import { workosPath, getWorkosDir, getClaudeDir, getHooksDir } from '../lib/paths';
 import { inference } from '../../WORKOS/TOOLS/Inference';
 import type { ParsedTranscript } from '../../WORKOS/TOOLS/TranscriptParser';
 
@@ -158,7 +158,6 @@ function getModifiedFiles(transcriptPath: string): Set<string> {
 
 function isSystemDocModified(modifiedFiles: Set<string>): boolean {
   for (const path of modifiedFiles) {
-    if (path.includes('PAI/') && path.endsWith('.md')) return true;
   }
   return false;
 }
@@ -206,7 +205,7 @@ function isSystemFileModified(modifiedFiles: Set<string>): boolean {
       if (WORKOS_EXCLUDED.some(ex => relPath.includes(ex))) continue;
 
       // .tsx counts as system source too (ported from public PR #1742, @elhoim).
-      if ((relPath.startsWith('PAI/') || relPath.includes('skills/')) && (relPath.endsWith('.md') || relPath.endsWith('.ts') || relPath.endsWith('.tsx') || relPath.endsWith('.yaml') || relPath.endsWith('.yml'))) return true;
+      if (relPath.includes('skills/') && (relPath.endsWith('.md') || relPath.endsWith('.ts') || relPath.endsWith('.tsx') || relPath.endsWith('.yaml') || relPath.endsWith('.yml'))) return true;
       if (relPath.includes('/Tools/') && relPath.endsWith('.ts')) return true;
       if (relPath.includes('/Workflows/') && relPath.endsWith('.md')) return true;
       continue;
@@ -315,7 +314,7 @@ function checkLibFileRefs(docsToCheck: string[], libsOnDisk: Set<string>): Drift
 function checkSystemDocRefs(docsToCheck: string[], systemDocsOnDisk: Set<string>): DriftItem[] {
   const drift: DriftItem[] = [];
   // Match backtick-wrapped or plain doc references under WorkOS/ (legacy skills/WorkOS/ included)
-  const sysDocRefRegex = /(?:`|'|")(?:~\/\.(?:claude|config\/PAI)\/)?(?:skills\/)?WorkOS\/([\w/]+\.md)(?:`|'|")/g;
+  const sysDocRefRegex = /(?:`|'|")(?:~\/\.claude\/)?(?:skills\/)?WorkOS\/([\w/]+\.md)(?:`|'|")/g;
 
   for (const docFile of docsToCheck) {
     // docsToCheck holds paths relative to DOCS_DIR — the five sibling checks
@@ -427,7 +426,6 @@ function buildInferenceContext(
   // Collect modified system files with their content — must match isSystemFileModified scope
   const relevantFiles = Array.from(modifiedFiles).filter(f =>
     f.includes('/hooks/') ||
-    f.includes('/PAI/') ||
     f.includes('skills/') ||
     f.endsWith('settings.json') ||
     f.includes('/agents/') ||
@@ -630,27 +628,6 @@ function applyInferenceEdits(edits: InferenceEdit[]): string[] {
 // ============================================================================
 
 /**
- * Update Pattern 6: Last Updated timestamps in modified docs.
- */
-function updateLastUpdatedTimestamp(docFile: string): string | null {
-  const docPath = join(DOCS_DIR, docFile);
-  if (!existsSync(docPath)) return null;
-
-  const content = readFileSync(docPath, 'utf-8');
-  const today = new Date().toISOString().split('T')[0];
-  const timestampRegex = /(\*\*Last Updated:\*\* )\d{4}-\d{2}-\d{2}/;
-
-  const match = content.match(timestampRegex);
-  if (match && !content.includes(`**Last Updated:** ${today}`)) {
-    const updated = content.replace(timestampRegex, `$1${today}`);
-    writeFileSync(docPath, updated);
-    return `Updated "Last Updated" in ${docFile}: ${match[0]} -> **Last Updated:** ${today}`;
-  }
-
-  return null;
-}
-
-/**
  * Update Pattern 5: Hook count in DOCUMENTATION/Hooks/HookSystem.md.
  */
 function updateHookCount(actualCount: number): string | null {
@@ -780,18 +757,6 @@ export async function handleDocCrossRefIntegrity(
 
   // Step 5: Apply safe deterministic updates
   const updatesApplied: string[] = [];
-
-  // Update Last Updated timestamps for modified SYSTEM docs
-  for (const path of modifiedFiles) {
-    if (path.includes('PAI/') && path.endsWith('.md')) {
-      const docFile = basename(path);
-      const result = updateLastUpdatedTimestamp(docFile);
-      if (result) {
-        console.error(`${TAG} [UPDATED] ${result}`);
-        updatesApplied.push(result);
-      }
-    }
-  }
 
   // Auto-fix hook count if drifted
   if (hasHookChanges) {

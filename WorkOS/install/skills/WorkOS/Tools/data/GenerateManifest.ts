@@ -1,25 +1,20 @@
 #!/usr/bin/env bun
 /**
- * GenerateManifest — maintainer tool. Hashes a release payload into a manifest next to this
- * file: an upstream LifeOS release (`lifeos-<version>.sha256`, what Inventory classifies
- * LifeOS copies against) or a WorkOS release (`workos-<version>.sha256`, what OverlaySystem
- * uses to tell an untouched older WorkOS file from one the developer edited). It never writes
- * anywhere but --out.
+ * GenerateManifest — maintainer tool. Hashes a WorkOS release payload into
+ * `workos-<version>.sha256` next to this file, which OverlaySystem uses to tell an untouched
+ * older WorkOS file from one the developer edited. It never writes anywhere but --out.
  *
- *   bun Tools/data/GenerateManifest.ts --src <LifeOS repo root> [--out <file>]
  *   bun Tools/data/GenerateManifest.ts --workos <WorkOS repo root> [--out <file>]
  *
- * A WorkOS manifest uses the same two key forms (WorkOS/<X> → <root>/skills/WorkOS/<X>) and
- * WorkOS's own placeholders. It leaves out the manifests themselves (Tools/data/*.sha256),
- * so a release can carry its own.
+ * It leaves out the manifests themselves (Tools/data/*.sha256), so a release can carry its own.
  *
- * Keys are PAYLOAD paths; Inventory maps them onto a config root:
+ * Keys are PAYLOAD paths; OverlaySystem maps them onto a config root:
  *   install/<X>   → <root>/<X>                   (what DeployCore/InstallHooks/... copy)
- *   LifeOS/<X>    → <root>/skills/LifeOS/<X>     (what install.sh copies; LifeOS/install/**
+ *   WorkOS/<X>    → <root>/skills/WorkOS/<X>     (what install.sh copies; WorkOS/install/**
  *                                                  is the same bytes as install/**, so it is
  *                                                  not listed twice)
- * install/USER/** is listed (it rides along inside skills/LifeOS/install/); its own target,
- * the LifeOS data home, is outside the root and never classified.
+ * install/USER/** is listed (it rides along inside skills/WorkOS/install/); its own target,
+ * the WorkOS data home, is outside the root and never classified.
  *
  * Line formats:
  *   <sha256>  <payload path>                          one per file (raw bytes)
@@ -32,10 +27,6 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
-export const LIFEOS_TOKENS = [
-  "{{DA_NAME}}", "{{DA_FULL_NAME}}", "{{PRINCIPAL_NAME}}", "{{PRINCIPAL_FULL_NAME}}",
-  "{{PRIMARY_VOICE_ID}}", "{{SECONDARY_VOICE_ID}}", "{{LIFEOS_VERSION}}",
-];
 const SKIP = new Set([".git", "node_modules", ".DS_Store"]);
 
 function sha(b: Buffer | Uint8Array): string {
@@ -55,7 +46,7 @@ function* walk(dir: string, skipRel: (rel: string) => boolean, base = dir): Gene
   }
 }
 
-export function templateLine(payloadPath: string, buf: Buffer, tokens: string[] = LIFEOS_TOKENS): string | null {
+export function templateLine(payloadPath: string, buf: Buffer, tokens: string[] = WORKOS_TOKENS): string | null {
   const text = buf.toString("latin1"); // byte-preserving: offsets below are byte offsets
   const re = new RegExp(tokens.map((t) => t.replace(/[{}]/g, "\\$&")).join("|"), "g");
   const toks: string[] = [];
@@ -80,17 +71,15 @@ const isManifest = (rel: string) => /(^|\/)Tools\/data\/[^/]+\.sha256$/.test(rel
 function main(): void {
   const a = process.argv.slice(2);
   const get = (f: string) => { const i = a.indexOf(f); return i >= 0 ? a[i + 1] : undefined; };
-  const src = get("--src");
-  const wsrc = get("--workos");
-  const product = wsrc ? "WorkOS" : "LifeOS";
-  const root = wsrc ?? src;
+  const root = get("--workos");
+  const product = "WorkOS";
   if (!root || !existsSync(join(root, product, "install"))) {
-    console.error("usage: bun GenerateManifest.ts --src <LifeOS repo root> | --workos <WorkOS repo root> [--out <file>]");
+    console.error("usage: bun GenerateManifest.ts --workos <WorkOS repo root> [--out <file>]");
     process.exit(1);
   }
   const skill = join(root, product);
-  const tokens = wsrc ? WORKOS_TOKENS : LIFEOS_TOKENS;
-  const skip = wsrc ? isManifest : () => false;
+  const tokens = WORKOS_TOKENS;
+  const skip = isManifest;
   const version = readFileSync(join(skill, "install", product.toUpperCase(), "VERSION"), "utf8").trim();
   const out = get("--out") || join(import.meta.dir, `${product.toLowerCase()}-${version}.sha256`);
   const lines: string[] = [];

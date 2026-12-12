@@ -44,7 +44,7 @@ if (tool === "Bash") {
   if (/\/PROJECTS\.md$/.test(filePath)) sources.add("projects");
   if (/infra-inventory\.ts$/.test(filePath)) sources.add("infra-inventory");
   // A unit file edited directly under systemd's user dir.
-  if (/\.config\/systemd\/user\/com\.(workos|pai)\./.test(filePath)) sources.add("systemd");
+  if (/\.config\/systemd\/user\/com\.workos\./.test(filePath)) sources.add("systemd");
 }
 
 if (sources.size > 0) {

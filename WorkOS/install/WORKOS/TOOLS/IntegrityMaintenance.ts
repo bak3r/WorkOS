@@ -235,7 +235,7 @@ function generateDescriptiveTitle(changes: FileChange[]): string {
   const hasTools = paths.some(p => p.includes('/Tools/') && p.endsWith('.ts'));
   const hasHooks = paths.some(p => p.includes('hooks/'));
   const hasConfig = paths.some(p => p.endsWith('settings.json'));
-  const hasWorkosSystem = paths.some(p => p.includes('/PAI/'));
+  const hasWorkosSystem = paths.some(p => p.includes('/WORKOS/DOCUMENTATION/'));
   const hasWorkosUser = paths.some(p => p.includes('WORKOS/USER/'));
 
   // Extract common patterns from filenames
@@ -297,7 +297,7 @@ function generateDescriptiveTitle(changes: FileChange[]): string {
   // WorkOS system changes
   else if (hasWorkosSystem) {
     const docNames = paths
-      .filter(p => p.includes('/PAI/'))
+      .filter(p => p.includes('/WORKOS/DOCUMENTATION/'))
       .map(p => basename(p, '.md'));
     if (docNames.length === 1) {
       title = `${docNames[0]} Documentation Updated`;

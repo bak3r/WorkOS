@@ -24,7 +24,7 @@
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'fs';
 import { join } from 'path';
-import { paiPath } from './lib/paths';
+import { workosPath } from './lib/paths';
 
 type Mode = 'advise'; // guard | strict are future tiers — not wired in v1.
 const MODE: Mode = 'advise';
@@ -71,7 +71,7 @@ function sanitizeSessionId(sessionId: unknown): string {
 }
 
 function statePaths(sessionId: unknown): StatePaths {
-  const dir = paiPath('MEMORY', 'STATE', 'complexity-ratchet');
+  const dir = workosPath('MEMORY', 'STATE', 'complexity-ratchet');
   return { dir, file: join(dir, `${sanitizeSessionId(sessionId)}.json`) };
 }
 

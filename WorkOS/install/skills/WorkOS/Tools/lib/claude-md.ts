@@ -106,62 +106,6 @@ export function removeBlock(text: string): string {
   return text.slice(0, loc.start) + text.slice(end);
 }
 
-export interface PathFix { line: number; from: string; to: string }
-
-/**
- * Rewrite `~/.claude/LIFEOS/…` and bare `LIFEOS/…` path references OUTSIDE the block to
- * their WORKOS equivalents — only where the WORKOS path exists (`exists(rel)` answers for
- * `WORKOS/<rest>`). A path cut short by a template character (`v<V>.md`, `*.md`) is
- * rewritten when its directory exists. Everything else is reported, not touched.
- */
-export function fixLifeosPaths(text: string, exists: (workosRel: string) => boolean): { text: string; fixed: PathFix[]; unresolved: PathFix[] } {
-  const loc = findBlock(text);
-  const head = loc ? text.slice(0, loc.end) : "";
-  const tail = loc ? text.slice(loc.end) : text;
-  const lineOffset = head ? head.split("\n").length - 1 : 0;
-  const fixed: PathFix[] = [];
-  const unresolved: PathFix[] = [];
-  const re = /(^|[^\w$])((?:~|\$HOME|\$\{HOME\})\/\.claude\/|@)?LIFEOS\/([\w.\-/]*)/g;
-  const out = tail.split("\n").map((line, i) => line.replace(re, (all, pre: string, prefix: string | undefined, rest: string, off: number) => {
-    const trimmed = rest.replace(/[.\-/]+$/, (s) => (s.endsWith("/") ? "/" : ""));
-    const next = line[off + all.length] ?? "";
-    const truncated = /[<*{[]/.test(next);
-    const variants = [trimmed, trimmed.replace(/LIFEOS/g, "WORKOS").replace(/LifeOS/g, "WorkOS").replace(/Lifeos/g, "Workos")];
-    const ok = (r: string) => {
-      const clean = r.replace(/\/$/, "");
-      if (clean === "" || exists(clean)) return true;
-      if (truncated) {
-        const dir = clean.includes("/") ? clean.slice(0, clean.lastIndexOf("/")) : "";
-        return dir === "" || exists(dir);
-      }
-      return false;
-    };
-    const pick = variants.find(ok);
-    const from = `${prefix ?? ""}LIFEOS/${rest}`;
-    if (pick === undefined) { unresolved.push({ line: lineOffset + i + 1, from, to: "" }); return all; }
-    const newRest = pick + rest.slice(trimmed.length);
-    const to = `${prefix ?? ""}WORKOS/${newRest}`;
-    fixed.push({ line: lineOffset + i + 1, from, to });
-    return `${pre}${to}`;
-  }));
-  return { text: head + out.join("\n"), fixed, unresolved };
-}
-
-/** Lines (1-based) outside the block that mention a LIFEOS/ path — for Inventory. */
-export function lifeosRefs(text: string): Array<{ line: number; path: string }> {
-  const loc = findBlock(text);
-  const out: Array<{ line: number; path: string }> = [];
-  const re = /(?:^|[^\w$])((?:(?:~|\$HOME|\$\{HOME\})\/\.claude\/|@)?LIFEOS\/[\w.\-/]*)/g;
-  let offset = 0;
-  text.split("\n").forEach((line, i) => {
-    const inBlock = loc && offset >= loc.start && offset < loc.end;
-    offset += line.length + 1;
-    if (inBlock) return;
-    for (const m of line.matchAll(re)) out.push({ line: i + 1, path: m[1] });
-  });
-  return out;
-}
-
 /** Minimal unified diff (LCS), for showing a CLAUDE.md change before it is written. */
 export function unifiedDiff(a: string, b: string, nameA = "a", nameB = "b", context = 3): string {
   if (a === b) return "";

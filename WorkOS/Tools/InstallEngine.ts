@@ -63,11 +63,9 @@ export interface EnvDetection {
   /**
    * What is already installed. `workos` is keyed on `<configRoot>/WORKOS/VERSION`, which
    * only DeployCore writes — settings.json exists on any harness that has ever run, WorkOS
-   * or not (public issue #1727, @rpriven). `lifeos` is true when LifeOS files, a LIFEOS/
-   * tree or LifeOS hook registrations are present (DetectEnv refines it with Inventory) —
-   * Setup then runs Inventory + Adopt BEFORE DeployCore.
+   * or not (public issue #1727, @rpriven).
    */
-  existingInstall: { workos: boolean; lifeos: boolean };
+  existingInstall: { workos: boolean };
   /**
    * This IS the author's live source tree — refuse all mutation. Marker: the
    * private maintenance skill (`skills/_WORKOS`) only exists in the source repo,
@@ -211,7 +209,7 @@ export function detectEnv(): EnvDetection {
     bun: detectTool("bun", "bun --version"),
     git: detectTool("git", "git --version"),
     // public issue #1727, @rpriven — WorkOS-specific marker, not settings.json.
-    existingInstall: { workos: existsSync(join(configRoot, "WORKOS", "VERSION")), lifeos: quickLifeosSignal(configRoot) },
+    existingInstall: { workos: existsSync(join(configRoot, "WORKOS", "VERSION")) },
     isDevTree: detectDevTree(configRoot),
     settingsExists: existsSync(settingsPath),
     claudeMdExists: existsSync(claudeMdPath),
@@ -220,20 +218,6 @@ export function detectEnv(): EnvDetection {
     sandbox: resolve(configRoot) !== resolve(join(home, ".claude")),
     timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
   };
-}
-
-/**
- * Cheap LifeOS presence signal (no hashing): a LIFEOS/ tree, the LifeOS skill, or a
- * settings.json command that runs something under LIFEOS/. DetectEnv/ScanConflicts replace
- * it with the full Inventory answer; this keeps detectEnv() fast for every other caller.
- */
-export function quickLifeosSignal(configRoot: string): boolean {
-  if (existsSync(join(configRoot, "LIFEOS")) || existsSync(join(configRoot, "skills", "LifeOS"))) return true;
-  try {
-    return /\/LIFEOS\//.test(readFileSync(join(configRoot, "settings.json"), "utf-8"));
-  } catch {
-    return false;
-  }
 }
 
 /**
@@ -335,16 +319,16 @@ export interface ExistingUserContent {
  * Read-only scan of a user config tree for already-present content, so setup
  * can branch on "populated tree" vs "fresh scaffold" without overwriting.
  */
-export function detectExistingUserContent(paiUserDir: string): ExistingUserContent {
+export function detectExistingUserContent(workosUserDir: string): ExistingUserContent {
   // The work TELOS is the single-file schema (TELOS/TELOS.md); the legacy split
   // layout (TELOS/MISSION.md, TELOS/GOALS.md) is no longer shipped or read.
-  const telosPresent = fileExists(paiUserDir, "TELOS/TELOS.md");
+  const telosPresent = fileExists(workosUserDir, "TELOS/TELOS.md");
   const identityPresent =
-    fileExists(paiUserDir, "PRINCIPAL/PRINCIPAL_IDENTITY.md") ||
-    fileExists(paiUserDir, "PRINCIPAL_IDENTITY.md") ||
-    fileExists(paiUserDir, "DIGITAL_ASSISTANT/DA_IDENTITY.md");
-  const contactsPresent = fileExists(paiUserDir, "CONTACTS.md");
-  const projectsPresent = fileExists(paiUserDir, "PROJECTS.md");
+    fileExists(workosUserDir, "PRINCIPAL/PRINCIPAL_IDENTITY.md") ||
+    fileExists(workosUserDir, "PRINCIPAL_IDENTITY.md") ||
+    fileExists(workosUserDir, "DIGITAL_ASSISTANT/DA_IDENTITY.md");
+  const contactsPresent = fileExists(workosUserDir, "CONTACTS.md");
+  const projectsPresent = fileExists(workosUserDir, "PROJECTS.md");
   return {
     telosPresent,
     identityPresent,
@@ -775,7 +759,7 @@ type MatcherGroup = { matcher?: string; hooks?: HookEntry[]; [k: string]: unknow
 type HooksMap = Record<string, MatcherGroup[]>;
 
 /**
- * Normalize a hook command for dedup: collapse the harness/PAI path-var forms to
+ * Normalize a hook command for dedup: collapse the harness/WorkOS path-var forms to
  * a single canonical token and squeeze whitespace, so the same hook expressed as
  * `${WORKOS_DIR}/x`, `$WORKOS_DIR/x`, or `~/.claude/x` dedupes to one.
  */

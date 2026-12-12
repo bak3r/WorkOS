@@ -1,7 +1,7 @@
 ---
 last_updated: 2026-07-11T00:00:00.000Z
 last_updated_by: da
-convention: pai-freshness-v1
+convention: workos-freshness-v1
 last_reviewed: 2026-05-08T01:30:00.000Z
 last_reviewed_by: <principal>
 version: 1.1.13
@@ -11,7 +11,7 @@ version: 1.1.13
 
 > Testing is how the Work OS knows what it knows (`WORKOS/DOCUMENTATION/WorkOs/WorkOsThesis.md`): the hill-climb only counts when each step is verified, and `bun test` is the canonical probe behind every ISC claim. An unverified gap-closure is a guess wearing a checkmark.
 
-> **TL;DR.** Tests for WorkOS run on `bun test`. The shared harness is specified at `test/harness.ts` under the config root (not included in this install — see Status) and exports zero-external-dep helpers (`paiTestEnv`, `tempDir`, `claudeFixture`, platform predicates, custom matchers). Tests live in a parallel `~/.claude/test/` tree that mirrors the source API surface — *not* co-located. Coverage is corpus-based: every documented hook, skill workflow, and tool surface gets at least one test file. No retries, no hardcoded ports, no time-based waits, no per-test timeouts. The ISA's `## Test Strategy` `tool: bun test path/to/foo.test.ts` is the canonical bridge from criterion to probe.
+> **TL;DR.** Tests for WorkOS run on `bun test`. The shared harness is specified at `test/harness.ts` under the config root (not included in this install — see Status) and exports zero-external-dep helpers (`workosTestEnv`, `tempDir`, `claudeFixture`, platform predicates, custom matchers). Tests live in a parallel `~/.claude/test/` tree that mirrors the source API surface — *not* co-located. Coverage is corpus-based: every documented hook, skill workflow, and tool surface gets at least one test file. No retries, no hardcoded ports, no time-based waits, no per-test timeouts. The ISA's `## Test Strategy` `tool: bun test path/to/foo.test.ts` is the canonical bridge from criterion to probe.
 
 > **Status:** the harness and `test/` tree described here are not included in this install. Treat this doctrine as the specification the system is converging on: `bun test` remains the canonical probe wherever a test exists, and the harness here is the Phase 1 skeleton (243 lines, 18 exports), not the full Bun-scale harness the table below describes as its inspiration.
 
@@ -34,8 +34,8 @@ The ISA already declares the test surface (Algorithm v6.3.0 doctrine: *"the ISA 
 | **Single shared harness, zero external deps** | `test/harness.ts` (1985 lines, 98 exports, header comment forbids external deps) | `test/harness.ts` under the config root (not shipped) |
 | **Parallel `test/` tree mirroring API surface, not co-location** | `src/bun.js/api/spawn.zig` → `test/js/bun/spawn/*.test.ts` | `hooks/<Hook>.hook.ts` → `test/hooks/<Hook>.hook.test.ts` |
 | **Subprocess testing for CLI behavior** | 591 of 1526 test files spawn `bun` | `Inference.ts`, hook handlers tested via `Bun.spawn` (the former `TheRouter.hook.ts` suite was removed with the hook, 2026-07-11) |
-| **`tempDir` with `DisposableString`** | `test/harness.ts:263-294` | `paiTempDir(prefix, fileMap)` returns `using`-disposable |
-| **Scrubbed env constant** | `bunEnv` in `test/harness.ts:50-104` | `paiTestEnv` scrubs API keys, OAuth tokens, real `HOME` |
+| **`tempDir` with `DisposableString`** | `test/harness.ts:263-294` | `workosTempDir(prefix, fileMap)` returns `using`-disposable |
+| **Scrubbed env constant** | `bunEnv` in `test/harness.ts:50-104` | `workosTestEnv` scrubs API keys, OAuth tokens, real `HOME` |
 | **`await using proc` + 3-way `Promise.all`** | `test/cli/heap-prof.test.ts` | Standard subprocess capture pattern |
 | **Inline snapshots with normalization** | `test/js/web/console/console-log.test.ts:75-150` | Strip absolute paths, ISO timestamps, ANSI codes before snapshot |
 | **Platform predicates** | `isMacOS`, `isLinux`, `isCI`, `isFlaky`, `isMusl`, etc. | `isCI`, `isMacOS`, `isFlaky`, `isWorkosDev` |
@@ -85,21 +85,21 @@ Snapshot files at `test/<surface>/__snapshots__/<name>.test.ts.snap`.
 
 `bun test test/hooks/Foo.hook.test.ts` works in isolation. No file depends on another file's globals or setup. If shared setup is needed, it goes in `test/preload.ts` and is loaded via bunfig.
 
-### 4. Every test uses `paiTestEnv`, never `process.env`.
+### 4. Every test uses `workosTestEnv`, never `process.env`.
 
 ```ts
-import { paiTestEnv, paiBunExe } from "../harness";
+import { workosTestEnv, workosBunExe } from "../harness";
 
 await using proc = Bun.spawn({
-  cmd: [paiBunExe(), "WORKOS/TOOLS/Inference.ts", "--level", "low"],
-  env: paiTestEnv,  // never process.env
+  cmd: [workosBunExe(), "WORKOS/TOOLS/Inference.ts", "--level", "low"],
+  env: workosTestEnv,  // never process.env
   stdin: "pipe",
   stdout: "pipe",
   stderr: "pipe",
 });
 ```
 
-`paiTestEnv` scrubs `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, `CLAUDE_CODE_OAUTH_TOKEN`, `AWS_SECRET_ACCESS_KEY`, `GITLAB_TOKEN`, `STRIPE_SECRET_KEY`, every `BUN_DEBUG_*`, every `BUILDKITE_*`, forces `TZ=Etc/UTC`, `CI=1`, `NO_COLOR=1`, points `HOME` at a fixture dir.
+`workosTestEnv` scrubs `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, `CLAUDE_CODE_OAUTH_TOKEN`, `AWS_SECRET_ACCESS_KEY`, `GITLAB_TOKEN`, `STRIPE_SECRET_KEY`, every `BUN_DEBUG_*`, every `BUILDKITE_*`, forces `TZ=Etc/UTC`, `CI=1`, `NO_COLOR=1`, points `HOME` at a fixture dir.
 
 ### 5. Subprocess capture uses the 3-way `Promise.all` pattern.
 
@@ -115,9 +115,9 @@ Anything else risks deadlock when one pipe fills.
 
 ### 6. Disposable scopes for everything mutable.
 
-- `using dir = paiTempDir("test-name", { "fixture.txt": "..." });` — auto-cleanup
-- `using restore = paiHomeScope("/tmp/fake-home");` — restore env on dispose
-- `using restore = paiCwdScope("/tmp/elsewhere");` — restore cwd on dispose
+- `using dir = workosTempDir("test-name", { "fixture.txt": "..." });` — auto-cleanup
+- `using restore = workosHomeScope("/tmp/fake-home");` — restore env on dispose
+- `using restore = workosCwdScope("/tmp/elsewhere");` — restore cwd on dispose
 - `await using proc = Bun.spawn(...);` — auto-kill child on dispose
 
 Never a manual `try/finally` for resource cleanup. Use the language's `using`.
@@ -153,8 +153,8 @@ mock.module("bun", () => ({
 ```ts
 // Option B — point Inference.ts at a fixture-replay subprocess
 const proc = Bun.spawn({
-  cmd: [paiBunExe(), "test/fixtures/fake-claude.ts"],
-  env: paiTestEnv,
+  cmd: [workosBunExe(), "test/fixtures/fake-claude.ts"],
+  env: workosTestEnv,
 });
 ```
 
@@ -237,7 +237,7 @@ test("Anti: no API-key-shaped env var leaks into spawned subprocess", () => {
     fc.property(
       fc.dictionary(fc.stringMatching(/^[A-Z_]{4,32}$/), fc.string()),
       (envOverrides) => {
-        const spawned = spawnWithEnv({ ...paiTestEnv, ...envOverrides });
+        const spawned = spawnWithEnv({ ...workosTestEnv, ...envOverrides });
         const apiKeyVars = Object.keys(spawned.env).filter((k) =>
           /API_KEY|AUTH_TOKEN|OAUTH/i.test(k),
         );
@@ -331,7 +331,7 @@ If a test needs to render a webpage and inspect the DOM → Interceptor. Otherwi
 1. **Phase 1 (this work).** Doctrine doc, `bunfig.toml`, `test/harness.ts` skeleton, one reference test (`test/tools/Inference.test.ts`) proving the path. → THIS DELIVERABLE.
 2. **Phase 2.** Cover the load-bearing critical paths: `Inference.ts`, `ISASync.hook.ts`, `RemoveTrailingNewline.hook.ts`, every release-gate handler, the ISA Append workflow's C/R/L parser. Per-path coverage threshold at 80% line. (`TheRouter.hook.ts` was on this list until it was retired 2026-07-11.)
 3. **Phase 3.** Cover every active skill workflow (Scaffold, Append, Reconcile, Seed, CheckCompleteness for ISA; equivalent core paths for other skills).
-4. **Phase 4.** Add the validation-pass layers: a `pai-doctrine.test.ts` that asserts `CLAUDE.md` and `CONSTITUTION.md` cross-references resolve; a `pai-secrets.test.ts` that asserts no API keys leak into any staged artifact.
+4. **Phase 4.** Add the validation-pass layers: a `workos-doctrine.test.ts` that asserts `CLAUDE.md` and `CONSTITUTION.md` cross-references resolve; a `workos-secrets.test.ts` that asserts no API keys leak into any staged artifact.
 5. **Phase 5.** Wire `bun test` into the VERIFY-phase tool-table rule of the next Algorithm minor version.
 
 Phases 2–5 are tracked separately as PROJECTS.md entries; they're not part of this ISA's deliverable.

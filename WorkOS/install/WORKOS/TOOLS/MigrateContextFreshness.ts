@@ -7,7 +7,7 @@ for (const __k of ["WORKOS_DIR", "WORKOS_CONFIG_DIR", "PROJECTS_DIR"]) {
 }
 
 /**
- * MigrateContextFreshness — adds pai-freshness-v1 frontmatter to constitutional
+ * MigrateContextFreshness — adds workos-freshness-v1 frontmatter to constitutional
  * context files without altering substantive body content.
  *
  * Usage:
@@ -94,7 +94,7 @@ function insertFreshnessIntoExistingBlock(content: string): { content: string; a
   const injected =
     `last_updated: ${SEED_ISO}\n` +
     `last_updated_by: migration\n` +
-    `convention: pai-freshness-v1\n`;
+    `convention: workos-freshness-v1\n`;
   return {
     content: "---\n" + injected + block + "\n---\n" + content.slice(end + 5),
     action: "upgraded-block",
@@ -106,7 +106,7 @@ function newFrontmatterBlock(entry: ContextFile): string {
     "---",
     `last_updated: ${SEED_ISO}`,
     "last_updated_by: migration",
-    "convention: pai-freshness-v1",
+    "convention: workos-freshness-v1",
   ];
 
   if (entry.is_auto_generated && entry.derived_from) {

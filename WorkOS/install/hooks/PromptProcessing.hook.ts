@@ -43,7 +43,7 @@ import { inference } from '../WORKOS/TOOLS/Inference';
 import { getIdentity, getPrincipal } from './lib/identity';
 import { isValidWorkingTitle, getWorkingFallback, trimToValidTitle } from './lib/output-validators';
 import { getSessionOneWord, readTabState, setAscentTab } from './lib/tab-setter';
-import { paiPath, getClaudeDir, getWorkosDir } from './lib/paths';
+import { workosPath, getClaudeDir, getWorkosDir } from './lib/paths';
 import { updateSessionNameInWorkJson, upsertSession } from './lib/isa-utils';
 
 // Normalize env path vars that Claude Code injects without shell expansion (WorkOS#1404)
@@ -70,7 +70,7 @@ interface InferenceResult {
 
 function appendPromptProcessingTelemetry(entry: Record<string, unknown>): void {
   try {
-    const logPath = paiPath('MEMORY', 'OBSERVABILITY', 'prompt-processing.jsonl');
+    const logPath = workosPath('MEMORY', 'OBSERVABILITY', 'prompt-processing.jsonl');
     const serialized = JSON.stringify(entry);
     if (serialized.includes('\n')) return;
     appendFileSync(logPath, `${serialized}\n`, 'utf-8');
@@ -80,7 +80,7 @@ function appendPromptProcessingTelemetry(entry: Record<string, unknown>): void {
 // ── Constants ──
 
 const BASE_DIR = getWorkosDir();
-const SESSION_NAMES_PATH = paiPath('MEMORY', 'STATE', 'session-names.json');
+const SESSION_NAMES_PATH = workosPath('MEMORY', 'STATE', 'session-names.json');
 const LOCK_PATH = SESSION_NAMES_PATH + '.lock';
 const MIN_PROMPT_LENGTH = 3;
 const LOCK_TIMEOUT = 3000;
@@ -659,7 +659,7 @@ function storeName(sessionId: string, label: string, source: string): void {
     if (locked) releaseLock();
   }
   const cacheContent = `cached_session_id='${sessionId}'\ncached_session_label='${finalLabel}'\n`;
-  writeFileSync(paiPath('MEMORY', 'STATE', 'session-name-cache.sh'), cacheContent, 'utf-8');
+  writeFileSync(workosPath('MEMORY', 'STATE', 'session-name-cache.sh'), cacheContent, 'utf-8');
   updateSessionNameInWorkJson(sessionId, finalLabel);
   syncNameToJsonl(sessionId, finalLabel);
   console.error(`[PromptProcessing] Named session: "${finalLabel}" (${source})`);
@@ -668,7 +668,7 @@ function storeName(sessionId: string, label: string, source: string): void {
 /** Find Claude Code's session JSONL path for a given session ID. */
 function findSessionJsonl(sessionId: string): string | null {
   try {
-    for (const dir of [paiPath('projects'), paiPath('Projects')]) {
+    for (const dir of [workosPath('projects'), workosPath('Projects')]) {
       if (!existsSync(dir)) continue;
       const r = Bun.spawnSync(['find', dir, '-maxdepth', '2', '-name', `${sessionId}.jsonl`],
         { stdout: 'pipe', stderr: 'pipe', timeout: 2000 });

@@ -3,19 +3,13 @@
  * installer knows what it may replace, what it must keep, and where it would collide.
  *
  * Classes (per file, then aggregated per unit — a skill dir, an agent/command/hook file,
- * a LIFEOS/ child, or any other top-level entry):
+ * or any other top-level entry):
  *   claude-owned   Claude Code / sandbox state (.claude.json, projects/, plugins/, …). Never
  *                  walked, never touched by any tool.
- *   lifeos-copy    byte-identical to a known LifeOS release file (Tools/data/lifeos-*.sha256),
- *                  including a copy whose only differences are LifeOS's own identity
- *                  placeholders being filled in ({{PRINCIPAL_NAME}} → a name).
- *   lifeos-edited  a path LifeOS ships whose bytes differ — the developer changed it. A skill
- *                  dir that mixes copies with edited/own/missing files is edited as a whole.
- *   lifeos-data    LIFEOS/MEMORY/**, LIFEOS/USER/** (the LifeOS data home lives outside).
  *   workos         already WorkOS: matches the payload, or the install manifest says
  *                  WorkOS added it.
  *   user           everything else — the developer's own.
- *   collision      a user / lifeos-edited unit at a path WorkOS wants to write.
+ *   collision      a user unit at a path WorkOS wants to write.
  * `.workos-backup/` is excluded from every walk.
  */
 
@@ -24,11 +18,10 @@ import { existsSync, lstatSync, readdirSync, readFileSync, readlinkSync } from "
 import { homedir } from "node:os";
 import { join, relative, resolve, sep } from "node:path";
 import { BACKUP_DIRNAME, addedPaths, readManifest } from "./ledger";
-import { findBlock, lifeosRefs } from "./claude-md";
+import { findBlock } from "./claude-md";
 import { planSettingsMerge, securityKeysIn } from "./settings-merge";
 
-export type InvClass =
-  | "claude-owned" | "lifeos-copy" | "lifeos-edited" | "lifeos-data" | "workos" | "user" | "collision";
+export type InvClass = "claude-owned" | "workos" | "user" | "collision";
 
 /** Claude Code / sandbox owned top-level names. Never walked, never written. */
 const CLAUDE_OWNED = new Set([
@@ -47,37 +40,27 @@ export function isClaudeOwned(topName: string): boolean {
 const JUNK = new Set([".DS_Store", "Thumbs.db", "desktop.ini"]);
 const isGenerated = (relInUnit: string) =>
   relInUnit.split("/").some((s) => s === "node_modules") || /(^|\/)bun\.lockb?$/.test(relInUnit);
-const isTestFile = (name: string) => /\.(test|spec)\.[cm]?[jt]sx?$/.test(name);
 
 function sha(b: Uint8Array): string {
   return createHash("sha256").update(b).digest("hex");
 }
 
-// ── LifeOS manifest ───────────────────────────────────────────────────
+// ── WorkOS release manifests ──────────────────────────────────────────
 
 interface Seg { len: number; hash: string; prefix: Buffer }
 interface Tpl { toks: string[]; segs: Seg[] }
-export interface LifeosManifest { versions: string[]; byPath: Map<string, Set<string>>; templates: Map<string, Tpl[]> }
+export interface ReleaseManifest { versions: string[]; byPath: Map<string, Set<string>>; templates: Map<string, Tpl[]> }
 
-const manifestCache = new Map<string, LifeosManifest>();
-
-/** All `lifeos-*.sha256` manifests in Tools/data (WORKOS_LIFEOS_MANIFESTS overrides, for tests). */
-export function loadLifeosManifests(dir = process.env.WORKOS_LIFEOS_MANIFESTS || join(import.meta.dir, "..", "data")): LifeosManifest {
-  return loadManifests(dir, "lifeos");
-}
+const manifestCache = new Map<string, ReleaseManifest>();
 
 /** All `workos-*.sha256` manifests: the files each past WorkOS release shipped (WORKOS_RELEASE_MANIFESTS overrides, for tests). */
-export function loadWorkosManifests(dir = process.env.WORKOS_RELEASE_MANIFESTS || join(import.meta.dir, "..", "data")): LifeosManifest {
-  return loadManifests(dir, "workos");
-}
-
-function loadManifests(dir: string, product: "lifeos" | "workos"): LifeosManifest {
-  const key = `${product}:${dir}`;
+export function loadWorkosManifests(dir = process.env.WORKOS_RELEASE_MANIFESTS || join(import.meta.dir, "..", "data")): ReleaseManifest {
+  const key = dir;
   const hit = manifestCache.get(key);
   if (hit) return hit;
-  const m: LifeosManifest = { versions: [], byPath: new Map(), templates: new Map() };
+  const m: ReleaseManifest = { versions: [], byPath: new Map(), templates: new Map() };
   if (existsSync(dir)) {
-    for (const f of readdirSync(dir).filter((n) => n.startsWith(`${product}-`) && n.endsWith(".sha256")).sort()) {
+    for (const f of readdirSync(dir).filter((n) => n.startsWith("workos-") && n.endsWith(".sha256")).sort()) {
       for (const line of readFileSync(join(dir, f), "utf8").split("\n")) {
         if (!line || line.startsWith("#")) {
           const v = line.match(/^# version (\S+)/);
@@ -105,13 +88,6 @@ function loadManifests(dir: string, product: "lifeos" | "workos"): LifeosManifes
   }
   manifestCache.set(key, m);
   return m;
-}
-
-/** Root-relative path → the LifeOS payload paths it could be a copy of. */
-export function lifeosPayloadPaths(rel: string): string[] {
-  if (rel.startsWith("skills/LifeOS/install/")) return [rel.slice("skills/LifeOS/".length)];
-  if (rel.startsWith("skills/LifeOS/")) return [`LifeOS/${rel.slice("skills/LifeOS/".length)}`, `install/${rel}`];
-  return [`install/${rel}`];
 }
 
 /**
@@ -151,19 +127,6 @@ export function matchTemplate(buf: Buffer, tpl: Tpl, found?: Map<string, string>
     return false;
   };
   return dfs(0, segs[0].len);
-}
-
-export function lifeosMatch(rel: string, buf: Buffer, m = loadLifeosManifests()): { known: boolean; equal: boolean } {
-  const h = sha(buf);
-  let known = false;
-  for (const p of lifeosPayloadPaths(rel)) {
-    const set = m.byPath.get(p);
-    if (!set) continue;
-    known = true;
-    if (set.has(h)) return { known, equal: true };
-    for (const t of m.templates.get(p) ?? []) if (matchTemplate(buf, t)) return { known, equal: true };
-  }
-  return { known, equal: false };
 }
 
 // ── WorkOS releases ───────────────────────────────────────────────────
@@ -254,7 +217,7 @@ export interface Unit {
   path: string;
   kind: "dir" | "file" | "symlink";
   cls: InvClass;
-  /** For a collision: what the unit is underneath (user or lifeos-edited). */
+  /** For a collision: what the unit is underneath (user). */
   base?: InvClass;
   files: number;
   counts: Partial<Record<InvClass, number>>;
@@ -266,8 +229,6 @@ export interface Unit {
 export interface Inventory {
   root: string;
   skillRoot: string;
-  manifestVersions: string[];
-  lifeos: { present: boolean; version: string | null; copies: number; edited: number; data: number };
   workos: { present: boolean; version: string | null };
   units: Unit[];
   files: FileClass[];
@@ -275,27 +236,24 @@ export interface Inventory {
   claudeMd: ClaudeMdSummary;
 }
 
-export interface Registration { event: string; matcher: string; command: string; owner: "lifeos" | "workos" | "user"; refs: string[] }
+export interface Registration { event: string; matcher: string; command: string; owner: "workos" | "user"; refs: string[] }
 
 export interface SettingsSummary {
   exists: boolean;
   parseError?: string;
   registrations: Registration[];
-  lifeosRegistrations: number;
-  statusLine: { present: boolean; owner: "workos" | "lifeos" | "user" | "none"; command?: string };
+  statusLine: { present: boolean; owner: "workos" | "user" | "none"; command?: string };
   permissionsPresent: boolean;
-  lifeosEnv: Array<{ key: string; isDefault: boolean }>;
   wouldAdd: { keys: string[]; env: string[]; permissions: { allow: number; deny: number; ask: number; other: string[] }; security: string[]; untouched: string[] } | null;
 }
 
-export interface ClaudeMdSummary { exists: boolean; hasWorkosBlock: boolean; workosOwned: boolean; lifeosRefs: Array<{ line: number; path: string }> }
+export interface ClaudeMdSummary { exists: boolean; hasWorkosBlock: boolean; workosOwned: boolean }
 
 export class Classifier {
   readonly root: string;
   readonly skillRoot: string;
   private added: string[];
   private cache = new Map<string, FileClass>();
-  private m = loadLifeosManifests();
 
   constructor(root: string, skillRoot: string) {
     this.root = resolve(root);
@@ -318,7 +276,6 @@ export class Classifier {
   }
 
   private compute(rel: string): FileClass {
-    if (/^LIFEOS\/(MEMORY|USER)(\/|$)/.test(rel)) return { path: rel, cls: "lifeos-data", reason: "LifeOS data tree" };
     if (rel.startsWith("WORKOS/")) return { path: rel, cls: "workos", reason: "WorkOS runtime tree" };
     const abs = join(this.root, rel);
     const st = lstatSync(abs, { throwIfNoEntry: false });
@@ -326,11 +283,7 @@ export class Classifier {
     if (this.isRecorded(rel)) return { path: rel, cls: "workos", reason: "added by WorkOS (install manifest)" };
     const buf = readFileSync(abs);
     const wp = workosPayloadFile(rel, this.skillRoot);
-    const wEq = !!wp && workosContentMatches(wp, buf);
-    const l = lifeosMatch(rel, buf, this.m);
-    if (wEq && !l.equal) return { path: rel, cls: "workos", reason: "matches the WorkOS payload" };
-    if (l.equal) return { path: rel, cls: "lifeos-copy", reason: "matches the LifeOS release" };
-    if (l.known) return { path: rel, cls: "lifeos-edited", reason: "LifeOS path, bytes differ" };
+    if (wp && workosContentMatches(wp, buf)) return { path: rel, cls: "workos", reason: "matches the WorkOS payload" };
     return { path: rel, cls: "user", reason: "not a known release file" };
   }
 
@@ -355,20 +308,7 @@ function walkInto(c: Classifier, rel: string, out: string[]): void {
   else out.push(rel);
 }
 
-/** All LifeOS payload files expected under a skill dir (for the "complete copy" test). */
-function lifeosSkillFiles(m: LifeosManifest, skill: string): string[] {
-  const out: string[] = [];
-  for (const p of m.byPath.keys()) {
-    if (isTestFile(p.slice(p.lastIndexOf("/") + 1)) || p.includes("/MEMORY/")) continue;
-    if (skill === "LifeOS") {
-      if (p.startsWith("LifeOS/")) out.push(`skills/LifeOS/${p.slice(7)}`);
-      else if (p.startsWith("install/") && !p.startsWith("install/skills/LifeOS/")) out.push(`skills/LifeOS/${p}`);
-    } else if (p.startsWith(`install/skills/${skill}/`)) out.push(p.slice("install/".length));
-  }
-  return out;
-}
-
-function aggregate(c: Classifier, unitRel: string, files: string[], m: LifeosManifest, isDir: boolean): { cls: InvClass; counts: Unit["counts"]; note?: string } {
+function aggregate(c: Classifier, unitRel: string, files: string[]): { cls: InvClass; counts: Unit["counts"]; note?: string } {
   const counts: Unit["counts"] = {};
   const decisive: FileClass[] = [];
   for (const f of files) {
@@ -380,26 +320,6 @@ function aggregate(c: Classifier, unitRel: string, files: string[], m: LifeosMan
   }
   const kinds = new Set(decisive.map((d) => d.cls));
   if (decisive.length === 0) return { cls: "user", counts, note: files.length ? "OS junk / generated only" : "empty" };
-  // A DIR with no LifeOS copy inside is not a LifeOS skill the developer edited — it is
-  // their own that shares a path (a same-named skill with its own SKILL.md). A single file
-  // at a LifeOS path (agents/Max.md) stays lifeos-edited.
-  if (isDir && !kinds.has("lifeos-copy") && kinds.has("lifeos-edited")) {
-    return { cls: "user", counts, note: "your own (shares a LifeOS path, no LifeOS copy inside)" };
-  }
-  if (kinds.size === 1) {
-    const only = [...kinds][0];
-    if (only === "lifeos-copy" && unitRel.startsWith("skills/")) {
-      const skill = unitRel.split("/")[1];
-      const have = new Set(files);
-      const missing = lifeosSkillFiles(m, skill).filter((p) => !have.has(p));
-      if (missing.length) return { cls: "lifeos-edited", counts, note: `trimmed LifeOS copy — ${missing.length} release file(s) removed` };
-    }
-    return { cls: only, counts };
-  }
-  if (kinds.has("lifeos-copy") || kinds.has("lifeos-edited")) {
-    if ([...kinds].every((k) => k === "lifeos-copy" || k === "lifeos-data")) return { cls: "lifeos-copy", counts };
-    return { cls: "lifeos-edited", counts, note: "mixes LifeOS copies with edited or own files" };
-  }
   if (kinds.has("user")) return { cls: "user", counts };
   return { cls: [...kinds][0], counts };
 }
@@ -427,8 +347,8 @@ export function commandRefs(command: string, root: string, home = process.env.HO
 function summarizeSettings(c: Classifier, home: string, skillRoot: string): SettingsSummary {
   const p = join(c.root, "settings.json");
   const s: SettingsSummary = {
-    exists: existsSync(p), registrations: [], lifeosRegistrations: 0,
-    statusLine: { present: false, owner: "none" }, permissionsPresent: false, lifeosEnv: [], wouldAdd: null,
+    exists: existsSync(p), registrations: [],
+    statusLine: { present: false, owner: "none" }, permissionsPresent: false, wouldAdd: null,
   };
   if (!s.exists) return s;
   let j: Record<string, any>;
@@ -440,7 +360,6 @@ function summarizeSettings(c: Classifier, home: string, skillRoot: string): Sett
     const classes = refs.filter((r) => !/^settings(\.[\w-]+)?\.json$/.test(r))
       .map((r) => (existsSync(join(c.root, r)) ? c.file(r).cls : "missing"));
     if (classes.includes("workos")) return { owner: "workos", refs };
-    if (classes.includes("lifeos-copy") && !classes.includes("user") && !classes.includes("lifeos-edited")) return { owner: "lifeos", refs };
     return { owner: "user", refs };
   };
   for (const [event, groups] of Object.entries(j.hooks ?? {})) {
@@ -451,15 +370,10 @@ function summarizeSettings(c: Classifier, home: string, skillRoot: string): Sett
       s.registrations.push({ event, matcher: g.matcher ?? "", command: h.command, owner, refs });
     }
   }
-  s.lifeosRegistrations = s.registrations.filter((r) => r.owner === "lifeos").length;
   if (j.statusLine?.command) {
     s.statusLine = { present: true, command: j.statusLine.command, owner: ownerOf(j.statusLine.command).owner };
   } else if (j.statusLine) s.statusLine = { present: true, owner: "user" };
   s.permissionsPresent = !!j.permissions;
-  for (const [k, v] of Object.entries(j.env ?? {})) {
-    if (!k.startsWith("LIFEOS_")) continue;
-    s.lifeosEnv.push({ key: k, isDefault: isLifeosDefaultEnv(k, String(v), c.root, home) });
-  }
   const tplPath = join(skillRoot, "install", "settings.system.json");
   if (existsSync(tplPath)) {
     const plan = planSettingsMerge(j, JSON.parse(readFileSync(tplPath, "utf8")));
@@ -472,27 +386,16 @@ function summarizeSettings(c: Classifier, home: string, skillRoot: string): Sett
   return s;
 }
 
-/** LifeOS's own default for a LIFEOS_* env key (what its InstallSettings writes). */
-export function isLifeosDefaultEnv(key: string, value: string, root: string, home: string): boolean {
-  const candidates: Record<string, string[]> = {
-    LIFEOS_DIR: ["$HOME/.claude/LIFEOS", join(home, ".claude", "LIFEOS"), join(root, "LIFEOS")],
-    LIFEOS_CONFIG_DIR: ["$HOME/.config/LIFEOS", join(home, ".config", "LIFEOS"), ...(process.env.LIFEOS_CONFIG_DIR ? [process.env.LIFEOS_CONFIG_DIR] : [])],
-  };
-  return (candidates[key] ?? []).includes(value);
-}
-
 function summarizeClaudeMd(c: Classifier): ClaudeMdSummary {
   const p = join(c.root, "CLAUDE.md");
-  if (!existsSync(p)) return { exists: false, hasWorkosBlock: false, workosOwned: false, lifeosRefs: [] };
-  const text = readFileSync(p, "utf8");
-  return { exists: true, hasWorkosBlock: !!findBlock(text), workosOwned: c.isRecorded("CLAUDE.md"), lifeosRefs: lifeosRefs(text) };
+  if (!existsSync(p)) return { exists: false, hasWorkosBlock: false, workosOwned: false };
+  return { exists: true, hasWorkosBlock: !!findBlock(readFileSync(p, "utf8")), workosOwned: c.isRecorded("CLAUDE.md") };
 }
 
 /** Classify the whole config root. Read-only. */
 export function inventory(root: string, skillRoot: string, opts: { home?: string } = {}): Inventory {
   const home = opts.home ?? (process.env.HOME || homedir());
   const c = new Classifier(root, skillRoot);
-  const m = loadLifeosManifests();
   const wantedSkills = payloadSkillDirs(c.skillRoot);
   const units: Unit[] = [];
   const allFiles: string[] = [];
@@ -504,15 +407,14 @@ export function inventory(root: string, skillRoot: string, opts: { home?: string
     const kind = kindOf(rel);
     if (kind === "symlink") {
       const target = (() => { try { return readlinkSync(join(c.root, rel)); } catch { return "?"; } })();
-      const cls: InvClass = rel.startsWith("LIFEOS/") ? "lifeos-data" : "user";
-      units.push({ path: rel, kind, cls, files: 0, counts: {}, workosWants, note: `symlink → ${target}` });
+      units.push({ path: rel, kind, cls: "user", files: 0, counts: {}, workosWants, note: `symlink → ${target}` });
       return;
     }
     const files = c.walk(rel);
     allFiles.push(...files);
-    const agg = aggregate(c, rel, files, m, kind === "dir");
+    const agg = aggregate(c, rel, files);
     const u: Unit = { path: rel, kind, cls: agg.cls, files: files.length, counts: agg.counts, workosWants, note: note ?? agg.note };
-    if (workosWants && (u.cls === "user" || u.cls === "lifeos-edited")) { u.base = u.cls; u.cls = "collision"; }
+    if (workosWants && u.cls === "user") { u.base = u.cls; u.cls = "collision"; }
     units.push(u);
   };
   const exists = (rel: string) => existsSync(join(c.skillRoot, "install", rel));
@@ -544,34 +446,16 @@ export function inventory(root: string, skillRoot: string, opts: { home?: string
       }
       continue;
     }
-    if (kind === "dir" && top === "LIFEOS") {
-      for (const e of readdirSync(join(c.root, top)).sort()) push(`LIFEOS/${e}`, false);
-      continue;
-    }
     if (top === "WORKOS") { push(top, true); continue; }
     push(top, top === "package.json" && exists(top));
   }
 
   const files = [...new Set(allFiles)].map((f) => c.file(f));
-  const lifeosVersionFile = join(c.root, "LIFEOS", "VERSION");
   const workosVersionFile = join(c.root, "WORKOS", "VERSION");
-  const copies = files.filter((f) => f.cls === "lifeos-copy").length;
-  const edited = files.filter((f) => f.cls === "lifeos-edited").length;
-  const data = files.filter((f) => f.cls === "lifeos-data").length;
   const settings = summarizeSettings(c, home, c.skillRoot);
   return {
     root: c.root,
     skillRoot: c.skillRoot,
-    manifestVersions: m.versions,
-    lifeos: {
-      // Present = something Adopt would act on: a replaceable copy, LifeOS data, the LIFEOS/
-      // tree or a LifeOS hook registration. Copies inside a KEPT (edited) skill and edited
-      // files alone do not count — after Adopt, what is left is the developer's.
-      present: units.some((u) => u.cls === "lifeos-copy" || u.cls === "lifeos-data") ||
-        existsSync(join(c.root, "LIFEOS")) || settings.lifeosRegistrations > 0 || settings.statusLine.owner === "lifeos",
-      version: existsSync(lifeosVersionFile) ? readFileSync(lifeosVersionFile, "utf8").trim() : null,
-      copies, edited, data,
-    },
     workos: {
       present: existsSync(workosVersionFile) || readManifest(c.root).length > 0,
       version: existsSync(workosVersionFile) ? readFileSync(workosVersionFile, "utf8").trim() : null,

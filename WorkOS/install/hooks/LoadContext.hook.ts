@@ -121,7 +121,7 @@ function loadSettings(): Settings {
  * Load relationship context for session startup.
  * Returns a lightweight summary of key opinions and recent notes.
  */
-function loadRelationshipContext(paiDir: string): string | null {
+function loadRelationshipContext(workosDir: string): string | null {
   const parts: string[] = [];
 
   // Load recent relationship notes (today and yesterday)
@@ -135,7 +135,7 @@ function loadRelationshipContext(paiDir: string): string | null {
   const recentNotes: string[] = [];
   for (const date of [today, yesterday]) {
     const notePath = join(
-      paiDir,
+      workosDir,
       'MEMORY/RELATIONSHIP',
       formatMonth(date),
       `${formatDate(date)}.md`
@@ -196,8 +196,8 @@ interface WorkSession {
  * candidates ARE the same directory on installs where WORKOS_DIR sits under
  * ~/.claude, and scanning it twice would double every row.
  */
-function getWorkRoots(paiDir: string): string[] {
-  const candidates = [join(paiDir, 'MEMORY', 'WORK'), join(getClaudeDir(), 'MEMORY', 'WORK')];
+function getWorkRoots(workosDir: string): string[] {
+  const candidates = [join(workosDir, 'MEMORY', 'WORK'), join(getClaudeDir(), 'MEMORY', 'WORK')];
   const seen = new Set<string>();
   const roots: string[] = [];
   for (const dir of candidates) {
@@ -216,12 +216,12 @@ function getWorkRoots(paiDir: string): string[] {
 /**
  * Scan recent WORK/ directories (last 48h) for active sessions.
  */
-function getRecentWorkSessions(paiDir: string): WorkSession[] {
-  const workRoots = getWorkRoots(paiDir);
+function getRecentWorkSessions(workosDir: string): WorkSession[] {
+  const workRoots = getWorkRoots(workosDir);
   if (workRoots.length === 0) return [];
 
   let sessionNames: Record<string, string> = {};
-  const namesPath = join(paiDir, 'MEMORY', 'STATE', 'session-names.json');
+  const namesPath = join(workosDir, 'MEMORY', 'STATE', 'session-names.json');
   try {
     if (existsSync(namesPath)) {
       sessionNames = JSON.parse(readFileSync(namesPath, 'utf-8'));
@@ -358,8 +358,8 @@ function getRecentWorkSessions(paiDir: string): WorkSession[] {
 /**
  * Load persistent project progress files, flagging stale ones (>14 days).
  */
-function getProjectProgress(paiDir: string): WorkSession[] {
-  const progressDir = join(paiDir, 'MEMORY', 'STATE', 'progress');
+function getProjectProgress(workosDir: string): WorkSession[] {
+  const progressDir = join(workosDir, 'MEMORY', 'STATE', 'progress');
   if (!existsSync(progressDir)) return [];
 
   const sessions: WorkSession[] = [];
@@ -411,9 +411,9 @@ function getProjectProgress(paiDir: string): WorkSession[] {
 /**
  * Unified activity dashboard — merges recent WORK sessions + persistent projects.
  */
-async function checkActiveProgress(paiDir: string): Promise<string | null> {
-  const recentSessions = getRecentWorkSessions(paiDir);
-  const projects = getProjectProgress(paiDir);
+async function checkActiveProgress(workosDir: string): Promise<string | null> {
+  const recentSessions = getRecentWorkSessions(workosDir);
+  const projects = getProjectProgress(workosDir);
 
   if (recentSessions.length === 0 && projects.length === 0) {
     return null;
@@ -456,7 +456,7 @@ async function checkActiveProgress(paiDir: string): Promise<string | null> {
 
   // "TOOLS" (canonical on-disk casing) — "/Tools" only resolved on
   // case-insensitive macOS and 404'd on Linux (public issue #1516, @christauff).
-  const toolsDir = paiDir + '/TOOLS';
+  const toolsDir = workosDir + '/TOOLS';
   summary += `\n💡 To resume project: \`bun run ${toolsDir}/SessionProgress.ts resume <project>\`\n`;
   summary += `💡 To complete project: \`bun run ${toolsDir}/SessionProgress.ts complete <project>\`\n`;
 
@@ -479,7 +479,7 @@ async function main() {
       process.exit(0);
     }
 
-    const paiDir = getWorkosDir();
+    const workosDir = getWorkosDir();
 
     // Tab reset is handled by KittyEnvPersist.hook.ts (runs before this hook)
 
@@ -509,7 +509,7 @@ async function main() {
     // Load relationship context (lightweight summary)
     let relationshipContext: string | null = null;
     if (isDynamicEnabled(settings, 'relationshipContext')) {
-      relationshipContext = loadRelationshipContext(paiDir);
+      relationshipContext = loadRelationshipContext(workosDir);
       if (relationshipContext) {
         console.error(`💕 Loaded relationship context (${relationshipContext.length} chars)`);
       }
@@ -524,7 +524,7 @@ async function main() {
       // behavioral guidance. Dropped the self-rating wall (Performance Signals,
       // Complaint Clusters, Recent Learning Signals, Recent Failure Patterns): it was
       // negative session-start priming and the biggest single one-time context block.
-      const wisdomFrames = loadWisdomFrames(paiDir);
+      const wisdomFrames = loadWisdomFrames(workosDir);
 
       learningContext = wisdomFrames
         ? '\n## Learning Context (auto-loaded)\n\n' + wisdomFrames
@@ -580,7 +580,7 @@ Dynamic context loaded. Constitutional rules are in the system prompt (WORKOS/CO
 
     // Active work summary
     if (isDynamicEnabled(settings, 'activeWorkSummary')) {
-      const activeProgress = await checkActiveProgress(paiDir);
+      const activeProgress = await checkActiveProgress(workosDir);
       if (activeProgress) {
         console.log(activeProgress);
         console.error(`📋 Active work summary loaded (${activeProgress.length} chars)`);

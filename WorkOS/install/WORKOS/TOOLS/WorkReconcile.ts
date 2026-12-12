@@ -35,9 +35,9 @@ import {
   writeRegistry,
   applyAscent,
 } from '../../hooks/lib/isa-utils';
-import { paiPath } from './Paths';
+import { workosPath } from './Paths';
 
-const STATE_PATH = paiPath('MEMORY', 'STATE', 'work-reconcile.json');
+const STATE_PATH = workosPath('MEMORY', 'STATE', 'work-reconcile.json');
 const DEBOUNCE_MS = 60_000;
 
 interface ReconcileState {
@@ -70,13 +70,13 @@ function main() {
   }
 
   const registry = readRegistry();
-  const paiDir = paiPath();
+  const workosDir = workosPath();
   let drifted = 0;
   const fixes: string[] = [];
 
   for (const [slug, session] of Object.entries(registry.sessions) as [string, any][]) {
     if (!session || typeof session.isa !== 'string' || !session.isa) continue;
-    const isaPath = join(paiDir, session.isa);
+    const isaPath = join(workosDir, session.isa);
 
     let mtimeMs: number;
     try {

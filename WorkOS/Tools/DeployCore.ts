@@ -13,9 +13,9 @@
  * `--apply` copies 0. Every new path is recorded in the install ledger
  * (WORKOS/install-manifest.jsonl) so Rollback.ts can remove exactly it.
  *
- * Over an existing root (run Inventory + Adopt first when LifeOS is present):
- *   - a skill dir that already exists and is NOT WorkOS's (the developer's own, or an
- *     edited LifeOS skill) is never written into — no merging; reported `keptYours`.
+ * Over an existing root (run Inventory first):
+ *   - a skill dir that already exists and is NOT WorkOS's (the developer's own) is never
+ *     written into — no merging; reported `keptYours`.
  *   - an existing root package.json that is not WorkOS's is kept, and an existing
  *     node_modules/ is never touched: `bun install` runs only when the root has no
  *     node_modules yet (a vendored one that already satisfies the deps is fine). Dry-run by default (`--apply` to mutate); REFUSES the

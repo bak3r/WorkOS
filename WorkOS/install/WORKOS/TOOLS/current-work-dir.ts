@@ -35,7 +35,7 @@
 
 import { readFileSync, existsSync } from 'fs';
 import { dirname } from 'path';
-import { paiPath } from './Paths';
+import { workosPath } from './Paths';
 
 interface SessionEntry {
   isa?: string;
@@ -108,7 +108,7 @@ function main(): void {
     return;
   }
 
-  const workJsonPath = paiPath('MEMORY', 'STATE', 'work.json');
+  const workJsonPath = workosPath('MEMORY', 'STATE', 'work.json');
   if (!existsSync(workJsonPath)) {
     die(`work.json not found at ${workJsonPath}`);
   }
@@ -126,7 +126,7 @@ function main(): void {
   const [slug, session] = resolveActiveSession(work);
   // isa is guaranteed non-empty by resolveActiveSession's filter
   const isaRelative = session.isa as string;
-  const isaPath = paiPath(isaRelative);
+  const isaPath = workosPath(isaRelative);
   const workDir = dirname(isaPath);
 
   if (args.includes('--json')) {

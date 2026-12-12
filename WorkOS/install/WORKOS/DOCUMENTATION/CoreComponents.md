@@ -3,7 +3,7 @@ last_updated: 2026-08-13
 last_updated_by: da
 last_reviewed: 2026-07-05
 last_reviewed_by: da
-convention: pai-freshness-v1
+convention: workos-freshness-v1
 version: 2.0.0
 ---
 

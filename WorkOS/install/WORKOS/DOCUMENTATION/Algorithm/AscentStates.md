@@ -1,7 +1,7 @@
 ---
 version: 1.3.3
 last_updated: 2026-10-28
-convention: pai-freshness-v1
+convention: workos-freshness-v1
 source_of_truth: WORKOS/TOOLS/ascent.ts
 ---
 

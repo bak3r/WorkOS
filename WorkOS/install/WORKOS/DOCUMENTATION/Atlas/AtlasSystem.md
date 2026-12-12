@@ -1,7 +1,7 @@
 ---
 last_updated: 2026-07-22T04:00:00Z
 last_updated_by: da
-convention: pai-freshness-v1
+convention: workos-freshness-v1
 version: 1.1.4
 ---
 
@@ -43,7 +43,7 @@ Modeled on CNCF Cartography's design (sync-and-expire collectors, per-source obs
 |---|---|---|
 | `gitlab` | `glab api --method GET projects?membership=true&simple=true` (paginated, read-only) | repos the user is a member of (archived, last_activity_at) |
 | `projects` | `USER/PROJECTS.md` main table | projects; SERVES → domains, DEPLOYED_FROM → repos |
-| `systemd` | `~/.config/systemd/user/com.{workos,pai}.*.{service,timer}` (unit files parsed directly, no subprocess) | services, this machine; RUNS_ON edges |
+| `systemd` | `~/.config/systemd/user/com.workos.*.{service,timer}` (unit files parsed directly, no subprocess) | services, this machine; RUNS_ON edges |
 | `secrets` | the incident-response credential registry (`GenerateRegistry.ts --json`) + tier shapes (`DetectCriticalKeys.ts --format json`) | credentials (priority/cadence/vendor/dependencies attrs), orphaned credentials; HOLDS edges from this machine and from the config repo when the env file is tracked in it |
 
 v2 candidates: network devices, credentials that live only at a vendor (OAuth grants, dashboard-issued tokens) — currently invisible to every collector.

@@ -500,7 +500,7 @@ function renderRelatedBlock(related: RelatedLink[] | undefined): string {
 
 /**
  * Emit a new note on the kb-v3 Core Envelope (KnowledgeSchema.ts) so autonomic
- * writes stop re-introducing the old pai-memory-v1 dialect the migration cleaned
+ * writes stop re-introducing the old memory-v1 dialect the migration cleaned
  * up. `type` carries the canonical archive type directly (idea, or the knowledge
  * item's entity_type = person|company|research), `title` not `name`,
  * `created`/`updated` not `last_updated`, a deterministic `id`, provenance as

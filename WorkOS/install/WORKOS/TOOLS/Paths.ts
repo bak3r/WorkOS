@@ -123,9 +123,6 @@ export function workosPath(...segments: string[]): string {
   return join(getWorkosDir(), ...segments);
 }
 
-/** Former name of workosPath, kept so existing callers keep working. */
-export const paiPath = workosPath;
-
 const OBSERVABILITY_REL = join('MEMORY', 'OBSERVABILITY');
 
 /**

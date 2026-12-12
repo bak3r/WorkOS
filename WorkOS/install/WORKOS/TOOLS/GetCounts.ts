@@ -55,7 +55,7 @@ for (const k of ["WORKOS_DIR", "WORKOS_CONFIG_DIR", "PROJECTS_DIR"]) {
 const HOME = process.env.HOME ?? process.env.USERPROFILE ?? homedir();
 const CLAUDE_DIR = getClaudeDir();
 // skills/, hooks/, settings.json live under CLAUDE_DIR.
-// MEMORY/, USER/ live under WORKOS_DIR (which is CLAUDE_DIR/PAI).
+// MEMORY/, USER/ live under WORKOS_DIR (which is CLAUDE_DIR/WORKOS).
 const WORKOS_DIR = process.env.WORKOS_DIR || join(CLAUDE_DIR, "WORKOS");
 
 interface Counts {

@@ -31,7 +31,7 @@ import {
   writeFileSync,
 } from 'fs';
 import { dirname, join } from 'path';
-import { paiPath } from './paths';
+import { workosPath } from './paths';
 
 export interface WorkEvent {
   v: 1;
@@ -58,16 +58,16 @@ export interface Snapshot extends Registry {
 }
 
 export function workEventsPath(): string {
-  return paiPath('MEMORY', 'STATE', 'work-events.jsonl');
+  return workosPath('MEMORY', 'STATE', 'work-events.jsonl');
 }
 export function workSnapshotPath(): string {
-  return paiPath('MEMORY', 'STATE', 'work.json');
+  return workosPath('MEMORY', 'STATE', 'work.json');
 }
 function lockPath(logPath: string): string {
   return logPath + '.lock';
 }
 function anomalyPath(): string {
-  return paiPath('MEMORY', 'OBSERVABILITY', 'work-anomalies.jsonl');
+  return workosPath('MEMORY', 'OBSERVABILITY', 'work-anomalies.jsonl');
 }
 
 const LOCK_STALE_MS = 10_000;

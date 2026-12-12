@@ -289,7 +289,7 @@ function deploySettingsKey(component: Component, key: string, ctx: Ctx): Compone
 
 /**
  * Copy a shipped file tree (agents/ or commands/) file by file: a file that already exists
- * is the developer's (or an edited LifeOS copy) and is never written into — kept, reported.
+ * is the developer's and is never written into — kept, reported.
  * `transform` may rewrite a file's text on the way in (Max.md on Bedrock).
  */
 function copyFilesKeepingYours(src: string, dst: string, ctx: Ctx, transform?: (rel: string, text: string) => string): { copied: number; kept: string[]; failures: string[] } {

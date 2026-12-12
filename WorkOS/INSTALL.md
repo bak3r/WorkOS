@@ -26,7 +26,7 @@ Everything below is written for the AI doing the install.
 
 ## For the AI assistant — read this fully before you touch anything
 
-You are installing WorkOS for your human. The install never writes into anything that isn't WorkOS's: files they authored or edited are kept as they are, untouched copies of a previous LifeOS install are replaced only after they have been moved into a backup, and every change is recorded so `Tools/Rollback.ts` can undo the whole install. Work through the phases in order. Before any change that modifies their machine, show exactly what will change and wait for a yes.
+You are installing WorkOS for your human. The install never writes into anything that isn't WorkOS's: files they authored or edited are kept as they are, and every change is recorded so `Tools/Rollback.ts` can undo the whole install. Work through the phases in order. Before any change that modifies their machine, show exactly what will change and wait for a yes.
 
 ### 0. Capability gate — stop here if you fail it
 
@@ -52,25 +52,18 @@ bun Tools/DetectEnv.ts
 
 Read its output. It reports the OS (macOS / Linux / Windows), the harness (Claude Code / Cursor / other), the config root (an explicit `CLAUDE_CONFIG_DIR` always wins), and whether WorkOS is already present. **Every path below comes from this — don't assume `~/.claude` or any single harness.**
 
-### Step 0 of the write path — Inventory and adopt
+### Step 0 of the write path — Inventory
 
-Do this before step 3 and before anything is written. A config root that has been used before (a LifeOS install, the developer's own skills and hooks, a hand-written `CLAUDE.md`) must be classified first, or WorkOS dedupes onto other people's files and LifeOS keeps running.
+Do this before step 3 and before anything is written. A config root that has been used before (the developer's own skills and hooks, a hand-written `CLAUDE.md`) must be classified first, or WorkOS dedupes onto other people's files.
 
 ```
 bun Tools/InstallRun.ts start      # opens one install run: every backup lands in <configRoot>/.workos-backup/<run>/
 bun Tools/Inventory.ts             # READ-ONLY — prints the table below (add --json for the machine form)
 ```
 
-Inventory sorts every path of the config root into: **claude-owned** (Claude Code / sandbox state — never touched), **lifeos-copy** (byte-identical to a LifeOS 7.40.4 release file, or identical except for LifeOS's filled-in names), **lifeos-edited** (a LifeOS path the developer changed; a skill dir that mixes copies with edited or own files counts as edited as a whole), **lifeos-data** (`LIFEOS/MEMORY`, `LIFEOS/USER`), **workos**, **user** (everything else — theirs), and **collision** (theirs or edited, at a path WorkOS ships). It also summarises `settings.json` (LifeOS hook registrations, who owns the statusLine, the keys `InstallSettings` would add, with the security-relevant ones called out) and `CLAUDE.md` (WorkOS block present? `LIFEOS/` path references, with line numbers).
+Inventory sorts every path of the config root into: **claude-owned** (Claude Code / sandbox state — never touched), **workos** (matches the payload, or the install manifest says WorkOS added it), **user** (everything else — theirs), and **collision** (theirs, at a path WorkOS ships). It also summarises `settings.json` (hook registrations, who owns the statusLine, the keys `InstallSettings` would add, with the security-relevant ones called out) and `CLAUDE.md` (WorkOS block present?).
 
-**Show your human the table and ask.** If `DetectEnv` reports `existingInstall.lifeos: true` (or Inventory lists any `lifeos-copy` / `lifeos-data`), run Adopt — dry run first, then with their yes:
-
-```
-bun Tools/Adopt.ts            # dry run: what moves to the backup, which memory is copied, which settings entries go
-bun Tools/Adopt.ts --apply
-```
-
-Adopt moves every untouched LifeOS copy (hook files, whole skill dirs, commands, agents, the root `package.json`) into the backup, copies `LIFEOS/MEMORY/*` (all but the ephemeral `STATE/`) into `WORKOS/MEMORY/` without overwriting, removes the LifeOS hook registrations, a LifeOS statusLine and `LIFEOS_*` env keys still at LifeOS defaults from `settings.json`, and finally moves the whole `LIFEOS/` dir into the backup. It keeps every `lifeos-edited`, `collision` and `user` path and lists them; WorkOS does not install its own version over any of them. `node_modules/` is never touched.
+**Show your human the table and ask.** Every `collision` and `user` path is kept; WorkOS does not install its own version over any of them. `node_modules/` is never touched.
 
 Then continue with the normal steps below.
 
@@ -118,8 +111,8 @@ Both are dry-run without `--apply`, same as the previous step. Creates the USER 
 This is the one place harnesses genuinely differ. Show the exact change and get a yes.
 
 - **Claude Code** — run `bun Tools/InstallHooks.ts --apply` (merges the hook set into `settings.json`, backing it up first) and `bun Tools/ActivateImports.ts --apply` (turns on the identity context imports). **Both need `--apply`** — without it they print a plan and write nothing. This is what lights up the always-on behavior: the WorkOS response format, the memory loop, and per-turn context injection.
-  - `InstallHooks` stops, writing nothing, if a file under `hooks/` has the name of a WorkOS hook but is not WorkOS's (a LifeOS copy Adopt has not moved, an edited LifeOS hook, or their own file). It never registers WorkOS commands onto someone else's file. Run Adopt, or have them rename the file, then re-run.
-  - When `CLAUDE.md` is theirs, `ActivateImports` never replaces it: it inserts `<!-- WORKOS:BEGIN -->…<!-- WORKOS:END -->` at the top (the template's imports and routing table) and keeps their text below it unchanged. Add `--fix-lifeos-paths` to also rewrite their `~/.claude/LIFEOS/…` references to the matching `WORKOS/` paths (only ones that exist in WorkOS; the rest are listed). The dry run prints the unified diff: show it, then `--apply`. Re-runs update the block in place.
+  - `InstallHooks` stops, writing nothing, if a file under `hooks/` has the name of a WorkOS hook but is not WorkOS's (their own file). It never registers WorkOS commands onto someone else's file. Have them rename the file, then re-run.
+  - When `CLAUDE.md` is theirs, `ActivateImports` never replaces it: it inserts `<!-- WORKOS:BEGIN -->…<!-- WORKOS:END -->` at the top (the template's imports and routing table) and keeps their text below it unchanged. The dry run prints the unified diff: show it, then `--apply`. Re-runs update the block in place.
 
 - **Any other harness (Cursor / other)** — WorkOS's always-on behavior is enforced by Claude Code *hooks*, which are a Claude Code mechanism. They don't auto-wire on other harnesses **yet**. So instead:
   1. Write an `AGENTS.md` (or the harness's own context file — e.g. `.cursor/rules`) that points the harness at the WorkOS tree, so it loads the WorkOS context every session.
@@ -202,7 +195,7 @@ bun Tools/Rollback.ts [--run <timestamp>]     # dry run: every remove / restore 
 bun Tools/Rollback.ts [--run <timestamp>] --apply [--remove-user-data] [--keep-backup]
 ```
 
-It replays the run in reverse: removes what WorkOS added, restores what it replaced, modified or moved aside (LifeOS files, `LIFEOS/`, `settings.json`, `CLAUDE.md`, `.gitignore`), and leaves the config root byte-identical to the moment before the run. Claude Code's own paths are never in the manifest, so they are never touched. The USER data home the install created (`~/.config/WORKOS`) is kept by default, because it holds your identity, TELOS and interview answers; `--remove-user-data` removes it too. The rollback removes `skills/WorkOS` itself, so run it from a shell whose working directory is outside the config root.
+It replays the run in reverse: removes what WorkOS added, restores what it replaced, modified or moved aside (`settings.json`, `CLAUDE.md`, `.gitignore`), and leaves the config root byte-identical to the moment before the run. Claude Code's own paths are never in the manifest, so they are never touched. The USER data home the install created (`~/.config/WORKOS`) is kept by default, because it holds your identity, TELOS and interview answers; `--remove-user-data` removes it too. The rollback removes `skills/WorkOS` itself, so run it from a shell whose working directory is outside the config root.
 
 ---
 
@@ -219,7 +212,7 @@ Full-doctrine features additionally depend on the external tools in step 8.5 (a 
 
 ## Rules you must follow
 
-- **Additive for everything that isn't WorkOS's.** Never write into, overwrite or delete a file or dir the developer authored or edited (Inventory `user`, `lifeos-edited`, `collision`) — those are kept and reported. The one replacement is an untouched LifeOS copy (`lifeos-copy`), and only through Adopt, which moves it into the backup first. Every mutation goes through the install ledger (backup + manifest line), so Rollback can undo it. Settings merges only add absent keys and union permission lists; `CLAUDE.md` only ever gains a marked block.
+- **Additive for everything that isn't WorkOS's.** Never write into, overwrite or delete a file or dir the developer authored or edited (Inventory `user`, `collision`) — those are kept and reported. Every mutation goes through the install ledger (backup + manifest line), so Rollback can undo it. Settings merges only add absent keys and union permission lists; `CLAUDE.md` only ever gains a marked block.
 - **Permission before every mutation.** Show the exact change (the tools' dry runs print it); the tools back up `settings.json`, `CLAUDE.md` and anything else they modify into `.workos-backup/<run>/`; wait for a yes. One documented exception: the `install.sh` bootstrap, by invocation, appends capture rules to the config-root `.gitignore` — running the bootstrap is the consent for that one bounded setup mutation. It never edits shell rc files or other systems' aliases. AI-led setup steps after the bootstrap always ask.
 - **Never write a harness's config that it won't read.** Honest degrade beats an inert install.
 - **The launch command loads the constitution — don't skip it.** A plain `claude` session gets CLAUDE.md but not `CONSTITUTION.md`. The `workos` command (step 7), or the harness's system-prompt flag, is what turns the operating contract on. Wire it, or the install is missing its whole constitutional layer.

@@ -1,7 +1,7 @@
 ---
 last_updated: 2026-10-28T00:00:00Z
 last_updated_by: da
-convention: pai-freshness-v1
+convention: workos-freshness-v1
 version: 2.2.0
 status: named-and-documented
 ---
@@ -89,7 +89,7 @@ The autonomic mutation loop sits on top of the existing Memory subsystem invento
 - `<workos-memory-delta>` additionalContext block — `MemoryDeltaSurface.hook.ts` (invoked at UserPromptSubmit by `MemoryTurnStart.hook.ts`) emits it **change-only** as one verbatim `🧠 MEMORY` line, and adds `<workos-memory-health>` when the latest `memory-health.jsonl` row is CRITICAL. (`MemoryReviewTrigger`'s every-UserPromptSubmit `<autonomic-memory>` frozen banner — which carried `turns_since_last_review`, `pending_review`, `last_review_*`, `cadence`, etc. — was retired/merged 2026-07-11; see Superseded.)
 - Render contract in `WORKOS/CONSTITUTION.md` (v3.0.0, one-format): the DA renders the hook-fed `🧠 MEMORY:` line verbatim when a `<workos-memory-delta>` block is present that turn, omits it otherwise — change-only; the model never computes the line. (The seven-state every-turn render table retired with the NATIVE mode template, 2026-07-11.)
 - Source-of-truth wiring: the memory hooks (`MemoryTurnStart`, `MemoryReviewFire`, `MemoryHealthGate`) live in `settings.system.json` so `WORKOS/TOOLS/MergeSettings.ts` regeneration at SessionStart preserves them.
-- **Tag prefix, `pai-` → `workos-` (2026-07-29, public issue #1592 / PR #1594, @anikinsasha):** every emitter (`MemoryDeltaSurface`, `LoadMemory`, `MemoryTurnStart`, `PostToolObserver`) writes `workos-*` blocks only; `FormatGate` — the substring gate that ties the 🧠 line to the delta — accepts BOTH prefixes so a stale in-flight session can't silently drop enforcement. Legacy acceptance is a migration window, droppable once no `pai-` transcripts remain; the emitters and the gate must never move separately.
+- **Tag prefix `workos-` (2026-07-29, public issue #1592 / PR #1594, @anikinsasha):** every emitter (`MemoryDeltaSurface`, `LoadMemory`, `MemoryTurnStart`, `PostToolObserver`) writes `workos-*` blocks, and `FormatGate`, the substring gate that ties the 🧠 line to the delta, reads the same prefix; the emitters and the gate must never move separately.
 
 ### Thirty-second story
 
@@ -415,13 +415,13 @@ This is the actual "firehose" — every message, tool call, and response. WorkOS
 
 **Distill (2026-08-13):** the weekly read-out lane — the archive was write-heavy/read-rarely, so `com.workos.distill` (Sun 09:00, also `/knowledge distill`) harvests the week's notes into a ≤10-item cited digest at `MEMORY/DIGESTS/`, routing each item to the system of record that owns it: content candidates → `idea` items in the local work ledger, system improvements → the Upgrades store, archive health → report-only. Distill is a router, not a destination — it never mints or edits KNOWLEDGE notes, and `MEMORY/STATE/distill.json` guarantees nothing surfaces twice. Engine: `WORKOS/TOOLS/KnowledgeDistill.ts` (gather/mark/run/status; headless synthesis via `Inference.ts`); per-install caps in `USER/CUSTOMIZATIONS/SKILLS/Cortex/DistillConfig.json`.
 
-**kb-v3 schema toolchain (2026-07-05):** the archive migrated from three competing frontmatter dialects (v2.0 / pai-memory-v1 / an undocumented blog-import dialect) onto ONE enforced contract. The toolchain lives in `WORKOS/TOOLS/`:
+**kb-v3 schema toolchain (2026-07-05):** the archive migrated from three competing frontmatter dialects (v2.0 / memory-v1 / an undocumented blog-import dialect) onto ONE enforced contract. The toolchain lives in `WORKOS/TOOLS/`:
 - **`KnowledgeSchema.ts`** — pure-data source of truth (Core Envelope + per-type required fields + relation vocab) + body-safe parse/normalize/validate. Deliberately separate from the memory-WRITE registry in `MemoryTypes.ts` (that's `memory|idea|knowledge|proposal`; this is the archive object-schema `person|company|idea|blog|research`).
 - **`KnowledgeLint.ts`** — conformance validator, splitting envelope-conformance (~100%) from per-type source completeness. Karpathy's "Lint," made real.
 - **`MigrateKnowledge.ts`** — the idempotent, body-byte-preserving migration that brought the full archive (thousands of notes) onto kb-v3 (dry-run default; deterministic ids; reversible via git in the user-data repo).
 - **`KnowledgeQuery.ts`** (`kb query`) — filter/sort on type, tag, source-name/author/date/kind, status, created-range, quality, title, typed relations; table/json/count/slugs. The queryability payoff, and the archive is now Obsidian-Bases-queryable for free.
 - **`GenerateKnowledgeSchemaDoc.ts`** — regenerates `_schema.md` FROM the schema so the human doc can't drift from the code.
-- **`MemorySystem.renderInitialNote`** now emits the kb-v3 envelope (was pai-memory-v1), so new autonomic notes are born conformant. Design + rationale lives in the session's work-directory ISA.
+- **`MemorySystem.renderInitialNote`** now emits the kb-v3 envelope (was memory-v1), so new autonomic notes are born conformant. Design + rationale lives in the session's work-directory ISA.
 
 ### WORK/ — Primary Work Tracking
 

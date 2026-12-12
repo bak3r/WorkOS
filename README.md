@@ -35,27 +35,24 @@ Built for Docker Sandboxes, and it works on any Linux or macOS Claude Code setup
 
 > ⚠️ The default settings turn on auto mode, because they're meant for an isolated sandbox. On a normal machine, check `WorkOS/install/settings.system.json` before you install.
 
-## Upgrading from 1.0.x
+## Upgrading from an older WorkOS
 
 Say: **"Read `<path>/WorkOS/Workflows/Update.md` and update WorkOS."**
 
-- Files you never changed are replaced with the 2.0.0 versions.
+- Files you never changed are replaced with the new versions.
 - A file you edited is kept, with the new version next to it as `<file>.new`.
-- Files 2.0.0 no longer ships (retired skills and hooks) move to the backup.
+- Files the new release no longer ships (retired skills, hooks and tools) move to the backup.
 - `USER/`, `WORKOS/MEMORY/` and `settings.json` are not overwritten, and `Tools/Rollback.ts` undoes every change.
 
-## What's in 2.0.0
+## What's in 3.0
 
-WorkOS 2.0.0 is synced with LifeOS 8.761.0 (upstream `fb9aef46`). It takes the same Algorithm (v8.45), the upstream bug fixes, an equal or stronger security floor, and the skills that are useful for work. It doesn't take parts that need macOS, an AI vendor other than Bedrock, a scheduler, or personal data:
+- **docker-sandbox.** WorkOS runs inside docker-sandbox through the `kits/workos` kit (`sbxc --workos <dir>`). The older docker-sbx setup is no longer supported, which is why this is a major version.
+- **Synced with upstream 10.0.215.1.** The newer Constitution and Algorithm, its gates and ISA format, memory and proof, and the skills that are useful for work.
+- **Model fallback.** Where the sandbox does not offer Fable, the top model rung uses Opus.
+- **WorkOS only.** The installer no longer takes over an older install of the upstream project, and the upstream name appears nowhere in the payload (a test keeps it that way).
 
-- Pulse and Pulse Desktop, voice and ReadIt, texting (Tex, Relay), People, Rings, Vera, Socrates, Location, Dictation.
-- Vigil, STATVS and CENSVS; the Workflows scheduler and the Cloudflare clock (MaintenanceJobs runs the upkeep instead).
-- The multi-vendor Router and the Astra, Sol, Argon and Grok agents; the Codex, Gemini and Perplexity researchers.
-- The Seatbelt subagent sandbox, `.env` age sealing and managed settings.
-- The git pre-push hook, which refuses every non-GitHub remote.
-- The multi-vendor Research, Council, Art and Cortex recall (WorkOS keeps Claude-only versions).
-- The LifeOS installer (WorkOS keeps its own, with inventory, backup ledger, Adopt and Rollback), the `OPERATIONAL_RULES` rename, and the statusline's Rust front end, usage, weather and tide rows.
+It leaves out what needs macOS, a second AI vendor, a scheduler or personal data: Pulse, voice and texting, the multi-vendor workers and researchers, Fleet, Replay, Census and the other personal-life systems. The full list is in `sync/reports/v8.761.0-to-v10.0.215.1-plan.md`.
 
 ## Credits
 
-A work-only fork of [LifeOS](https://github.com/danielmiessler/LifeOS) by Daniel Miessler. MIT licence.
+A work-only fork of Daniel Miessler's open-source personal AI framework. MIT licence; see `LICENSE`.

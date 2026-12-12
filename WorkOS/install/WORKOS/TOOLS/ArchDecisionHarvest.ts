@@ -596,7 +596,7 @@ function assertSelftest(condition: boolean, label: string): void {
 }
 
 function runSelftest(): string {
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "pai-arch-decision-harvest-"));
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "workos-arch-decision-harvest-"));
   try {
     const { workDir, docPath } = writeSelftestFixture(tempDir);
     const options: CliOptions = { apply: false, includeIncomplete: false, keywords: false, docPath, workDir };

@@ -44,18 +44,18 @@ export const SECRET_VALUE_SHAPES: readonly RegExp[] = [
  * Most-sensitive match wins (RESTRICTED sub-paths beat the WORKOS/USER CONFIDENTIAL default). */
 export const PATH_CLASS_RULES: ReadonlyArray<{ re: RegExp; cls: DataClass }> = [
   { re: /(?:^|[\s'"`\/=])\.env\b/, cls: "RESTRICTED" },
-  { re: /(?:WORKOS|PAI)\/USER\/CONFIG\/CREDENTIALS\//, cls: "RESTRICTED" },
+  { re: /WORKOS\/USER\/CONFIG\/CREDENTIALS\//, cls: "RESTRICTED" },
   // Customer-work anchor covers the SHIPPED scaffold names, not just this
   // machine's CUSTOMERS/ dir — on a stock install CUSTOMERS/ never exists, so
   // the old anchor was dead for every user (public issue #1615, @JohnnyDisco7).
-  { re: /(?:WORKOS|PAI)\/USER\/WORK\/(?:CUSTOMERS|YOUR_COMPANIES|SAMPLE_CUSTOMER|SAMPLE_CONSULTING)\//, cls: "RESTRICTED" },
+  { re: /WORKOS\/USER\/WORK\/(?:CUSTOMERS|YOUR_COMPANIES|SAMPLE_CUSTOMER|SAMPLE_CONSULTING)\//, cls: "RESTRICTED" },
   { re: /skills\/_[A-Z]/, cls: "CONFIDENTIAL" }, // any private (underscore-prefixed) skill dir — generalized off a hardcoded customer prefix. Customer-RESTRICTED data is caught by USER/WORK/CUSTOMERS above + the release deny-list; on the capped GLM route (PUBLIC ceiling) CONFIDENTIAL blocks identically to RESTRICTED.
-  { re: /(?:WORKOS|PAI)\/USER\/(?:TELOS\/)?FINANCES\//, cls: "RESTRICTED" }, // canonical USER/FINANCES since 2026-07-12; TELOS/ form kept as legacy alias — never weaken
-  { re: /(?:WORKOS|PAI)\/USER\/(?:TELOS\/)?HEALTH\//, cls: "RESTRICTED" }, // health data home (was TELOS/HEALTH); previously only caught by the CONFIDENTIAL default
-  { re: /(?:WORKOS|PAI)\/USER\/CONTACTS\.md/, cls: "RESTRICTED" },
-  { re: /(?:WORKOS|PAI)\/MEMORY\/KNOWLEDGE\/(?:People|Companies)\//, cls: "CONFIDENTIAL" },
-  { re: /(?:WORKOS|PAI)\/MEMORY\/(?:RELATIONSHIP|SECURITY)\//, cls: "CONFIDENTIAL" },
-  { re: /(?:WORKOS|PAI)\/USER\//, cls: "CONFIDENTIAL" }, // privacy-boundary default
+  { re: /WORKOS\/USER\/(?:TELOS\/)?FINANCES\//, cls: "RESTRICTED" }, // canonical USER/FINANCES since 2026-07-12; TELOS/ form kept as legacy alias — never weaken
+  { re: /WORKOS\/USER\/(?:TELOS\/)?HEALTH\//, cls: "RESTRICTED" }, // health data home (was TELOS/HEALTH); previously only caught by the CONFIDENTIAL default
+  { re: /WORKOS\/USER\/CONTACTS\.md/, cls: "RESTRICTED" },
+  { re: /WORKOS\/MEMORY\/KNOWLEDGE\/(?:People|Companies)\//, cls: "CONFIDENTIAL" },
+  { re: /WORKOS\/MEMORY\/(?:RELATIONSHIP|SECURITY)\//, cls: "CONFIDENTIAL" },
+  { re: /WORKOS\/USER\//, cls: "CONFIDENTIAL" }, // privacy-boundary default
 ];
 
 /** Classify a payload string. Most-sensitive signal wins; clean text => PUBLIC. */

@@ -11,12 +11,11 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSyn
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { templateLine } from "./data/GenerateManifest";
-import { inventory, matchTemplate, loadLifeosManifests } from "./lib/inventory";
+import { inventory, matchTemplate, loadWorkosManifests } from "./lib/inventory";
 import { planSettingsMerge, retirePermissions } from "./lib/settings-merge";
-import { BLOCK_BEGIN, BLOCK_END, blockState, buildBlock, fixLifeosPaths, removeBlock, unifiedDiff, upsertBlock } from "./lib/claude-md";
+import { BLOCK_BEGIN, BLOCK_END, blockState, buildBlock, removeBlock, upsertBlock } from "./lib/claude-md";
 import { Ledger, readManifest, startRun } from "./lib/ledger";
 import { executeRollback, planRollback } from "./Rollback";
-import { applySettingsPlan, planSettings } from "./Adopt";
 import { retireHooks } from "./InstallEngine";
 
 const tmp: string[] = [];
@@ -40,28 +39,10 @@ function snap(root: string): Record<string, string> {
   return out;
 }
 
-// ── a fake LifeOS release + a fake WorkOS skill ───────────────────────
-const LIFEOS = {
-  "install/hooks/Shared.hook.ts": "// lifeos shared hook\n",
-  "install/hooks/OnlyLifeos.hook.ts": "// only in lifeos\n",
-  "install/hooks/Named.hook.ts": "say('{{PRINCIPAL_NAME}} meets {{DA_NAME}}'); // {{PRINCIPAL_NAME}}\n",
-  "install/skills/Bar/SKILL.md": "---\nname: Bar\n---\n",
-  "install/skills/Bar/Workflows/Go.md": "go\n",
-  "install/skills/Trim/SKILL.md": "---\nname: Trim\n---\n",
-  "install/skills/Trim/Extra.md": "extra\n",
-  "install/agents/Max.md": "---\nname: Max\nmodel: fable\n---\n",
-  "install/LIFEOS/TOOLS/MergeSettings.ts": "// merge\n",
-};
-const manifestDir = mk("manifest");
-writeFileSync(join(manifestDir, "lifeos-9.9.9.sha256"), [
-  "# version 9.9.9",
-  ...Object.entries(LIFEOS).map(([p, t]) => `${sha(t)}  ${p}`),
-  ...Object.entries(LIFEOS).map(([p, t]) => templateLine(p, Buffer.from(t))).filter(Boolean),
-].join("\n") + "\n");
-process.env.WORKOS_LIFEOS_MANIFESTS = manifestDir;
-
+// ── a fake WorkOS skill ───────────────────────────────────────────────
 const skillRoot = mk("skill");
 put(skillRoot, "install/hooks/Shared.hook.ts", "// workos shared hook\n");
+put(skillRoot, "install/hooks/Named.hook.ts", "say('{{PRINCIPAL_NAME}} meets {{DA_NAME}}'); // {{PRINCIPAL_NAME}}\n");
 put(skillRoot, "install/skills/Bar/SKILL.md", "---\nname: Bar (WorkOS)\n---\n");
 put(skillRoot, "install/skills/Mine/SKILL.md", "---\nname: Mine (WorkOS)\n---\n");
 put(skillRoot, "install/agents/Max.md", "---\nname: Max\nmodel: fable\n---\nworkos\n");
@@ -74,68 +55,51 @@ put(skillRoot, "install/CLAUDE.template.md", "# WorkOS\n\n@WORKOS/DOCUMENTATION/
 
 describe("Inventory classification", () => {
   const root = mk("root");
-  put(root, "hooks/Shared.hook.ts", LIFEOS["install/hooks/Shared.hook.ts"]);
-  put(root, "hooks/OnlyLifeos.hook.ts", LIFEOS["install/hooks/OnlyLifeos.hook.ts"]);
-  put(root, "hooks/Named.hook.ts", "say('Dana meets Nova'); // Dana\n"); // LifeOS-substituted copy
+  put(root, "hooks/Shared.hook.ts", "// workos shared hook\n");
+  put(root, "hooks/Named.hook.ts", "say('Dana meets Nova'); // Dana\n"); // placeholders filled in
   put(root, "hooks/my-guard.sh", "#!/bin/sh\nexit 0\n");
-  put(root, "skills/Bar/SKILL.md", LIFEOS["install/skills/Bar/SKILL.md"]);
-  put(root, "skills/Bar/Workflows/Go.md", "go — edited\n");
-  put(root, "skills/Trim/SKILL.md", LIFEOS["install/skills/Trim/SKILL.md"]); // Extra.md removed → trimmed
+  put(root, "skills/Bar/SKILL.md", "---\nname: Bar (WorkOS)\n---\n");
   put(root, "skills/Mine/SKILL.md", "---\nname: Mine (developer)\n---\n");
+  put(root, "skills/Own/SKILL.md", "---\nname: Own\n---\n");
   put(root, "agents/Max.md", "---\nname: Max\nmodel: opus\n---\n");
-  put(root, "LIFEOS/TOOLS/MergeSettings.ts", LIFEOS["install/LIFEOS/TOOLS/MergeSettings.ts"]);
-  put(root, "LIFEOS/MEMORY/WORK/a/ISA.md", "isa\n");
   put(root, "projects/x/s.jsonl", "{}\n");
   put(root, ".claude.json", "{}");
   put(root, "settings.json", JSON.stringify({
     model: "opus",
     hooks: {
       PreToolUse: [{ matcher: "Bash", hooks: [{ type: "command", command: "$HOME/.claude/hooks/Shared.hook.ts" }, { type: "command", command: "$HOME/.claude/hooks/my-guard.sh" }] }],
-      SessionStart: [{ hooks: [{ type: "command", command: "bun $HOME/.claude/LIFEOS/TOOLS/MergeSettings.ts --output $HOME/.claude/settings.json" }] }],
+      SessionStart: [{ hooks: [{ type: "command", command: "bun $HOME/.claude/tools/Merge.ts --output $HOME/.claude/settings.json" }] }],
     },
-    env: { LIFEOS_DIR: join(root, "LIFEOS"), LIFEOS_CONFIG_DIR: "/somewhere/custom" },
   }));
   const inv = inventory(root, skillRoot, { home: "/nonexistent-home" });
   const u = (p: string) => inv.units.find((x) => x.path === p);
 
-  test("untouched copies, substituted copies and LifeOS-only files are lifeos-copy", () => {
-    expect(u("hooks/Shared.hook.ts")?.cls).toBe("lifeos-copy");
-    expect(u("hooks/OnlyLifeos.hook.ts")?.cls).toBe("lifeos-copy");
-    expect(u("hooks/Named.hook.ts")?.cls).toBe("lifeos-copy");
+  test("payload copies, raw or with placeholders filled in, are workos", () => {
+    expect(u("hooks/Shared.hook.ts")?.cls).toBe("workos");
+    expect(u("hooks/Named.hook.ts")?.cls).toBe("workos");
+    expect(u("skills/Bar")?.cls).toBe("workos");
   });
-  test("a mixed skill dir is edited as a whole; a WorkOS-shipped name makes it a collision", () => {
-    expect(u("skills/Bar")?.cls).toBe("collision");
-    expect(u("skills/Bar")?.base).toBe("lifeos-edited");
-  });
-  test("a trimmed copy (release files removed) counts as edited", () => {
-    expect(u("skills/Trim")?.cls).toBe("lifeos-edited");
-  });
-  test("a developer dir at a WorkOS path is a collision with base user; edited single file stays lifeos-edited", () => {
+  test("the developer's own at a WorkOS path is a collision with base user; elsewhere it is user", () => {
     expect(u("skills/Mine")?.cls).toBe("collision");
     expect(u("skills/Mine")?.base).toBe("user");
-    expect(u("agents/Max.md")?.base).toBe("lifeos-edited");
+    expect(u("agents/Max.md")?.cls).toBe("collision");
+    expect(u("skills/Own")?.cls).toBe("user");
     expect(u("hooks/my-guard.sh")?.cls).toBe("user");
   });
-  test("data, claude-owned and presence", () => {
-    expect(u("LIFEOS/MEMORY")?.cls).toBe("lifeos-data");
+  test("claude-owned state is never walked", () => {
     expect(u("projects")?.cls).toBe("claude-owned");
     expect(u(".claude.json")?.cls).toBe("claude-owned");
-    expect(inv.lifeos.present).toBe(true);
+    expect(inv.workos.present).toBe(false);
   });
-  test("settings summary: LifeOS registrations (a settings.json --output ref does not make it yours), env defaults", () => {
+  test("settings summary: a settings.json --output ref does not decide the owner", () => {
     const owners = inv.settings.registrations.map((r) => r.owner).sort();
-    expect(owners).toEqual(["lifeos", "lifeos", "user"]);
-    expect(inv.settings.lifeosEnv).toEqual([{ key: "LIFEOS_DIR", isDefault: true }, { key: "LIFEOS_CONFIG_DIR", isDefault: false }]);
-    const plan = planSettings(inv);
-    const next = applySettingsPlan(JSON.parse(readFileSync(join(root, "settings.json"), "utf8")), plan);
-    expect(next.hooks.PreToolUse[0].hooks).toEqual([{ type: "command", command: "$HOME/.claude/hooks/my-guard.sh" }]);
-    expect(next.hooks.SessionStart).toBeUndefined();
-    expect(next.env).toEqual({ LIFEOS_CONFIG_DIR: "/somewhere/custom" });
-    expect(next.model).toBe("opus");
+    expect(owners).toEqual(["user", "user", "workos"]);
   });
   test("template matching needs consistent values", () => {
-    const m = loadLifeosManifests(manifestDir);
-    const tpl = m.templates.get("install/hooks/Named.hook.ts")![0];
+    const releases = mk("tpl-releases");
+    const t = "say('{{PRINCIPAL_NAME}} meets {{DA_NAME}}'); // {{PRINCIPAL_NAME}}\n";
+    writeFileSync(join(releases, "workos-9.9.9.sha256"), `# version 9.9.9\n${templateLine("install/hooks/Named.hook.ts", Buffer.from(t))}\n`);
+    const tpl = loadWorkosManifests(releases).templates.get("install/hooks/Named.hook.ts")![0];
     expect(matchTemplate(Buffer.from("say('A meets B'); // A\n"), tpl)).toBe(true);
     expect(matchTemplate(Buffer.from("say('A meets B'); // C\n"), tpl)).toBe(false);
     expect(matchTemplate(Buffer.from("say('A meets B'); // A\nextra\n"), tpl)).toBe(false);
@@ -167,7 +131,7 @@ describe("settings merge", () => {
 
 describe("CLAUDE.md block", () => {
   const template = readFileSync(join(skillRoot, "install/CLAUDE.template.md"), "utf8");
-  const dev = "# My rules\n\n- read `~/.claude/LIFEOS/ALGORITHM/LATEST` then `~/.claude/LIFEOS/ALGORITHM/v<V>.md`\n- see LIFEOS/NOPE/x.md\n";
+  const dev = "# My rules\n\n- read `~/.claude/notes/LATEST` first\n- see notes/x.md\n";
   const none = { active: new Set<string>(), systemPrompt: false };
   test("insert keeps the developer text; remove restores it byte-identical", () => {
     const { block } = buildBlock(template, none, () => false);
@@ -192,15 +156,6 @@ describe("CLAUDE.md block", () => {
     const off = upsertBlock(on, buildBlock(template, { active: new Set(), systemPrompt: false }, () => false).block).text;
     expect(off).toBe(base);
   });
-  test("path fix rewrites only what exists in WORKOS, outside the block, and diffs", () => {
-    const base = upsertBlock(dev, buildBlock(template, none, () => false).block).text;
-    const fx = fixLifeosPaths(base, (rel) => ["ALGORITHM", "ALGORITHM/LATEST"].includes(rel));
-    expect(fx.fixed.map((f) => f.to)).toEqual(["~/.claude/WORKOS/ALGORITHM/LATEST", "~/.claude/WORKOS/ALGORITHM/v"]);
-    expect(fx.unresolved.map((f) => f.from)).toEqual(["LIFEOS/NOPE/x.md"]);
-    expect(fx.text).toContain("`~/.claude/WORKOS/ALGORITHM/v<V>.md`");
-    expect(fx.text.slice(0, fx.text.indexOf(BLOCK_END))).toBe(base.slice(0, base.indexOf(BLOCK_END)));
-    expect(unifiedDiff(base, fx.text)).toContain("+- read `~/.claude/WORKOS/ALGORITHM/LATEST`");
-  });
 });
 
 describe("ledger + Rollback replay", () => {
@@ -208,9 +163,9 @@ describe("ledger + Rollback replay", () => {
     const root = mk("rb");
     const outside = mk("rb-out");
     put(root, "settings.json", '{"model":"opus"}\n');
-    put(root, "hooks/Old.hook.ts", "// lifeos\n");
-    put(root, "LIFEOS/MEMORY/WORK/a/ISA.md", "isa\n");
-    symlinkSync(outside, join(root, "LIFEOS", "USER"));
+    put(root, "hooks/Old.hook.ts", "// old\n");
+    put(root, "OLDDATA/MEMORY/WORK/a/ISA.md", "isa\n");
+    symlinkSync(outside, join(root, "OLDDATA", "USER"));
     put(root, "skills/Mine/SKILL.md", "mine\n");
     const before = snap(root);
     const run = startRun(root);
@@ -221,10 +176,10 @@ describe("ledger + Rollback replay", () => {
     l.beforeWrite(join(root, "settings.json"), "settings-key"); writeFileSync(join(root, "settings.json"), '{"model":"opus","env":{}}\n');
     l.beforeWrite(join(root, "settings.json"), "settings-key"); writeFileSync(join(root, "settings.json"), "{}\n"); // second write: same backup
     l.recordAdd(join(root, "WORKOS/MEMORY/WORK/a/ISA.md")); put(root, "WORKOS/MEMORY/WORK/a/ISA.md", "isa\n");
-    l.moveToBackup("LIFEOS");
+    l.moveToBackup("OLDDATA");
     const dataHome = join(outside, "WORKOS_DATA", "USER");
     l.recordAdd(dataHome, undefined, "dir"); mkdirSync(dataHome, { recursive: true }); writeFileSync(join(dataHome, "x.md"), "x");
-    expect(existsSync(join(root, "LIFEOS"))).toBe(false);
+    expect(existsSync(join(root, "OLDDATA"))).toBe(false);
     const entries = readManifest(root);
     expect(entries[0]).toMatchObject({ action: "add", path: "WORKOS" });
     expect(entries.filter((e) => e.action === "settings-key").length).toBe(2);
@@ -234,7 +189,7 @@ describe("ledger + Rollback replay", () => {
     expect(res.failures).toEqual([]);
     expect(snap(root)).toEqual(before);
     expect(existsSync(join(outside, "WORKOS_DATA"))).toBe(false);
-    expect(statSync(join(root, "LIFEOS", "MEMORY")).isDirectory()).toBe(true);
+    expect(statSync(join(root, "OLDDATA", "MEMORY")).isDirectory()).toBe(true);
   });
   test("keepUserData (the default; --remove-user-data turns it off) leaves paths outside the root", () => {
     const root = mk("rb2");
@@ -368,7 +323,7 @@ describe("OverlaySystem upgrade", () => {
   }
   const run = (s: ReturnType<typeof setup>, apply: boolean) => {
     const p = Bun.spawnSync(["bun", join(import.meta.dir, "OverlaySystem.ts"), "--config-root", s.root, "--skill-root", s.skill, ...(apply ? ["--apply"] : [])], {
-      env: { ...process.env, WORKOS_RELEASE_MANIFESTS: s.releases, WORKOS_LIFEOS_MANIFESTS: manifestDir, CLAUDE_CONFIG_DIR: s.root },
+      env: { ...process.env, WORKOS_RELEASE_MANIFESTS: s.releases, CLAUDE_CONFIG_DIR: s.root },
     });
     return JSON.parse(p.stdout.toString());
   };

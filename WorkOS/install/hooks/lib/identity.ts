@@ -33,15 +33,15 @@ const SETTINGS_PATH = getSettingsPath();
 // WORKOS_CONFIG.toml hasn't been created yet, fall back to the conventional
 // WORKOS/USER/ location so identity loading still bootstraps. Lazy try/catch so
 // a malformed WorkosConfig never breaks identity bootstrap.
-function paiUserDir(): string {
+function workosUserDir(): string {
   try {
     return loadWorkosConfig().paths.userDir;
   } catch {
     return workosPath('USER');
   }
 }
-const DA_IDENTITY_PATH = join(paiUserDir(), 'DIGITAL_ASSISTANT/DA_IDENTITY.md');
-const PRINCIPAL_IDENTITY_PATH = join(paiUserDir(), 'PRINCIPAL/PRINCIPAL_IDENTITY.md');
+const DA_IDENTITY_PATH = join(workosUserDir(), 'DIGITAL_ASSISTANT/DA_IDENTITY.md');
+const PRINCIPAL_IDENTITY_PATH = join(workosUserDir(), 'PRINCIPAL/PRINCIPAL_IDENTITY.md');
 
 const DEFAULT_IDENTITY = {
   name: 'WorkOS',

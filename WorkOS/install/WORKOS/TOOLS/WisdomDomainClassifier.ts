@@ -105,7 +105,7 @@ const DOMAIN_MAP: DomainKeywords[] = [
     primary: [
       /\b(architecture|design|system|infrastructure)\b/i,
       /\b(memory|state|hook|skill|algorithm)\b/i,
-      /\b(pai|framework|platform)\b/i,
+      /\b(workos|framework|platform)\b/i,
     ],
     secondary: [
       /\b(pattern|structure|flow|pipeline)\b/i,

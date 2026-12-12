@@ -115,9 +115,9 @@ function extractPathRefs(content: string, docPath: string): PathRef[] {
       // referrer-dir relative.
       let resolved = resolve(CLAUDE_DIR, raw);
       if (!existsSync(resolved)) {
-        const paiResolved = resolve(WORKOS_DIR, raw);
-        if (existsSync(paiResolved)) {
-          resolved = paiResolved;
+        const workosResolved = resolve(WORKOS_DIR, raw);
+        if (existsSync(workosResolved)) {
+          resolved = workosResolved;
         } else {
           const sectionRoot = getSectionRootAt(sectionRoots, match.index);
           if (sectionRoot) {
