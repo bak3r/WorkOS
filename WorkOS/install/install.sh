@@ -58,7 +58,7 @@ set -euo pipefail
 # Repo owner/name is parameterized — there is no default remote; pass
 # WORKOS_REPO=<owner/name> for a network install, or WORKOS_SRC=<dir> (preferred).
 WORKOS_REPO="${WORKOS_REPO:-OWNER/REPO}"
-WORKOS_FALLBACK_TAG="v2.0.1"
+WORKOS_FALLBACK_TAG="v3.0.0"
 if [ -n "${WORKOS_VERSION:-}" ]; then
   WORKOS_TAG="v${WORKOS_VERSION}"
 elif [ -n "${WORKOS_SRC:-}" ] || [ "$WORKOS_REPO" = "OWNER/REPO" ]; then
