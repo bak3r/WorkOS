@@ -13,7 +13,7 @@ debugging build or network failures, or deciding whether a tool is available.
 ## Workstation & sandbox
 
 - **Host machine:** (interview — laptop / desktop, OS)
-- **Sandbox:** (interview — e.g. Docker Sandboxes (sbx) Linux microVM; workspace path; `CLAUDE_CONFIG_DIR`)
+- **Sandbox:** (interview — e.g. docker-sandbox (`sbxc --workos`) Linux microVM on the ADP gateway; project path; `WORKOS_HOME`)
 - **Mounts:** (interview — which repos and config dirs are mounted, which persist across rebuilds)
 - **Toolchain inside:** (interview — e.g. bun, dotnet SDK version, git, glab)
 - **Not available here:** (interview — e.g. no browser, no GUI, no audio, no systemd user session)

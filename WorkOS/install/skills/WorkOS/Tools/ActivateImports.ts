@@ -18,7 +18,7 @@
  *
  * The system-prompt import (`@WORKOS/CONSTITUTION.md`) is never activated by the
  * default pass. `--with-system-prompt` is the explicit opt-in for a sandbox install (the
- * sbx TUI starts plain `claude`, so the launcher's --append-system-prompt-file never runs);
+ * docker-sandbox starts plain `claude`, so the launcher's --append-system-prompt-file never runs);
  * `--without-system-prompt` turns it back off and restores byte-identical text.
  *
  * Usage:
@@ -48,7 +48,7 @@ function main(): void {
     return i >= 0 && a[i + 1] && !a[i + 1].startsWith("--") ? a[i + 1] : undefined;
   };
   const home = process.env.HOME || homedir(); // public issue #1729, @umair-a11y
-  const configRoot = get("--config-root") || process.env.CLAUDE_CONFIG_DIR || join(home, ".claude");
+  const configRoot = get("--config-root") || process.env.CLAUDE_CONFIG_DIR || (process.env.WORKOS_HOME ? join(process.env.WORKOS_HOME, ".claude") : join(home, ".claude"));
   const skillRoot = get("--skill-root") || join(import.meta.dir, "..");
   const apply = a.includes("--apply");
   const allowDev = a.includes("--allow-dev");

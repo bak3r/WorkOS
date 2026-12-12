@@ -29,7 +29,7 @@ import { join, basename, resolve } from "path";
 // Configuration
 // ============================================================================
 
-const CLAUDE_DIR = process.env.CLAUDE_CONFIG_DIR || join(homedir(), ".claude"); // sbx: <workspace>/.claude
+const CLAUDE_DIR = process.env.CLAUDE_CONFIG_DIR || join(homedir(), ".claude"); // docker-sandbox: ~/.claude, links into $WORKOS_HOME/.claude
 const MCP_DIR = join(CLAUDE_DIR, "MCPs");
 const ACTIVE_MCP = join(CLAUDE_DIR, ".mcp.json");
 const BANNER_SCRIPT = join(CLAUDE_DIR, "WORKOS", "TOOLS", "Banner.ts");
@@ -123,7 +123,7 @@ function requireClaudeCli() {
 // The constitution reaches Claude by exactly one route. Launcher route: append
 // CONSTITUTION.md via --append-system-prompt-file. Sandbox route: the
 // config-root CLAUDE.md @-imports it (ActivateImports.ts --with-system-prompt),
-// because the sbx TUI starts plain `claude`; appending it as well would load it
+// because docker-sandbox starts plain `claude`; appending it as well would load it
 // twice. -s naming that same file (the alias Setup wires) is skipped too; -s
 // naming any OTHER file is always appended.
 const SYSTEM_PROMPT_FILE = join(CLAUDE_DIR, "WORKOS", "CONSTITUTION.md");

@@ -79,10 +79,10 @@ export interface EnvDetection {
   homeDir: string;
   configRoot: string;
   /**
-   * The config root is not $HOME/.claude — CLAUDE_CONFIG_DIR was redirected, the
-   * Docker Sandboxes (sbx) pattern. Setup recommends (never auto-applies) the
-   * opt-in system-prompt import: the sbx TUI starts plain `claude`, so the
-   * launcher's --append-system-prompt-file never runs there.
+   * The config root is not $HOME/.claude — CLAUDE_CONFIG_DIR was redirected, or
+   * docker-sandbox's kits/workos set WORKOS_HOME. Setup recommends (never
+   * auto-applies) the opt-in system-prompt import: the sandbox starts plain
+   * `claude`, so the launcher's --append-system-prompt-file never runs there.
    */
   sandbox: boolean;
   timezone: string;
@@ -134,13 +134,16 @@ export function detectTool(name: string, versionCmd: string): ToolInfo {
  * claude CLI must not out-rank a live OpenCode install. Anything short of a
  * binary match is reported as confidence "assumed", never as fact.
  *
- * An explicit CLAUDE_CONFIG_DIR wins outright: it is the user (or the sandbox,
- * which sets CLAUDE_CONFIG_DIR=<workspace>/.claude) naming the config root, so
- * it must not be out-ranked by another harness's leftover dir or fall back to
- * ~/.claude just because the dir does not exist yet.
+ * An explicit CLAUDE_CONFIG_DIR wins outright: it is the user naming the config
+ * root, so it must not be out-ranked by another harness's leftover dir or fall
+ * back to ~/.claude just because the dir does not exist yet. Next comes
+ * WORKOS_HOME, set by docker-sandbox's kits/workos: there ~/.claude is a set of
+ * symlinks into $WORKOS_HOME/.claude, and an install must write the real root,
+ * or a new top-level entry would land in the sandbox and die with it.
  */
 export function detectHarness(home: string): HarnessInfo {
-  const explicitRoot = process.env.CLAUDE_CONFIG_DIR;
+  const explicitRoot = process.env.CLAUDE_CONFIG_DIR
+    || (process.env.WORKOS_HOME ? join(process.env.WORKOS_HOME, ".claude") : undefined);
   if (explicitRoot) {
     return {
       name: "claude-code",
@@ -237,9 +240,25 @@ export function quickLifeosSignal(configRoot: string): boolean {
  * Is the `fable` alias unusable here? On Bedrock / Vertex the model list is the operator's
  * `availableModels`; when that list exists and names no Fable id, the `max` rung must run
  * on opus (models.ts resolves it at runtime; DeployComponents installs Max.md with
- * `model: opus`). Reads the process env and settings.json `env`.
+ * `model: opus`). Reads the process env and settings.json `env`. A managed `availableModels`
+ * list decides first, on any provider: the docker-sandbox ADP gateway pins one there with no
+ * Fable and sets no Bedrock flag. Mirrors models.ts managedAvailableModels().
  */
-export function fableUnavailable(configRoot: string, env: NodeJS.ProcessEnv = process.env): boolean {
+export function fableUnavailable(configRoot: string, env: NodeJS.ProcessEnv = process.env, managedDir?: string): boolean {
+  const dir = managedDir ?? (process.platform === "darwin" ? "/Library/Application Support/ClaudeCode" : "/etc/claude-code");
+  let managed: unknown[] | null = null;
+  const files = [join(dir, "managed-settings.json")];
+  try {
+    files.push(...readdirSync(join(dir, "managed-settings.d")).filter((f) => f.endsWith(".json")).sort()
+      .map((f) => join(dir, "managed-settings.d", f)));
+  } catch { /* no drop-ins */ }
+  for (const f of files) {
+    try {
+      const v = JSON.parse(readFileSync(f, "utf-8"))?.availableModels;
+      if (Array.isArray(v)) managed = v;
+    } catch { /* absent or unreadable */ }
+  }
+  if (managed) return !managed.some((m) => typeof m === "string" && /fable/i.test(m));
   let settings: Record<string, any> = {};
   try { settings = JSON.parse(readFileSync(join(configRoot, "settings.json"), "utf-8")); } catch { /* absent/invalid → no list */ }
   const flag = (k: string) => env[k] === "1" || env[k] === "true" || settings.env?.[k] === "1" || settings.env?.[k] === "true";
@@ -890,7 +909,7 @@ export function activateImports(claudeMdPath: string, configRoot: string): { act
 }
 
 /**
- * The constitution as a CLAUDE.md import — the sandbox route. The sbx TUI starts
+ * The constitution as a CLAUDE.md import — the sandbox route. docker-sandbox starts
  * plain `claude`, so the `workos` launcher's --append-system-prompt-file never
  * runs there; an active top-level import gives every session the system prompt
  * as context instead, and the launcher skips its own copy when it sees one.

@@ -4,7 +4,7 @@
 > Canonical thesis: `WORKOS/DOCUMENTATION/WorkOs/WorkOsThesis.md`. Everyone running WorkOS names their own DA.
 
 @WORKOS/DOCUMENTATION/ARCHITECTURE_SUMMARY.md
-# Sandbox opt-in (`ActivateImports.ts --with-system-prompt`): imports the constitution for plain `claude` sessions (sbx TUI); the `workos` launcher then skips its own copy.
+# Sandbox opt-in (`ActivateImports.ts --with-system-prompt`): imports the constitution for plain `claude` sessions (docker-sandbox); the `workos` launcher then skips its own copy.
 # @WORKOS/CONSTITUTION.md
 # Identity @-imports below are activated by the agentic `/WorkOS setup` (via `skills/WorkOS/Tools/ActivateImports.ts`) once the principal scaffolds USER files.
 # Claude Code follows nested @-imports only to a limited depth; identity files are listed here directly so the startup set is explicit in one place (upstream public issue #2233, @jacobo-ortiz).

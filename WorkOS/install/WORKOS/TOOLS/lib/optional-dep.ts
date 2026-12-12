@@ -41,7 +41,7 @@ export const NPM_DEPS: ReadonlyArray<{ pkg: string; feature: string; dir: string
 
 /**
  * True when `pkg` is installed in a node_modules at `dir` or any ancestor, or in a
- * NODE_PATH entry (Node/Bun resolution order; the docker-sbx `workos` kit installs
+ * NODE_PATH entry (Node/Bun resolution order; docker-sandbox's `kits/workos` installs
  * into the image and sets NODE_PATH). Never triggers an install.
  */
 export function isInstalled(pkg: string, dir: string): boolean {

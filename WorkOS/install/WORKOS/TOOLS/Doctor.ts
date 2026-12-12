@@ -428,7 +428,7 @@ const CAPS: CapSpec[] = [
       const ok = Bun.semver.satisfies(Bun.version, `>=${BUN_MIN}`);
       return { ok, detail: ok ? `bun ${Bun.version}` : `bun ${Bun.version} is older than ${BUN_MIN} — Bun.YAML is missing, hooks will fail` };
     },
-    fixCmd: 'bun upgrade   # sbx: update the bun kit',
+    fixCmd: 'bun upgrade   # docker-sandbox: bump bun_version in kits/workos and recreate',
   },
   {
     // Identity substitution has no programmatic caller — the install is

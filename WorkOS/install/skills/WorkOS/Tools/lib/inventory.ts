@@ -30,7 +30,7 @@ import { planSettingsMerge, securityKeysIn } from "./settings-merge";
 export type InvClass =
   | "claude-owned" | "lifeos-copy" | "lifeos-edited" | "lifeos-data" | "workos" | "user" | "collision";
 
-/** Claude Code / sbx owned top-level names. Never walked, never written. */
+/** Claude Code / sandbox owned top-level names. Never walked, never written. */
 const CLAUDE_OWNED = new Set([
   ".claude.json", "plugins", "plans", "daemon", "jobs", "state", "cache", "backups", "projects", "sessions",
   "session-env", "shell-snapshots", "file-history", "paste-cache", "telemetry", "todos", "history.jsonl",

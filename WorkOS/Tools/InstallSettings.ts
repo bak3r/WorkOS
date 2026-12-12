@@ -46,7 +46,7 @@ function parseArgs(): Args {
   };
   const home = process.env.HOME || homedir(); // public issue #1729, @umair-a11y
   return {
-    configRoot: get("--config-root") || process.env.CLAUDE_CONFIG_DIR || join(home, ".claude"),
+    configRoot: get("--config-root") || process.env.CLAUDE_CONFIG_DIR || (process.env.WORKOS_HOME ? join(process.env.WORKOS_HOME, ".claude") : join(home, ".claude")),
     skillRoot: get("--skill-root") || join(import.meta.dir, ".."),
     apply: a.includes("--apply"),
     allowDev: a.includes("--allow-dev"),
@@ -98,13 +98,13 @@ if (!existsSync(templatePath)) {
 const template = JSON.parse(readFileSync(templatePath, "utf8")) as Record<string, unknown>;
 const expandedCount = expandEnvBlock(template, home);
 // The runtime roots follow the install, not a hardcoded ~: an explicit config root
-// (sbx: CLAUDE_CONFIG_DIR=<workspace>/.claude) and an explicit WORKOS_CONFIG_DIR
-// (the persisted USER home, Setup.md sbx notes) must win over the template defaults.
+// (docker-sandbox: $WORKOS_HOME/.claude) and an explicit WORKOS_CONFIG_DIR
+// (the persisted USER home, Setup.md sandbox notes) must win over the template defaults.
 const tplEnvRoots = template.env as Record<string, unknown> | undefined;
 if (tplEnvRoots && "WORKOS_DIR" in tplEnvRoots) tplEnvRoots.WORKOS_DIR = join(args.configRoot, "WORKOS");
 if (tplEnvRoots && "WORKOS_CONFIG_DIR" in tplEnvRoots && process.env.WORKOS_CONFIG_DIR) tplEnvRoots.WORKOS_CONFIG_DIR = process.env.WORKOS_CONFIG_DIR;
 
-// The shipped rules name the root as ~/.claude. On a relocated root (sbx) each one gets a twin on
+// The shipped rules name the root as ~/.claude. On a relocated root (docker-sandbox) each one gets a twin on
 // the real root, so the .env and root-removal guards cover the directory the session actually uses
 // (upstream GHSA-9mrq-6fc8-fmc7; lib/root-twin.ts). At the default root this adds nothing.
 const rootTwins = twinSettingsRoot(template, home, args.configRoot);

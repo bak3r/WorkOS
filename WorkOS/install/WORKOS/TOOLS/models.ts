@@ -13,21 +13,51 @@
  * ON A NEW RELEASE: bump CURRENT (one edit), then `bun UpdateModels.ts --check`.
  */
 
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
 export type ClaudeTier = "opus" | "sonnet" | "haiku" | "fable";
 
 /**
- * Is the `fable` alias usable on this install? On Bedrock / Vertex the model list is the
+ * Is the `fable` alias usable on this install? A managed `availableModels` list (the
+ * docker-sandbox ADP gateway's) decides first, on any provider. On Bedrock / Vertex the model list is the
  * operator's `availableModels` in settings.json; when that list exists and names no Fable id
  * (Bedrock offers none today), `max` must resolve to opus or every max-rung call fails.
  * Anthropic API / subscription installs (no provider flag, or no list) keep Fable.
  * Mirrors the installer's fableUnavailable() (skills/WorkOS/Tools/InstallEngine.ts), which
  * also installs agents/Max.md with `model: opus` in that case.
  */
-export function fableOffered(env: NodeJS.ProcessEnv = process.env): boolean {
+/** The platform's managed settings directory (Claude Code reads it on every provider). */
+export function managedSettingsDir(): string {
+  return process.platform === "darwin" ? "/Library/Application Support/ClaudeCode" : "/etc/claude-code";
+}
+
+/**
+ * The managed `availableModels` list, or null when none is set. Managed settings bind every
+ * session whatever the provider: the docker-sandbox ADP gateway pins its model list there
+ * (Sonnet, Opus, Haiku; no Fable) and sets no Bedrock or Vertex flag, so the provider check
+ * below never sees it. Drop-ins in managed-settings.d/ are read after the base file.
+ */
+export function managedAvailableModels(dir: string = managedSettingsDir()): unknown[] | null {
+  let list: unknown[] | null = null;
+  const files = [join(dir, "managed-settings.json")];
+  try {
+    files.push(...readdirSync(join(dir, "managed-settings.d")).filter((f) => f.endsWith(".json")).sort()
+      .map((f) => join(dir, "managed-settings.d", f)));
+  } catch { /* no drop-ins */ }
+  for (const f of files) {
+    try {
+      const v = JSON.parse(readFileSync(f, "utf8"))?.availableModels;
+      if (Array.isArray(v)) list = v;
+    } catch { /* absent or unreadable */ }
+  }
+  return list;
+}
+
+export function fableOffered(env: NodeJS.ProcessEnv = process.env, managedDir?: string): boolean {
+  const managed = managedAvailableModels(managedDir);
+  if (managed) return managed.some((m) => typeof m === "string" && /fable/i.test(m));
   let settings: { env?: Record<string, unknown>; availableModels?: unknown } = {};
   try {
     const root = env.CLAUDE_CONFIG_DIR || join(env.HOME || homedir(), ".claude");

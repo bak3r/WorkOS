@@ -12,7 +12,7 @@ bun <configRoot>/WORKOS/TOOLS/Doctor.ts
 
 Run it whenever anything feels off. Every ❌ line carries its own fix command. `--network` adds end-to-end auth checks (only for tools you've configured). `decline <name>` turns a capability off permanently and silently — declining is a supported way to run WorkOS, not a defect.
 
-The one hard requirement is **bun ≥ 1.2.21**: hooks and tools parse YAML with Bun's built-in `Bun.YAML`, which older bun lacks. Doctor's `bun` line checks it; `bun upgrade` (in sbx: a newer `bun` kit) fixes it.
+The one hard requirement is **bun ≥ 1.2.21**: hooks and tools parse YAML with Bun's built-in `Bun.YAML`, which older bun lacks. Doctor's `bun` line checks it; `bun upgrade` (in docker-sandbox: bump `bun_version` in `kits/workos` and recreate) fixes it.
 
 ---
 
@@ -20,7 +20,7 @@ The one hard requirement is **bun ≥ 1.2.21**: hooks and tools parse YAML with 
 
 **Powers:** verification of anything web-facing through a real Chrome — screenshots, console logs, actual page loads. Doctrine treats "curl returned 200" as *not* verification; this is the tool that does it right.
 
-- **Install:** the skill ships with WorkOS; it needs a real browser binary — Google Chrome or Brave. **The sbx sandbox has no browser**, so inside it Interceptor is unavailable: say so plainly when web verification would need it, and verify UI work from the host instead.
+- **Install:** the skill ships with WorkOS; it needs a real browser binary — Google Chrome or Brave. **The docker-sandbox has no browser**, so inside it Interceptor is unavailable: say so plainly when web verification would need it, and verify UI work from the host instead.
 - **Auth:** none.
 - **Verify:** `Doctor.ts` → interceptor ✅ (skill present + browser found). In the sandbox: `Doctor.ts decline interceptor`.
 
@@ -116,7 +116,7 @@ A few tools use npm packages. `DeployCore` runs `bun install` for them, which fa
 
 - **Verify:** `Doctor.ts` → npm-deps. ⏸ off = none installed; ✅ live lists any that are still missing. It is never ❌.
 - **Bun auto-install:** with no `node_modules`, bun tries to fetch a missing package at import time. In the sandbox the egress proxy answers 403 and bun reports the package as not found; the tools turn that into the message above. There is no install-wide switch to stop the attempt: env vars and a global `~/.bunfig.toml` are ignored, `bunfig.toml` `[install] auto = "disable"` only applies when it is in the current directory, and `bun --no-install` has to be passed on every call. So the 403 is the expected failure, not a fault.
-- **Docker Sandboxes: the docker-sbx `workos` kit.** It installs `yaml`, `handlebars`, `graphology` (+ `-communities-louvain`, `-metrics`) and `js-tiktoken` into the sandbox image at `/opt/workos/deps`, pinned by a committed lockfile, and sets `NODE_PATH` to its `node_modules`. Bun falls back to `NODE_PATH` after every `node_modules` up the tree misses, so these tools work with no `node_modules` in the workspace, and Doctor's `npm-deps` line counts them. Compose it after the `bun` kit. Price: the kit's `registry.npmjs.org:443` rule stays open for the sandbox's life (sbx cannot scope a rule to install time). It deliberately leaves out `apify-client` (no Apify egress) and the Evals scenario packages (they call the Anthropic API directly). Without the kit, the features above stay off.
+- **docker-sandbox: `kits/workos`.** It installs `yaml`, `handlebars`, `graphology` (+ `-communities-louvain`, `-metrics`) and `js-tiktoken` into the sandbox at `/opt/workos/deps`, pinned by a committed lockfile, and sets `NODE_PATH` to its `node_modules`. Bun falls back to `NODE_PATH` after every `node_modules` up the tree misses, so these tools work with no `node_modules` in the WorkOS home, and Doctor's `npm-deps` line counts them. `registry.npmjs.org` is allowed in the install phase only, so it is closed once the sandbox runs. It deliberately leaves out `apify-client` (no Apify egress) and the Evals scenario packages (they call the Anthropic API directly, which the gateway blocks). Without `--workos`, the features above stay off.
 
 ---
 

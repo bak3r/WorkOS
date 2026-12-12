@@ -38,9 +38,9 @@ Do not begin a partial install you can't finish.
 
 ### 1. Prerequisites
 
-- **bun ≥ 1.2.21** runs the install tools (they're TypeScript), and the hooks use Bun's built-in `Bun.YAML`, which older bun lacks. Check `bun --version`. In an sbx sandbox it comes from the `bun` kit; if it's missing there, stop and ask for the kit rather than trying to download it (egress is deny-all).
+- **bun ≥ 1.2.21** runs the install tools (they're TypeScript), and the hooks use Bun's built-in `Bun.YAML`, which older bun lacks. Check `bun --version`. In a docker-sandbox it comes from `kits/workos` (`sbxc --workos <dir>`); if it's missing there, stop and say the sandbox was not started with `--workos`, rather than trying to download it (GitHub is not reachable once the sandbox runs).
 - **A local release directory.** The sandbox has no route to GitHub, so install from a release directory already on disk (`WORKOS_SRC`).
-- **sbx:** the config root is `$CLAUDE_CONFIG_DIR` (the sandbox sets `<workspace>/.claude`, linked into `~/.claude` by the `claude-home-link` kit).
+- **docker-sandbox:** the config root is `$WORKOS_HOME/.claude`, a host directory `kits/workos` mounts and links into `~/.claude`. Install there, never into `~/.claude`, then run `workos-link`. Details: `Workflows/Setup.md` "Sandbox (docker-sandbox) notes".
 
 ### 2. Get the release and detect the environment
 
@@ -140,7 +140,7 @@ The payload ships the launcher — `install/WORKOS/TOOLS/workos.ts` — which sp
 
 - **Any other harness** — use that harness's own system-prompt flag against the same file. e.g. pi: `pi --append-system-prompt <configRoot>/WORKOS/CONSTITUTION.md`. If a harness has no system-prompt flag, load `CONSTITUTION.md` through its context file (AGENTS.md / rules) as the closest equivalent, and tell your human plainly that the constitution is loading as context, not as a true system-prompt layer.
 
-- **Sandbox (Docker Sandboxes / sbx)** — the sbx TUI starts plain `claude`, never the launcher. When `DetectEnv` reports `sandbox: true`, offer the opt-in import: `bun Tools/ActivateImports.ts --config-root <configRoot> --with-system-prompt` (dry-run), then add `--apply`. It activates `@WORKOS/CONSTITUTION.md` in `CLAUDE.md`, so every session, TUI included, gets the constitution as context (not as a true system-prompt layer). `workos` then sees the import and skips its own `--append-system-prompt-file` (`-s` naming that same file is skipped too), so it never loads twice. `--without-system-prompt` reverts.
+- **Sandbox (docker-sandbox, `sbxc --workos`)** — the sandbox starts plain `claude`, never the launcher. When `DetectEnv` reports `sandbox: true`, offer the opt-in import: `bun Tools/ActivateImports.ts --config-root <configRoot> --with-system-prompt` (dry-run), then add `--apply`. It activates `@WORKOS/CONSTITUTION.md` in `CLAUDE.md`, so every session, TUI included, gets the constitution as context (not as a true system-prompt layer). `workos` then sees the import and skips its own `--append-system-prompt-file` (`-s` naming that same file is skipped too), so it never loads twice. `--without-system-prompt` reverts.
 
 If your human declines the shell edit, give them the one-line launch command to run by hand so the constitution still loads:
 ```
@@ -164,7 +164,7 @@ WorkOS installs in **two layers**, and you present them that way.
 | **agents** | the named agent library (an existing agent file is kept, never overwritten) | optional |
 | **worksweep / derivedsync / commitmentsweep** | background jobs (work capture, derived-file sync, commitment sweep) — the work sweeps also run from the `MaintenanceJobs` hook without systemd | optional |
 
-The background jobs install as **systemd --user** units on Linux — offer them only when `systemctl --user` works (an sbx sandbox usually has no user systemd session: skip cleanly there). Show your human this menu, take their picks, and deploy only those. The **Setup** workflow (step 9) drives the actual deployment of the chosen set and verifies each with real evidence. Everything ships in the payload; nothing activates without its matching yes.
+The background jobs install as **systemd --user** units on Linux — offer them only when `systemctl --user` works (a docker-sandbox usually has no user systemd session: skip cleanly there). Show your human this menu, take their picks, and deploy only those. The **Setup** workflow (step 9) drives the actual deployment of the chosen set and verifies each with real evidence. Everything ships in the payload; nothing activates without its matching yes.
 
 ### 8.5 Capability check — probe what doctrine assumes (Doctor)
 

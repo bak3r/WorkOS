@@ -5,7 +5,7 @@
  * Ported from upstream 8.761.0 Paths.ts (v1.6.3) in WorkOS 2.0.0.
  * Before this, hooks/lib/paths.ts ignored CLAUDE_CONFIG_DIR, so every hook and tool
  * resolved ~/.claude no matter where the config root was. In a Docker sandbox that
- * only worked because the claude-home-link kit symlinks ~/.claude to the workspace.
+ * only worked because docker-sbx's claude-home-link kit symlinked ~/.claude to the workspace.
  *
  * WORKOS/TOOLS lands at install step 4.5 (DeployCore) while hooks/lib lands at step 7
  * (InstallHooks), so TOOLS never imports from the hooks tree; hooks/lib/paths.ts

@@ -2,12 +2,12 @@
  * root-twin — make the shipped `~/.claude` rules cover a relocated config root.
  *
  * The shipped permission rules and autoMode prose name the config root as `~/.claude`.
- * On an install rooted elsewhere (sbx sets CLAUDE_CONFIG_DIR=<workspace>/.claude) those
+ * On an install rooted elsewhere (docker-sandbox: $WORKOS_HOME/.claude) those
  * rules match nothing when a tool names the real path, so the `.env` deny/ask guards and
  * the root-removal guards protect the wrong directory (upstream GHSA-9mrq-6fc8-fmc7).
  *
  * Upstream rewrites each rule onto the real root. WorkOS adds a TWIN beside each one
- * instead and keeps the original: in sbx the `claude-home-link` kit links `~/.claude` to
+ * instead and keeps the original: in docker-sandbox `kits/workos` links `~/.claude` to
  * the workspace root, so the same files are reachable by both spellings and both must be
  * guarded. At the default root nothing changes, so a default install is byte-identical.
  *

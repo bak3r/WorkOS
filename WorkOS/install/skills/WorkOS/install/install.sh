@@ -263,9 +263,11 @@ success "bun ($(command -v bun), v$(bun --version 2>/dev/null))"
 # ─── Step 2: Detect harness (no clobber) ─────────────────────────
 step "2/5  Detecting your harness"
 if [ -z "$WORKOS_SKILLS_DIR" ]; then
-  # An explicit CLAUDE_CONFIG_DIR always wins (the sbx sets <workspace>/.claude and
-  # links it into ~/.claude) — same rule as Tools/DetectEnv.ts configRoot.
+  # An explicit CLAUDE_CONFIG_DIR always wins; then WORKOS_HOME, set by docker-sandbox's
+  # kits/workos, whose ~/.claude is only symlinks into $WORKOS_HOME/.claude — same
+  # rule as Tools/DetectEnv.ts configRoot.
   if [ -n "${CLAUDE_CONFIG_DIR:-}" ]; then WORKOS_SKILLS_DIR="${CLAUDE_CONFIG_DIR%/}/skills"
+  elif [ -n "${WORKOS_HOME:-}" ]; then WORKOS_SKILLS_DIR="${WORKOS_HOME%/}/.claude/skills"
   elif [ -d "$HOME/.claude" ]; then WORKOS_SKILLS_DIR="$HOME/.claude/skills"
   elif [ -d "$HOME/.config/claude" ]; then WORKOS_SKILLS_DIR="$HOME/.config/claude/skills"
   else WORKOS_SKILLS_DIR="$HOME/.claude/skills"; fi
@@ -277,9 +279,8 @@ INSTALLED_MARKER="$(dirname "$WORKOS_SKILLS_DIR")/WORKOS/VERSION"
 [ -f "$INSTALLED_MARKER" ] && INSTALLED_VERSION="$(tr -d '[:space:]' < "$INSTALLED_MARKER")"
 if [ -n "$INSTALLED_VERSION" ]; then
   info "Installed WorkOS: ${BOLD}v${INSTALLED_VERSION}${RESET} → this run brings ${BOLD}${WORKOS_TAG}${RESET}"
-elif [ -z "${CLAUDE_CONFIG_DIR:-}" ]; then
-  # No marker and no explicit root: the default ~/.claude may be the wrong place
-  # (in a sandbox the real root is CLAUDE_CONFIG_DIR, often a workspace folder).
+elif [ -z "${CLAUDE_CONFIG_DIR:-}" ] && [ -z "${WORKOS_HOME:-}" ]; then
+  # No marker and no explicit root: the default ~/.claude may be the wrong place.
   warn "No WorkOS install found here and CLAUDE_CONFIG_DIR is unset. If WorkOS lives elsewhere, stop and re-run with CLAUDE_CONFIG_DIR=<config root>."
 fi
 TARGET="$WORKOS_SKILLS_DIR/WorkOS"

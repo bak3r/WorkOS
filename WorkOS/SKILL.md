@@ -17,7 +17,7 @@ WorkOS is distributed as **one self-contained skill** — the `WorkOS/` director
 
 **The primary install is AI-native: give `INSTALL.md` (in the local release directory) to your AI and say "install this."** WorkOS is AI-native, so the install is too — your AI installs WorkOS on your OS and harness, with permission at each step. It's the same document a human can read and follow. `INSTALL.md` opens with a capability gate, drives the install Tools (which run under `bun` on any OS, not a shell), wires integration per-harness (honest about what each gets), then runs Setup → Interview.
 
-A terminal shortcut runs fully offline from the same release directory (the sbx sandbox has deny-all egress):
+A terminal shortcut runs fully offline from the same release directory (a docker-sandbox has no route to GitHub):
 
 ```
 WORKOS_SRC=<release dir> bash <release dir>/install/install.sh

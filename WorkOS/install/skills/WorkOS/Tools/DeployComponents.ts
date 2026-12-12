@@ -138,7 +138,7 @@ function ensurePresent(rel: string, ctx: Ctx): boolean {
 }
 
 /** Is the service's job registered? systemd --user (timer, path or service unit); Linux only. */
-/** Background jobs are systemd --user units; without a user session (the usual sbx case) they cannot load. */
+/** Background jobs are systemd --user units; without a user session (the usual docker-sandbox case) they cannot load. */
 function systemdUserAvailable(): boolean {
   if (process.platform !== "linux") return false;
   try {
@@ -437,7 +437,7 @@ function deploy(component: Component, ctx: Ctx): ComponentResult {
 function main(): void {
   const a = process.argv.slice(2);
   const home = process.env.HOME || homedir(); // public issue #1729, @umair-a11y
-  const configRoot = arg(a, "--config-root") || process.env.CLAUDE_CONFIG_DIR || join(home, ".claude");
+  const configRoot = arg(a, "--config-root") || process.env.CLAUDE_CONFIG_DIR || (process.env.WORKOS_HOME ? join(process.env.WORKOS_HOME, ".claude") : join(home, ".claude"));
   const skillRoot = arg(a, "--skill-root") || join(import.meta.dir, "..");
   const apply = a.includes("--apply");
   const allowDev = a.includes("--allow-dev");
