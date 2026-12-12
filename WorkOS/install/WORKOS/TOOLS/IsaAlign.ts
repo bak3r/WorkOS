@@ -15,7 +15,8 @@
  *                 answered `discuss` block or clean `restate` follows it; two or more open asks
  *                 blocking the same criterion or Feature
  *       deepen:   five or more items in `## Not yet specified` once work has started, with no answered
- *                 `discuss` block in `deepen` mode in the Log
+ *                 `discuss` block in `deepen` mode in the Log; or a thoroughness score below its bar
+ *                 (lib/IsaThoroughness.ts: 7.0 project and system, 5.0 task ISAs started 2026-10-29 or later)
  *     ALIGNED whenever the ISA is complete or frozen. A dated `## Decisions` row naming
  *     "discuss skipped" (the logged principal `proceed`) clears every reason not newer than it.
  *
@@ -41,6 +42,7 @@ import { parseAsks } from "./IsaAsks";
 import { phaseHasWorkStarted } from "./ascent";
 import { getWorkosDir } from "./Paths";
 import { getPrincipalName } from "../../hooks/lib/identity";
+import { scoreText } from "./lib/IsaThoroughness";
 
 export type Mode = "discover" | "align" | "deepen";
 export type Depth = "quick" | "full";
@@ -236,6 +238,14 @@ export function alignmentStatus(text: string, path: string): Status {
   const deepened = blocks.some((b) => b.source === "discuss" && blockMode(b.body) === "deepen" && discussAnswered(b.body));
   if (fog.length >= FOG_THRESHOLD && phaseHasWorkStarted(fm.phase) && !deepened) {
     reasons.push({ mode: "deepen", text: `${fog.length} items still in Not yet specified while ${fm.phase}` });
+  }
+
+  // Thoroughness (ISAFormat § Thoroughness): an ISA scored below its bar owes a deepen round built from its gaps.
+  // Undated, so a "discuss skipped" Decisions row clears it like the other standing reasons.
+  const t = scoreText(text, path);
+  if (t.applies && t.score < t.bar) {
+    const top = t.gaps.slice(0, 2).map((g) => g.text).join("; ");
+    reasons.push({ mode: "deepen", text: `thoroughness ${t.score}/10 is below the ${t.bar.toFixed(1)} bar (${top}); \`IsaThorough.ts score\` lists every gap` });
   }
 
   const skip = latestSkip(text);

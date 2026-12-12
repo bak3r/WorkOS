@@ -546,6 +546,24 @@ Signals the file cannot show also owe a round: a Rate verdict of DISCUSS-FIRST, 
 
 **Measured.** `bun WORKOS/TOOLS/IsaAlign.ts stats` counts Discuss, Restate and ask activity across every ISA and how many owe a round now; the AlgorithmNudge hook names an owed `align` or `deepen` round when an edit lands on an ISA whose status carries one (its articulation row covers a missing ladder; advisory, once per file per session per day).
 
+### Thoroughness: the score that pulls Discuss in
+
+The thoroughness score identifies gaps in the stated ideal state and tells Discuss where to deepen it. `bun WORKOS/TOOLS/IsaThorough.ts score <isa>` scores how thoroughly an ISA articulates its ideal state, 0–10, and lists every gap as a question. `IsaAlign.ts status` reads the same score, so an ISA below its bar owes a `deepen` round through the alignment loop (§ Articulation Log), with no second trigger.
+
+| Dimension | Weight | Deducted when |
+|---|---|---|
+| Coverage | 0.30 | L3, L2 bullets or L1 (where the scale requires them) are missing; there are no criteria; an L2 bullet shares no content word with any criterion |
+| Precision | 0.30 | a criterion uses a vague word with no number (`fast`, `robust`, `seamless`, `intuitive`, `properly`, `appropriate` and the rest of `VAGUE_WORDS`; quoted, backticked and all-caps words are exempt); a criterion has no non-manual Test Strategy row; there is no anti-criterion |
+| Accuracy | 0.15 | a backticked file path in the descriptive sections (Ideal State, Problem, Vision, Principles, Constraints, Dependencies, Harness, Out of Scope) or in a closed criterion does not exist. Paths resolve from the ISA's folder and its parent, its repo root, the config root, `WORKOS` and `WORKOS/USER`; a path no base can place, and an absolute path outside the filesystem roots (a URL route), is skipped, never counted |
+| Coherence | 0.15 | the ladder shape check (`IsaLadder.ts check`) fails; the ladder reads from the floor; a project or system ISA has no Decisions |
+| Unknowns | 0.10 | each live `## Not yet specified` item or open `ask` costs a tenth |
+
+The score is the weighted mean times `0.5 + 0.5 × min(coverage, precision)`, so a ladder with no testable criteria stays thin however tidy the rest is. **The bar is 7.0 for project and system ISAs and 5.0 for task ISAs.** Completed and frozen ISAs, and task ISAs started before 2026-10-29, are never held to it. Gaps are listed weakest dimension first.
+
+**Code only in WorkOS.** The score is deterministic code and costs nothing. Upstream's `score --judge` Assay pass is not ported (WorkOS has no Assay engine); a judged read of the same questions can run through `Skill("Assay")` by hand.
+
+**What a low score sets off.** Discuss `deepen` takes the gap list as its frontier and answers what the record can before asking: the code and repo, prior sessions and memory, the ticket, and Errata complaints about the project. Only what lives in the principal's head reaches them, in one round, direction and taste questions asked open and fact-shaped ones led by my recommendation. Development's Build runs `IsaThorough.ts gate <isa>` before its first edit: a project or system ISA below the bar stops Build until the round runs or a `discuss skipped` Decisions row dated that day is logged. `IsaThorough.ts sweep` scores every ISA in a scope, thinnest first. `score --write` stamps the frontmatter `thoroughness:` key (`"7.8/10 (bar 7.0, 2026-10-29)"`) and nothing else.
+
 ### Feature blocks (v2.16.0) — the exact shape
 
 When the work has distinct features, `## Features` holds the criteria as blocks. Each block is a `### F<n> · <name>` heading, a one-line `Why:`, a one-line `Reach:` when the feature is something a person uses and the ISA has `## Harness` (v2.30.0), then the ISCs:

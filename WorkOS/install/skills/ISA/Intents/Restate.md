@@ -30,7 +30,7 @@ Confirms the direction before a new project or a changed direction is built: the
 - **Whenever L3 changes structurally** (a `refined:` row in Decisions that changes the destination, not the wording).
 - **When the drift check returns `divergent`**, after the fix, so the principal sees the corrected direction.
 - **When the principal asks:** `Skill("ISA", "restate <isa-path>")`, "restate this", "what do you think I want?", "say it back to me".
-- Skip it on trivial task ISAs, where the one-line L3 already sits in the conversation, and when the principal says `proceed` or "just build it" (log a `Decisions` row naming the skip).
+- Skip it on trivial task ISAs, where the one-line L3 already sits in the conversation, and when the principal says `proceed` or "just build it" (log a dated `Decisions` row containing the words `restate skipped` and their words, e.g. `- 2026-11-03: restate skipped — <principal>: "just build it"`).
 
 ## Gotchas
 

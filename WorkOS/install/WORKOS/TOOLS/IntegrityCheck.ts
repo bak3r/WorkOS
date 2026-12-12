@@ -42,6 +42,7 @@
  *   bun IntegrityCheck.ts              # human report, all checks
  *   bun IntegrityCheck.ts --json       # structured JSON
  *   bun IntegrityCheck.ts --quiet      # findings only (suppress OK lines)
+ *   bun IntegrityCheck.ts --no-stamp   # same checks, writes nothing (no last-run, last-pass or runs.jsonl)
  *   bun IntegrityCheck.ts --deep       # append the deep-audit invocation hint
  *   bun IntegrityCheck.ts --help
  *
@@ -79,6 +80,7 @@ Usage: bun IntegrityCheck.ts [flags]
 Flags:
   --json     Structured JSON output
   --quiet    Suppress OK lines; findings only
+  --no-stamp Run every check and write nothing (no last-run, last-pass or runs.jsonl)
   --deep     Print how to run the 12-agent deep audit (does not run agents)
   --help     This message
 
@@ -90,6 +92,9 @@ Exit codes: 0 clean, 1 blocking findings, 2 scan error`);
 }
 const jsonOutput = args.includes('--json');
 const quiet = args.includes('--quiet');
+// --no-stamp: a read-only run. It must not move the change-window anchor or self-stamp a pass,
+// so a check run from a test, a review or a sandbox leaves MEMORY/STATE/integrity as it was.
+const noStamp = args.includes('--no-stamp');
 const deep = args.includes('--deep');
 const verbose = args.includes('--verbose');
 
@@ -1768,7 +1773,7 @@ const exitCode = scanErrors.length > 0 ? 2 : totalBlocking > 0 ? 1 : 0;
 // ── Stamp this run (always — success or findings, the run itself is the anchor) ──
 // last-pass.json (clean-pass stamp, version-bump gate) is the workflow's job and
 // only written after a clean/triaged pass; last-run.json records that /ic RAN.
-try {
+if (!noStamp) try {
   mkdirSync(STATE_DIR, { recursive: true });
   let head = '';
   try { head = execFileSync('git', ['-C', CLAUDE_DIR, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim(); } catch {}
