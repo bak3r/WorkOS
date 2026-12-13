@@ -52,6 +52,7 @@ First bring your clone up to date on the host (`git -C <clone> pull`). Then say:
 - **WorkOS only.** The installer no longer takes over an older install of the upstream project, and the upstream name appears nowhere in the payload (a test keeps it that way).
 - **3.0.2: Anthropic only, no telemetry.** The last code paths for other model vendors are gone, and Claude Code's own telemetry and error reports are off by default (`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`).
 - **3.0.3: install works in locked-down temp setups.** `install.sh` creates its temp folder under `$TMPDIR`, so a sandbox that blocks the macOS per-user temp folder no longer stops the bootstrap.
+- **3.0.4: install and update only from a local clone.** WorkOS never downloads itself. `install.sh` reads the git clone it sits in (or `WORKOS_SRC`) and refuses anything that is not a clone; an update compares your install with the clone's version. Update the clone on the host with `git pull`.
 
 It leaves out what needs macOS, a second AI vendor, a scheduler or personal data: Pulse, voice and texting, the multi-vendor workers and researchers, Fleet, Replay, Census and the other personal-life systems. The full list is in `sync/reports/v8.761.0-to-v10.0.215.1-plan.md`.
 

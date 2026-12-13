@@ -43,7 +43,7 @@ WorkOS is the AI harness that moves your work from its current state to its idea
 
 **Canonical thesis:** `WORKOS/DOCUMENTATION/WorkOs/WorkOsThesis.md` — read this first when any framing question comes up. This architecture doc describes *how* the OS is built; the thesis doc describes *what* the OS is for.
 
-**Version:** WorkOS 3.0.3 | Algorithm v10.1.0 | Cortex (Memory) v8.4.0
+**Version:** WorkOS 3.0.4 | Algorithm v10.1.0 | Cortex (Memory) v8.4.0
 
 ---
 
