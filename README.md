@@ -50,6 +50,7 @@ Say: **"Read `<path>/WorkOS/Workflows/Update.md` and update WorkOS."**
 - **Synced with upstream 10.0.215.1.** The newer Constitution and Algorithm, its gates and ISA format, memory and proof, and the skills that are useful for work.
 - **Model fallback.** Where the sandbox does not offer Fable, the top model rung uses Opus.
 - **WorkOS only.** The installer no longer takes over an older install of the upstream project, and the upstream name appears nowhere in the payload (a test keeps it that way).
+- **3.0.2: Anthropic only, no telemetry.** The last code paths for other model vendors are gone, and Claude Code's own telemetry and error reports are off by default (`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`).
 
 It leaves out what needs macOS, a second AI vendor, a scheduler or personal data: Pulse, voice and texting, the multi-vendor workers and researchers, Fleet, Replay, Census and the other personal-life systems. The full list is in `sync/reports/v8.761.0-to-v10.0.215.1-plan.md`.
 
