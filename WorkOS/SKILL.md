@@ -33,6 +33,7 @@ Both come from the skill's own single sources of truth — `INSTALL.md` at the s
 | `interview`, "onboard me", "run the interview", work TELOS capture | `Workflows/Interview.md` |
 | `doctor`, "check my install", "what's broken", "what capabilities are live" | run `bun <configRoot>/WORKOS/TOOLS/Doctor.ts` (see `INSTALL.md`) |
 | `update`, "update WorkOS", after a version bump | `Workflows/Update.md` |
+| `verify`, "verify the install", "are all files installed", "check the files" | `Workflows/Verify.md` (runs `Tools/Verify.ts`, read-only) |
 | `uninstall`, "remove WorkOS", "roll back the install", "undo WorkOS" | `Workflows/Uninstall.md` (backed by `Tools/Rollback.ts`) |
 
 `doctor` is the one tool-backed route — it needs no workflow because `Doctor.ts` is self-describing: it prints the four capability states (live / broken / declined / stale) and the exact fix command for anything broken. Relay its table, offer the fix it names, and honor `decline` — a declined capability is a legitimate way to run WorkOS, never a defect to nag about.

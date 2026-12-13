@@ -394,7 +394,7 @@ function main(): void {
     console.log(JSON.stringify({
       ok: false,
       blockers: [
-        `payload at ${payloadInstall} is bootstrap-only (no system trees: ${missingTrees.join(", ")}) — run \`bash ${join(skillRoot, "install", "install.sh")}\` to fetch the full release payload, then re-run this overlay`,
+        `payload at ${payloadInstall} is bootstrap-only (no system trees: ${missingTrees.join(", ")}) — run the bootstrap from the local WorkOS clone (\`bash <clone>/WorkOS/install/install.sh\`) to place the full payload, then re-run this overlay`,
       ],
     }, null, 2));
     process.exit(1);
@@ -402,7 +402,7 @@ function main(): void {
   if (missingTrees.length > 0) {
     console.log(JSON.stringify({
       ok: false,
-      blockers: [`payload at ${payloadInstall} is incomplete — missing system tree(s): ${missingTrees.join(", ")}. Re-fetch the release payload before overlaying.`],
+      blockers: [`payload at ${payloadInstall} is incomplete — missing system tree(s): ${missingTrees.join(", ")}. Re-run the bootstrap from the local WorkOS clone (\`bash <clone>/WorkOS/install/install.sh\`) before overlaying.`],
     }, null, 2));
     process.exit(1);
   }

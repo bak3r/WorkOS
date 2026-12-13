@@ -183,6 +183,8 @@ The `max` rung (`WORKOS/TOOLS/models.ts`, `EFFORT_MODEL.max`) and the `Max` agen
 
 Run the **Setup** workflow (`Workflows/Setup.md`) to finish integration and verify with real evidence, then the **Interview** workflow (`Workflows/Interview.md`): name the assistant, capture work identity, team and process, stack, projects and work goals (TELOS), pull in any sources your human offers, and regenerate the TELOS summary. By the end, the config tree is populated.
 
+Before you call the install done, check every file landed: `bun Tools/Verify.ts --config-root <configRoot>` (read-only; `Workflows/Verify.md` explains each result and its fix). It compares every installed file with this version's release manifest and exits 0 only when nothing is missing, stale or broken.
+
 Close the install run with `bun Tools/InstallRun.ts finish`.
 
 ### 10. Rollback — undo the whole install

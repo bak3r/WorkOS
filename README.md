@@ -35,6 +35,10 @@ Built for Docker Sandboxes, and it works on any Linux or macOS Claude Code setup
 
 > ⚠️ The default settings turn on auto mode, because they're meant for an isolated sandbox. On a normal machine, check `WorkOS/install/settings.system.json` before you install.
 
+## Checking an install
+
+Say: **"Read `<clone>/WorkOS/Workflows/Verify.md` and verify my WorkOS install."** Or run `bun <config root>/skills/WorkOS/Tools/Verify.ts` yourself. It is read-only, and it checks every installed file against the release's sha256 manifest. Each file is reported as ok, missing, stale (left over from an older release) or edited. It also checks hook registrations and `CLAUDE.md`.
+
 ## Upgrading from an older WorkOS
 
 First bring your clone up to date on the host (`git -C <clone> pull`). Then say: **"Read `<clone>/WorkOS/Workflows/Update.md` and update WorkOS from `<clone>`."**
