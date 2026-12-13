@@ -33,10 +33,9 @@ bash ~/.claude/skills/Interceptor/Tools/Capture.sh --current
 
 - **`--save`** — writes bytes to disk (Capture.sh resolves the path to `$WORKOS_DOWNLOADS_DIR` (default `~/Downloads/` when unset), the PREFERENCES home for review artifacts) and strips `dataUrl` from the result. Without it the WebP rides the response inline.
 - **`--format webp`** — re-encodes at the SW boundary via OffscreenCanvas. ~5–8× smaller than PNG at q=85 with no measurable VLM accuracy loss. Default WebP quality is 85; PNG/JPEG default to 92.
-- **`--target-max-long-edge 1568`** — clamps the rasterized canvas long edge to 1568 px, Anthropic Sonnet's auto-resize ceiling. Pixels above that ceiling get downscaled by the API anyway. Vendor ceilings:
+- **`--target-max-long-edge 1568`** — clamps the rasterized canvas long edge to 1568 px, Anthropic Sonnet's auto-resize ceiling. Pixels above that ceiling get downscaled by the API anyway. Model ceilings:
   - Sonnet — 1568 px
   - Opus — 2576 px
-  - OpenAI — normalizes to 2048-then-768
 - **`--quality 85`** — WebP quality. Empirically no measurable VLM accuracy loss vs PNG.
 
 ## When to override the default

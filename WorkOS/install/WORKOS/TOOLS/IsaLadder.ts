@@ -18,7 +18,7 @@
  *   snapshot --out <file> [--list …]                  record criteria/phase/progress/goal hashes
  *   verify-invariants --snapshot <file>               prove a migration changed none of them
  *   verify-commit <repo> <commit>                     same proof per ISA.md in one commit (parent vs commit), immune to later edits
- *   migrate <isa...> | --list … [--full] [--vendor v] [--level l] [--concurrency n] [--dry-run]
+ *   migrate <isa...> | --list … [--full] [--level l] [--concurrency n] [--dry-run]
  *                                                     write the ladder (model authors L3/L2, and L1 with --full)
  *   drift <isa...> | --list … [--out file]            criteria-only restatement vs stated L3
  *   doc-sweep                                         live docs must not tell a writer to create `## Goal`
@@ -406,7 +406,7 @@ Rules:
 Reply with JSON only: {"l3": "...", "l2_sentence": "...", "l2_bullets": ["...","...","...","..."], "l1": "..."} and omit keys you were not asked for.`;
 
 /** Ask a model for only the ladder levels that are missing or invalid; valid levels a human wrote are kept verbatim. */
-async function authorWords(path: string, text: string, keep: Partial<LadderWords>, opts: { full: boolean; vendor: string; level: string }): Promise<LadderWords> {
+async function authorWords(path: string, text: string, keep: Partial<LadderWords>, opts: { full: boolean; level: string }): Promise<LadderWords> {
   const { inference } = await import("./Inference");
   const wantL3 = !keep.l3;
   const wantL2 = isaNeedsL2(path, text) && !keep.l2_sentence;
@@ -420,7 +420,6 @@ async function authorWords(path: string, text: string, keep: Partial<LadderWords
       userPrompt: `Write these keys: ${asks.join(", ")}.${attempt > 1 ? " Your previous reply broke a rule: L3 and the L2 lead must each be exactly one sentence, and L2 must have exactly four bullets." : ""}\n\nISA:\n\n${clipped}`,
       level: opts.level as never,
       expectJson: true,
-      vendor: opts.vendor as never,
       timeout: wantL1 ? 240_000 : 120_000,
     });
     if (!r.success || !r.parsed) continue;
@@ -555,10 +554,10 @@ async function driftOne(path: string): Promise<Record<string, unknown>> {
   ].join("\n");
   if (!L.l3) return { path, verdict: "no-l3" };
   if (!criteria.trim()) return { path, verdict: "no-criteria", stated: L.l3 };
-  const r1 = await judgeText({ systemPrompt: RESTATE_SYSTEM, userPrompt: fitCriteria(criteria, 40_000), level: "medium", expectJson: true, vendor: "openai", timeout: 120_000 });
+  const r1 = await judgeText({ systemPrompt: RESTATE_SYSTEM, userPrompt: fitCriteria(criteria, 40_000), level: "medium", expectJson: true, timeout: 120_000 });
   const inferred = (r1.parsed as { l3?: string } | undefined)?.l3;
   if (!inferred) return { path, verdict: "error", error: r1.error ?? "no restatement" };
-  const r2 = await judgeText({ systemPrompt: JUDGE_SYSTEM, userPrompt: `STATED: ${L.l3}\n\nINFERRED: ${inferred}`, level: "medium", expectJson: true, vendor: "anthropic", timeout: 120_000 });
+  const r2 = await judgeText({ systemPrompt: JUDGE_SYSTEM, userPrompt: `STATED: ${L.l3}\n\nINFERRED: ${inferred}`, level: "medium", expectJson: true, timeout: 120_000 });
   const j = r2.parsed as { verdict?: string; reason?: string } | undefined;
   return { path, stated: L.l3, inferred, verdict: j?.verdict ?? "error", reason: j?.reason ?? r2.error, ...(children.length ? { children } : {}) };
 }
@@ -610,7 +609,7 @@ function targets(args: string[], unreadable?: string[]): string[] {
     if (which === "system" || which === "project" || which === "task") return discover(which, unreadable);
     throw new Error(`--list needs system|project|task|all, got ${which}`);
   }
-  const valued = new Set(["--out", "--snapshot", "--vendor", "--level", "--concurrency"]);
+  const valued = new Set(["--out", "--snapshot", "--level", "--concurrency"]);
   return args.filter((a, j) => !a.startsWith("--") && !(j > 0 && valued.has(args[j - 1]!))).map((p) => resolve(p));
 }
 function flag(args: string[], name: string, dflt: string): string {
@@ -718,7 +717,7 @@ async function main(): Promise<number> {
     case "migrate": {
       const unreadable: string[] = [];
       const paths = targets(args, unreadable);
-      const opts = { full: args.includes("--full"), vendor: flag(args, "--vendor", "openai"), level: flag(args, "--level", "medium") };
+      const opts = { full: args.includes("--full"), level: flag(args, "--level", "medium") };
       const dry = args.includes("--dry-run");
       let done = 0, skipped = 0;
       const failed: string[] = [];

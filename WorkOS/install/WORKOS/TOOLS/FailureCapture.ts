@@ -95,8 +95,8 @@ function contentToText(content: unknown): string {
 /**
  * Redact secret-shaped strings before any capture is written to disk.
  * Self-contained (no import) so it can't be broken by an upstream module and
- * survives every release layout. Shapes mirror hooks/lib/egress-class-core.ts
- * SECRET_VALUE_SHAPES plus common auth/env/JWT forms. Added for discussion #1365.
+ * survives every release layout. Shapes cover the common vendor key forms (the
+ * ones a pasted log or env dump carries) plus auth/env/JWT forms. Discussion #1365.
  */
 const SECRET_SHAPES: RegExp[] = [
   /\bsk-[A-Za-z0-9][A-Za-z0-9_-]{18,}/g,              // OpenAI / Anthropic / OpenRouter sk-* keys

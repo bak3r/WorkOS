@@ -59,7 +59,7 @@ export interface DispatchSummary {
   agent: string;
   /** The model id the dispatch ran on. Null when it cannot be resolved — never the carrier by default. */
   model: string | null;
-  vendor: "anthropic" | "openai" | "google" | "xai" | null;
+  vendor: "anthropic" | null;
   /** The Agent description, or the first 80 characters of the Worker task. */
   description: string | null;
 }
@@ -205,7 +205,7 @@ export function validateErratum(e: unknown, systems: readonly string[] = SYSTEMS
   return errs;
 }
 
-const DISPATCH_VENDORS = new Set(["anthropic", "openai", "google", "xai"]);
+const DISPATCH_VENDORS = new Set(["anthropic"]);
 
 /** context.dispatches is optional: absent or null is valid; an array must hold well-formed summaries. */
 function validateDispatches(d: unknown): string[] {
