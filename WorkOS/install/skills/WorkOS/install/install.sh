@@ -292,7 +292,7 @@ fi
 
 # ─── Step 3: Fetch the WorkOS release ────────────────────────────
 step "3/5  Fetching WorkOS ${WORKOS_TAG}"
-TMP_DIR="$(mktemp -d -t workos-install-XXXXXX)"
+TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/workos-install-XXXXXX")"
 # The EXIT trap also restores the backed-up skill if we die MID-PLACEMENT —
 # command failure alone was handled, but SIGINT/SIGTERM during the copy left
 # no active skill despite the transactional promise (Forge audit, 2026-07-30).
