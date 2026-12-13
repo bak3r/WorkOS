@@ -22,7 +22,8 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync } fr
 import { execFileSync } from "node:child_process";
 import { dirname, join, relative } from "node:path";
 import { homedir } from "node:os";
-import { detectDevTree, isTestFile, mergeHooks, retireHooks, type RetiredHook } from "./InstallEngine";
+import { detectDevTree, isTestFile, mergeHooks, rebaseHookCommands, rebaseOwnHooks, retireHooks, type RetiredHook } from "./InstallEngine";
+import { isDefaultConfigRoot } from "./lib/root-twin";
 import { atomicWriteText } from "./lib/atomic-write";
 import { Classifier } from "./lib/inventory";
 import { Ledger } from "./lib/ledger";
@@ -79,7 +80,13 @@ function main(): void {
     console.log(JSON.stringify({ ok: false, error: `payload hooks.json not found at ${hooksJsonPath}` }, null, 2));
     process.exit(1);
   }
-  const incoming = JSON.parse(readFileSync(hooksJsonPath, "utf-8"))?.hooks ?? {};
+  const shipped = JSON.parse(readFileSync(hooksJsonPath, "utf-8"))?.hooks ?? {};
+  // hooks.json names the root $HOME/.claude. On any other config root (docker-sandbox, a repo
+  // mounted at its host path) that is Claude Code's own dir with no WorkOS in it, so every hook
+  // would fail "file not found": register them at the real root, as env.WORKOS_DIR and the
+  // statusline already are. The default root keeps $HOME/.claude, byte-identical to before.
+  const relocated = !isDefaultConfigRoot(process.env.HOME || homedir(), configRoot);
+  const incoming = relocated ? rebaseHookCommands(shipped, configRoot).hooks : shipped;
 
   // The hook SCRIPTS (*.hook.ts|sh + lib/**) live beside hooks.json in the payload.
   // Merging hooks.json into settings.json wires commands that point at these files,
@@ -110,7 +117,9 @@ function main(): void {
   }
   const existingHooks = (settings.hooks && typeof settings.hooks === "object" ? settings.hooks : {}) as Record<string, never>;
 
-  const { merged: withNew, added, skipped } = mergeHooks(existingHooks as never, incoming);
+  // An install made before hooks were rebased still registers its own hooks at $HOME/.claude: move them.
+  const { hooks: existingRebased, rebased } = relocated ? rebaseOwnHooks(existingHooks as never, shipped, configRoot) : { hooks: existingHooks, rebased: 0 };
+  const { merged: withNew, added, skipped } = mergeHooks(existingRebased as never, incoming);
 
   // Hooks WorkOS no longer ships, and registrations it no longer makes: drop them so an
   // updated install stops running them. OverlaySystem moves the untouched files to the backup.
@@ -135,7 +144,7 @@ function main(): void {
     process.exit(1);
   }
 
-  const report = { ok: true, apply, settingsPath, added, skipped, retired, events: Object.keys(merged).length, hooksDestDir, hookFiles };
+  const report = { ok: true, apply, settingsPath, added, skipped, rebased, retired, events: Object.keys(merged).length, hooksDestDir, hookFiles };
 
   if (!apply) {
     console.log(JSON.stringify({ ...report, dryRun: true, note: "no changes written; re-run with --apply after permission" }, null, 2));
@@ -166,7 +175,7 @@ function main(): void {
     hookFilesCopied++;
   }
 
-  ledger.beforeWrite(settingsPath, "settings-key", `hooks: +${added} WorkOS registration(s), -${retired.length} retired`);
+  ledger.beforeWrite(settingsPath, "settings-key", `hooks: +${added} WorkOS registration(s), ${rebased} moved to ${configRoot}, -${retired.length} retired`);
   settings.hooks = merged;
   // Atomic — a kill mid-write would leave the user with no settings.json at all
   // (public PR #1643, @elhoim)

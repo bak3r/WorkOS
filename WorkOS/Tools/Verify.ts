@@ -39,6 +39,7 @@ import { join } from "node:path";
 import { isTestFile } from "./InstallEngine";
 import { findBlock } from "./lib/claude-md";
 import { commandRefs, loadWorkosManifests, matchTemplate } from "./lib/inventory";
+import { isDefaultConfigRoot } from "./lib/root-twin";
 
 type Status = "ok" | "missing" | "stale" | "edited";
 type Area = "skill" | "skills" | "runtime" | "hooks" | "agents" | "commands";
@@ -177,6 +178,7 @@ export function verify(root: string, skillRoot: string, home = process.env.HOME 
 
   // settings.json: every command a hook runs must exist.
   const sp = join(root, "settings.json");
+  const homeIsRoot = isDefaultConfigRoot(home, root);
   if (existsSync(sp)) {
     try {
       const j = JSON.parse(readFileSync(sp, "utf8"));
@@ -184,6 +186,8 @@ export function verify(root: string, skillRoot: string, home = process.env.HOME 
         for (const g of groups ?? []) for (const h of g?.hooks ?? []) {
           if (typeof h?.command !== "string") continue;
           r.hooks.registered++;
+          // On a relocated root, $HOME/.claude is Claude Code's own dir, not this install: the hook cannot start.
+          if (!homeIsRoot && /(^|[\s"'`=;&|(])(~|\$HOME|\$\{HOME\})\/\.claude\//.test(h.command)) { r.hooks.brokenRefs.push(`$HOME/.claude is not this config root  (${h.command})`); continue; }
           // Only what the command RUNS must exist; a .json it reads or writes (settings.user.json in the
           // USER tree, the settings it regenerates) says nothing about the install.
           for (const ref of commandRefs(h.command, root, home)) if (!ref.endsWith(".json") && !existsSync(join(root, ref))) r.hooks.brokenRefs.push(`${ref}  (${h.command})`);
@@ -191,7 +195,7 @@ export function verify(root: string, skillRoot: string, home = process.env.HOME 
       }
     } catch (e) { r.problems.push(`settings.json does not parse: ${String(e)}`); }
   }
-  if (r.hooks.brokenRefs.length) r.problems.push(`settings.json: ${r.hooks.brokenRefs.length} hook commands point at a file that does not exist`);
+  if (r.hooks.brokenRefs.length) r.problems.push(`settings.json: ${r.hooks.brokenRefs.length} hook commands cannot start (missing file, or $HOME/.claude on a relocated root: run InstallHooks.ts --apply)`);
   if (by.get("hooks")!.installed && r.hooks.registered === 0) r.warnings.push("hook files are installed but settings.json registers none (run InstallHooks.ts --apply)");
 
   const cm = join(root, "CLAUDE.md");

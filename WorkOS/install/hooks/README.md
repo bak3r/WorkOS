@@ -632,7 +632,7 @@ When modifying ANY hook:
 
 ### Permission Requests
 
-No hook answers PermissionRequest. Check: `echo '{"hook_event_name":"PermissionRequest","tool_name":"Bash","tool_input":{"command":"ls"}}' | bun hooks/Safety.hook.ts` prints nothing (`hooks/Safety.test.ts` holds this).
+No hook answers PermissionRequest. Check: `echo '{"hook_event_name":"PermissionRequest","tool_name":"Bash","tool_input":{"command":"ls"}}' | bun hooks/Safety.hook.ts` prints nothing (the Safety hook test in the WorkOS repo holds this; tests are not installed).
 
 ---
 

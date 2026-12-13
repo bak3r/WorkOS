@@ -819,6 +819,60 @@ export function mergeHooks(existing: HooksMap, incoming: HooksMap): { merged: Ho
   return { merged, added, skipped };
 }
 
+/** `~/.claude`, `$HOME/.claude` or `${HOME}/.claude` as a whole path token in a shell command. */
+const HOME_ROOT_TOKEN = /(^|[\s"'`=;&|(])(?:~|\$HOME|\$\{HOME\})\/\.claude(?=\/|$|[\s"'`;&|)])/g;
+
+/** `root` as a shell word: bare when it is plain, single-quoted when it holds anything a shell would split or expand. */
+function shellRoot(root: string): string {
+  return /^[A-Za-z0-9_./+:@%-]+$/.test(root) ? root : `'${root.replace(/'/g, `'\\''`)}'`;
+}
+
+/**
+ * Point hook commands at the real config root. hooks.json names the root `$HOME/.claude`, which is
+ * right only when the config root IS `$HOME/.claude`. On a relocated root (docker-sandbox:
+ * `$WORKOS_HOME/.claude`, or a repo mounted at the same path as on the host) `$HOME/.claude` is
+ * Claude Code's own config dir with no WorkOS in it, so every hook fails with "file not found"
+ * unless something links the two. `env.WORKOS_DIR` and the statusline already use the absolute root;
+ * this makes hooks match. Callers pass only WorkOS's own registrations, never the user's. Pure.
+ */
+export function rebaseHookCommands(hooks: HooksMap, configRoot: string): { hooks: HooksMap; rebased: number } {
+  const out: HooksMap = JSON.parse(JSON.stringify(hooks ?? {}));
+  const root = shellRoot(configRoot.replace(/\/+$/, ""));
+  let rebased = 0;
+  for (const groups of Object.values(out)) {
+    if (!Array.isArray(groups)) continue;
+    for (const g of groups) for (const h of Array.isArray(g.hooks) ? g.hooks : []) {
+      if (typeof h.command !== "string") continue;
+      const next = h.command.replace(HOME_ROOT_TOKEN, (_m, pre: string) => `${pre}${root}`);
+      if (next !== h.command) { h.command = next; rebased++; }
+    }
+  }
+  return { hooks: out, rebased };
+}
+
+/**
+ * Rewrite, in place in a copy, the existing registrations that are WorkOS's own (their normalized
+ * command equals one hooks.json ships) onto the real root, so an install made before hooks were
+ * rebased stops pointing at `$HOME/.claude`. Any other entry is left exactly as it is. Pure.
+ */
+export function rebaseOwnHooks(existing: HooksMap, shipped: HooksMap, configRoot: string): { hooks: HooksMap; rebased: number } {
+  const own = new Set<string>();
+  for (const groups of Object.values(shipped ?? {})) for (const g of Array.isArray(groups) ? groups : []) {
+    for (const h of Array.isArray(g.hooks) ? g.hooks : []) if (typeof h.command === "string") own.add(normalizeCommand(h.command));
+  }
+  const out: HooksMap = JSON.parse(JSON.stringify(existing ?? {}));
+  let rebased = 0;
+  for (const groups of Object.values(out)) {
+    if (!Array.isArray(groups)) continue;
+    for (const g of groups) for (const h of Array.isArray(g.hooks) ? g.hooks : []) {
+      if (typeof h.command !== "string" || !own.has(normalizeCommand(h.command))) continue;
+      const r = rebaseHookCommands({ x: [{ hooks: [h] }] }, configRoot);
+      if (r.rebased) { h.command = r.hooks.x[0].hooks![0].command; rebased++; }
+    }
+  }
+  return { hooks: out, rebased };
+}
+
 /** A retired hook: its file name, or the file plus the events whose registration alone is retired (the hook still runs elsewhere). */
 export type RetiredHook = string | { file: string; events?: string[] };
 

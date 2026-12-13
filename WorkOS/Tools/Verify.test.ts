@@ -98,3 +98,24 @@ describe("verify", () => {
     expect(run(root).version).toBeNull();
   });
 });
+
+describe("verify on a relocated root", () => {
+  test("a hook registered at $HOME/.claude cannot start when the root is elsewhere", () => {
+    const root = mkdtempSync(join(tmpdir(), "verify-reloc-"));
+    tmp.push(root);
+    const data = mkdtempSync(join(tmpdir(), "verify-relocdata-"));
+    tmp.push(data);
+    put(data, "workos-9.9.9.sha256", `# version 9.9.9\n${sha("s\n")}  WorkOS/SKILL.md\n`);
+    process.env.WORKOS_RELEASE_MANIFESTS = data;
+    put(root, "WORKOS/VERSION", "9.9.9\n");
+    put(root, "skills/WorkOS/SKILL.md", "s\n");
+    put(root, "hooks/A.hook.ts", "a\n");
+    put(root, "CLAUDE.md", "# WorkOS 9.9.9\n");
+    put(root, "settings.json", JSON.stringify({ hooks: { Stop: [{ hooks: [{ type: "command", command: "$HOME/.claude/hooks/A.hook.ts" }] }] } }));
+    const bad = verify(root, "/x", "/some-other-home");
+    expect(bad.hooks.brokenRefs.length).toBe(1);
+    expect(bad.ok).toBe(false);
+    put(root, "settings.json", JSON.stringify({ hooks: { Stop: [{ hooks: [{ type: "command", command: `${root}/hooks/A.hook.ts` }] }] } }));
+    expect(verify(root, "/x", "/some-other-home").ok).toBe(true);
+  });
+});

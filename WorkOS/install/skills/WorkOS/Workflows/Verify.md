@@ -39,7 +39,7 @@ Exit 0 means installed correctly; edited files are warnings only. Exit 1 means s
 |---|---|
 | missing or stale files in skills, runtime, hooks, agents or commands | Run the update again from the local clone (`Workflows/Update.md`); its overlay restores them. A brand-new install that is missing files: re-run `DeployCore.ts --apply` (Setup step 4.5). |
 | missing files in skill | Re-run the bootstrap from the local clone: `bash <clone>/WorkOS/install/install.sh`. |
-| a hook command points at a missing file | Re-run `InstallHooks.ts --apply` after the overlay; it removes retired registrations. |
+| a hook command points at a missing file, or at `$HOME/.claude` on a relocated root (docker-sandbox) | Re-run `InstallHooks.ts --apply`. It removes retired registrations, and on a root that is not `$HOME/.claude` it moves WorkOS hooks to the absolute root path, like `env.WORKOS_DIR` and the statusline. |
 | CLAUDE.md has no WorkOS block | `bun Tools/ActivateImports.ts --apply`. |
 | edited files | Usually your own changes, which updates keep on purpose. Check each one; if a `<file>.new` sits beside it, merge it as in Update step 3. |
 | no manifest for the version | The skill and the install marker come from different releases: re-run the bootstrap from the clone. |

@@ -54,7 +54,7 @@ Path-default-first, fail-closed, mark-only-the-exceptions:
 ## Enforcement
 
 - **Single vendor by construction** — no non-Anthropic inference tool or agent ships in this fork, so there is no second route to gate.
-- `EgressClassGuard` — the upstream PreToolUse Bash gate that blocked over-ceiling payloads to the (now removed) broker route; retired in WorkOS 2.0.0 (`hooks/retired.json`). Its leftover library (`hooks/lib/egress-class-core.ts`, `hooks/lib/data-classification.ts`, which classified the OpenRouter/GLM route) is removed too; nothing imported it.
+- `EgressClassGuard` — the upstream PreToolUse Bash gate that blocked over-ceiling payloads to the (now removed) broker route; retired in WorkOS 2.0.0 (`hooks/retired.json`). Its leftover library (the egress-class-core and data-classification libraries, which classified the OpenRouter/GLM route) is removed too; nothing imported it.
 - `WORKOS/USER/CONFIG/data-classification.json` — path-default glob table.
 - The sandbox's deny-all egress policy is the outer wall: anything not explicitly allowed cannot leave.
 
