@@ -27,8 +27,8 @@
 
 ## Get started
 
-1. Put this repo somewhere Claude Code can read it.
-2. In a session, say: **"Read `<path>/WorkOS/INSTALL.md` and install WorkOS for me."**
+1. Clone this repo (`git clone`) somewhere Claude Code can read it. WorkOS installs only from a local clone and never downloads anything itself.
+2. In a session, say: **"Read `<clone>/WorkOS/INSTALL.md` and install WorkOS for me."**
 3. The installer shows every change before it makes it, then asks you a few questions about your work.
 
 Built for Docker Sandboxes, and it works on any Linux or macOS Claude Code setup. Needs `bun`, `rg` and `jq`.
@@ -37,7 +37,7 @@ Built for Docker Sandboxes, and it works on any Linux or macOS Claude Code setup
 
 ## Upgrading from an older WorkOS
 
-Say: **"Read `<path>/WorkOS/Workflows/Update.md` and update WorkOS."**
+First bring your clone up to date on the host (`git -C <clone> pull`). Then say: **"Read `<clone>/WorkOS/Workflows/Update.md` and update WorkOS from `<clone>`."**
 
 - Files you never changed are replaced with the new versions.
 - A file you edited is kept, with the new version next to it as `<file>.new`.

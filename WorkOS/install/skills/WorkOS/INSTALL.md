@@ -8,16 +8,16 @@ WorkOS is AI-native, so the install is too. You hand this file (or its link) to 
 
 ## For you (the human) — 10 seconds
 
-Point your AI — Claude Code, or any coding assistant that can read files and run commands — at this file in your local release directory:
+WorkOS installs from a **local clone of the WorkOS git repository**, never from a download. Clone it on the host (or `git pull` an existing clone) first. Then point your AI — Claude Code, or any coding assistant that can read files and run commands — at this file in that clone:
 
-> **Read `<release dir>/INSTALL.md` and install WorkOS for me.**
+> **Read `<clone>/WorkOS/INSTALL.md` and install WorkOS for me.**
 
 That's the primary path. Your AI reads the rest of this page and installs WorkOS for you.
 
-Prefer a terminal? The bootstrap runs fully offline from the same local release directory:
+Prefer a terminal? The bootstrap reads the same clone and touches no network:
 
 ```
-WORKOS_SRC=<release dir> bash <release dir>/install/install.sh
+bash <clone>/WorkOS/install/install.sh
 ```
 
 Everything below is written for the AI doing the install.
@@ -39,12 +39,12 @@ Do not begin a partial install you can't finish.
 ### 1. Prerequisites
 
 - **bun ≥ 1.2.21** runs the install tools (they're TypeScript), and the hooks use Bun's built-in `Bun.YAML`, which older bun lacks. Check `bun --version`. In a docker-sandbox it comes from `kits/workos` (`sbxc --workos <dir>`); if it's missing there, stop and say the sandbox was not started with `--workos`, rather than trying to download it (GitHub is not reachable once the sandbox runs).
-- **A local release directory.** The sandbox has no route to GitHub, so install from a release directory already on disk (`WORKOS_SRC`).
+- **A local clone of the WorkOS repository.** WorkOS never downloads itself: install from a git clone already on disk (the sandbox has no route to GitHub anyway). `install.sh` refuses a directory that is not a git clone.
 - **docker-sandbox:** the config root is `$WORKOS_HOME/.claude`, a host directory `kits/workos` mounts and links into `~/.claude`. Install there, never into `~/.claude`, then run `workos-link`. Details: `Workflows/Setup.md` "Sandbox (docker-sandbox) notes".
 
-### 2. Get the release and detect the environment
+### 2. Use the local clone and detect the environment
 
-Use the local release directory you were given. Then, from the WorkOS skill directory, run:
+Use the local clone you were given (`<clone>`); the WorkOS skill directory is `<clone>/WorkOS`. From that directory, run:
 
 ```
 bun Tools/DetectEnv.ts

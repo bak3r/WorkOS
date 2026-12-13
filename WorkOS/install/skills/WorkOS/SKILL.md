@@ -26,15 +26,15 @@ The install + onboarding surface for **WorkOS** — a work operating system for 
 
 WorkOS is distributed as **one self-contained skill** — the `WorkOS/` directory is the *entire* distribution. Everything ships inside it: the orchestrator (`SKILL.md`, `Workflows/`, `Tools/`), the whole-system payload under `install/`, and the one-line bootstrap at `install/install.sh`. **Nothing ships outside the skill** — no release-root `install.sh`, no `.claude/` clone.
 
-**The primary install is AI-native: give `INSTALL.md` (in the local release directory) to your AI and say "install this."** WorkOS is AI-native, so the install is too — your AI installs WorkOS on your OS and harness, with permission at each step. It's the same document a human can read and follow. `INSTALL.md` opens with a capability gate, drives the install Tools (which run under `bun` on any OS, not a shell), wires integration per-harness (honest about what each gets), then runs Setup → Interview.
+**The primary install is AI-native: give `INSTALL.md` (in your local clone of the WorkOS repository) to your AI and say "install this."** WorkOS is AI-native, so the install is too — your AI installs WorkOS on your OS and harness, with permission at each step. It's the same document a human can read and follow. `INSTALL.md` opens with a capability gate, drives the install Tools (which run under `bun` on any OS, not a shell), wires integration per-harness (honest about what each gets), then runs Setup → Interview.
 
-A terminal shortcut runs fully offline from the same release directory (a docker-sandbox has no route to GitHub):
+A terminal shortcut reads the same local clone and nothing else. WorkOS never downloads itself; update the clone on the host with `git pull` (a docker-sandbox has no route to GitHub):
 
 ```
-WORKOS_SRC=<release dir> bash <release dir>/install/install.sh
+bash <clone>/WorkOS/install/install.sh
 ```
 
-Both come from the skill's own single sources of truth — `INSTALL.md` at the skill root, `install/install.sh` for the shell path (which hands off to the agentic `/WorkOS setup`). Two versions coexist and mean different things: the frontmatter `version:` is this skill's own **component** line (bumped by the maintainer-side `BumpSkillVersions`, which does not ship in the release), while the **distribution** version — what a user means by "WorkOS 7.x" — is the GitHub release tag and the `WORKOS_RELEASES/<version>/` parent dir. Never read the component line as the release number. The payload (skills, hooks, system prompt, Algorithm, docs, runtime tools) rides along under `install/` and is placed during setup, with permission.
+Both come from the skill's own single sources of truth — `INSTALL.md` at the skill root, `install/install.sh` for the shell path (which hands off to the agentic `/WorkOS setup`). Two versions coexist and mean different things: the frontmatter `version:` is this skill's own **component** line (bumped by the maintainer-side `BumpSkillVersions`, which does not ship in the release), while the **distribution** version — what a user means by "WorkOS 7.x" — is the release tag in the repository and the `install/WORKOS/VERSION` marker of the local clone. Never read the component line as the release number. The payload (skills, hooks, system prompt, Algorithm, docs, runtime tools) rides along under `install/` and is placed during setup, with permission.
 
 ## Workflow Routing
 
@@ -66,7 +66,7 @@ Default flow (`/WorkOS setup`): **Setup phase** (system integration) → transit
 
 ## Gotchas
 
-- **The frontmatter `version:` is the COMPONENT line, not the release.** Claude Code ignores it; the maintainer-side `BumpSkillVersions` (not shipped) maintains it at the source repo. The DISTRIBUTION version is the tag + `WORKOS_RELEASES/<version>/` + the `install.sh` fetch.
+- **The frontmatter `version:` is the COMPONENT line, not the release.** Claude Code ignores it; the maintainer-side `BumpSkillVersions` (not shipped) maintains it at the source repo. The DISTRIBUTION version is the release tag + the clone's `install/WORKOS/VERSION`, which `install.sh` reads from the local clone.
 - **`install.sh` is non-destructive by design.** It installs only the WorkOS skill and backs up only a prior WorkOS skill — never the user's other skills, hooks, or config. The whole point is "bolt on, don't take over."
 - **Hooks are installed imperatively, with permission.** A bare skill cannot auto-wire hooks; the setup workflow writes them into the user's harness explicitly, after showing what changes.
 - **Config is `.toml`, never `.yaml`.** `WorkosConfig.ts` reads TOML; the legacy `.yaml` template was retired 2026-06-19.

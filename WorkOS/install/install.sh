@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ═══════════════════════════════════════════════════════════════════
-#   WorkOS — One-Line Bootstrap Installer
-#   WORKOS_REPO=<owner/name> bash install.sh   (or WORKOS_SRC=<dir> — see below)
+#   WorkOS — Bootstrap Installer (local clone only)
+#   bash <clone>/WorkOS/install/install.sh        (or WORKOS_SRC=<clone> bash install.sh)
 #
 #   Unlike a whole-harness install, this does NOT clobber your setup.
 #   It drops the WorkOS skill into your existing harness, then hands off
@@ -11,89 +11,52 @@
 #   wires hooks — adapting to YOUR OS and harness as it goes.
 #
 #   What this script does (the bootstrap only):
-#     1. Verifies prerequisites (curl, bash, tar; offers to install bun)
+#     1. Verifies prerequisites (bash, tar; offers to install bun)
 #     2. Detects your harness + any existing WorkOS install (no clobber)
-#     3. Fetches the latest WorkOS release (or uses $WORKOS_SRC locally)
+#     3. Reads WorkOS from a LOCAL CLONE of the WorkOS git repository
 #     4. Places the WorkOS skill additively into your skills dir
 #     5. Hands off to `/WorkOS setup` (the agentic onboarding)
 #
-#   Local/offline install (no network):
-#     WORKOS_SRC=/path/to/WORKOS_RELEASES/<version> bash install.sh
-#
-#   Supply-chain handling — best-effort, and honest about where it stops
-#   (public issue #1726, @rpriven; fallback tag: #1694):
-#     • COMMIT-PINNED DOWNLOAD. Resolving a tag and then downloading
-#       archive/refs/tags/<tag>.tar.gz are two separate requests, and a tag can
-#       be force-moved in between (that is exactly how this repo publishes, see
-#       CreateRelease). So we resolve the tag to its commit SHA and download
-#       archive/<sha>.tar.gz — what was resolved is what is fetched. If SHA
-#       resolution fails we fall back to the tag tarball and SAY SO out loud.
-#     • CHECKSUM. GitHub publishes no checksum for these generated tarballs, so
-#       nothing here can verify the download against an upstream signature —
-#       full supply-chain verification is not achievable from this script alone.
-#       What it does: download to a file, sha256 it BEFORE extracting, and print
-#       the digest. Set WORKOS_EXPECTED_SHA256=<hex> to hard-fail on a mismatch,
-#       using a value obtained out of band (a prior install, another machine,
-#       someone you trust). Caveat worth knowing: GitHub does not guarantee its
-#       generated archives are byte-stable forever — a server-side compression
-#       change alters the digest without the content changing. Compare digests
-#       across machines at the same point in time, not against an old note.
+#   Source: always a local git clone, never a download. WorkOS does not fetch
+#   anything from GitHub (or anywhere else) to install or update; the sandbox it
+#   targets has no route out. Get a newer version by updating the clone on the
+#   host (`git -C <clone> pull`, or check out a release tag), then run this
+#   script again. The clone is:
+#     • WORKOS_SRC, when set — the clone's root (the directory holding .git
+#       and the WorkOS/ skill dir); or else
+#     • the clone this script sits in (<clone>/WorkOS/install/install.sh).
+#   A directory that is not a git clone, or carries no WorkOS VERSION marker,
+#   is refused. The installed copy under <config root>/skills/WorkOS/ is not a
+#   clone, so run the script from the clone (or set WORKOS_SRC).
 # ═══════════════════════════════════════════════════════════════════
 set -euo pipefail
 
-# ─── Release resolution — always the latest published release ─────
-# No pin: this resolves the newest GitHub Release at run time, so every new
-# release reaches every installer with zero edits here. Override with
-# WORKOS_VERSION=x.y.z (or WORKOS_TAG=vx.y.z) to force a specific version.
-# Resolution order: (1) the releases/latest HTML redirect — NOT subject to the
-# anonymous API rate limit (60/hr/IP) that made the old API-only path fail on
-# shared IPs; (2) the GitHub API; (3) a stamped fallback tag, WITH a warning.
-# WORKOS_FALLBACK_TAG is stamped to the release version by EmitSkill at emit
-# time — never edit it by hand, and never trust it silently (2026-07-12: a
-# rate-limited API call silently installed v7.0.0 after v7.1.1 had shipped).
-# The value in SOURCE still has to name a real release: EmitSkill only rewrites
-# it on the emit path, and it had drifted to v7.3.2, a tag that was never
-# published — so any source-run install that reached the fallback 404'd
-# (public issue #1694). Corrected to the newest published release.
-# Repo owner/name is parameterized — there is no default remote; pass
-# WORKOS_REPO=<owner/name> for a network install, or WORKOS_SRC=<dir> (preferred).
-WORKOS_REPO="${WORKOS_REPO:-OWNER/REPO}"
-WORKOS_FALLBACK_TAG="v3.0.3"
-if [ -n "${WORKOS_VERSION:-}" ]; then
-  WORKOS_TAG="v${WORKOS_VERSION}"
-elif [ -n "${WORKOS_SRC:-}" ] || [ "$WORKOS_REPO" = "OWNER/REPO" ]; then
-  # Local install (the normal path in a deny-all sandbox): no network probe.
-  # The tag is only a label here; the files come from WORKOS_SRC, so read the
-  # version that source actually carries. The stamped fallback is only for a
-  # source with no VERSION marker (2026-11-24: a 2.0.0 source was announced as
-  # "Fetching WorkOS v1.0.0" because the label came from the old bootstrap).
-  SRC_VERSION=""
-  if [ -n "${WORKOS_SRC:-}" ] && [ -f "${WORKOS_SRC}/${WORKOS_RELEASE_SUBPATH:-WorkOS}/install/WORKOS/VERSION" ]; then
-    SRC_VERSION="$(tr -d '[:space:]' < "${WORKOS_SRC}/${WORKOS_RELEASE_SUBPATH:-WorkOS}/install/WORKOS/VERSION")"
-  fi
-  WORKOS_TAG="${WORKOS_TAG:-${SRC_VERSION:+v$SRC_VERSION}}"
-  WORKOS_TAG="${WORKOS_TAG:-$WORKOS_FALLBACK_TAG}"
-elif [ -z "${WORKOS_TAG:-}" ]; then
-  # 1) Redirect probe: github.com/<repo>/releases/latest 302s to .../releases/tag/vX.Y.Z
-  WORKOS_TAG="$(curl -fsSLI -o /dev/null -w '%{url_effective}' \
-    "https://github.com/${WORKOS_REPO}/releases/latest" 2>/dev/null \
-    | sed -n 's|.*/releases/tag/||p' || true)"
-  # 2) API fallback (rate-limited for anonymous callers, so it's second)
-  if [ -z "$WORKOS_TAG" ]; then
-    WORKOS_TAG="$(curl -fsSL "https://api.github.com/repos/${WORKOS_REPO}/releases/latest" 2>/dev/null \
-      | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1 || true)"
-  fi
-  # 3) Stamped fallback — loud, never silent
-  if [ -z "$WORKOS_TAG" ]; then
-    WORKOS_TAG="$WORKOS_FALLBACK_TAG"
-    echo "WARNING: could not resolve the latest release from GitHub (network/rate limit)." >&2
-    echo "WARNING: installing pinned fallback ${WORKOS_FALLBACK_TAG} — a newer release may exist." >&2
-    echo "WARNING: re-run later, or force one with WORKOS_VERSION=x.y.z" >&2
-  fi
+# Where the WorkOS skill dir lives inside the clone:
+WORKOS_RELEASE_SUBPATH="${WORKOS_RELEASE_SUBPATH:-WorkOS}"
+# ─── Source resolution — a local clone, nothing else ─────────────
+if [ -z "${WORKOS_SRC:-}" ]; then
+  # <clone>/WorkOS/install/install.sh → <clone>
+  SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  WORKOS_SRC="$(cd "$SELF_DIR/../.." && pwd)"
 fi
-# Harden the resolved tag before it is used ANYWHERE: it flows into a download
-# URL and file paths below. A hostile release name or env override (e.g.
-# $'v1\n...') must never reach those sinks, so allow only GitHub's tag charset
+WORKOS_SRC="${WORKOS_SRC%/}"
+if [ ! -e "$WORKOS_SRC/.git" ]; then
+  printf 'FATAL: %s is not a local clone of the WorkOS repository (no .git).\n' "$WORKOS_SRC" >&2
+  printf 'FATAL: clone the WorkOS repo on the host, then run <clone>/%s/install/install.sh (or set WORKOS_SRC=<clone>).\n' "$WORKOS_RELEASE_SUBPATH" >&2
+  exit 1
+fi
+SRC_VERSION_FILE="$WORKOS_SRC/$WORKOS_RELEASE_SUBPATH/install/WORKOS/VERSION"
+if [ ! -f "$SRC_VERSION_FILE" ]; then
+  printf 'FATAL: no WorkOS VERSION marker at %s — is %s a WorkOS clone?\n' "$SRC_VERSION_FILE" "$WORKOS_SRC" >&2
+  exit 1
+fi
+# The tag is a label only: the version the clone actually carries.
+WORKOS_TAG="v$(tr -d '[:space:]' < "$SRC_VERSION_FILE")"
+# The clone's commit, for the record (git may be absent; the label then omits it).
+WORKOS_COMMIT="$(git -C "$WORKOS_SRC" rev-parse HEAD 2>/dev/null || true)"
+# Harden the version label before it is used ANYWHERE: it flows into messages
+# and file names below. A hostile VERSION marker (e.g.
+# $'1\n...') must never reach those sinks, so allow only a tag charset
 # and reject empty. Runs before the first interpolation on purpose.
 case "$WORKOS_TAG" in
   ""|*[!A-Za-z0-9._-]*)
@@ -102,13 +65,6 @@ case "$WORKOS_TAG" in
     exit 1 ;;
 esac
 WORKOS_VERSION="${WORKOS_TAG#v}"
-# Only an explicit override is honoured here — the default URL is built in Step
-# 3, after the tag has been pinned to the commit SHA it resolved to.
-WORKOS_TARBALL_URL="${WORKOS_TARBALL_URL:-}"
-# Where the WorkOS skill dir lives inside the release tree:
-WORKOS_RELEASE_SUBPATH="${WORKOS_RELEASE_SUBPATH:-WorkOS}"
-# Local source override — point at a WORKOS_RELEASES/<version> dir to install offline.
-WORKOS_SRC="${WORKOS_SRC:-}"
 # Target skills dir (auto-detected below; override to force).
 WORKOS_SKILLS_DIR="${WORKOS_SKILLS_DIR:-}"
 DRY_RUN="${DRY_RUN:-0}"
@@ -127,14 +83,6 @@ warn()    { printf "  ${YELLOW}⚠${RESET} %b\n" "$1"; }
 error()   { printf "  ${RED}✗${RESET} %b\n" "$1" >&2; }
 step()    { printf "\n${BOLD}${LIGHT_BLUE}▸ %s${RESET}\n" "$1"; }
 run()     { if [ "$DRY_RUN" = "1" ]; then echo "  [DRY-RUN] $*"; else "$@"; fi; }
-# sha256 of a file using whatever the platform ships — macOS has shasum, most
-# Linux distros have sha256sum, and some have both. Prints the bare hex digest,
-# or nothing at all when neither exists (callers must handle the empty string).
-sha256_of() {
-  if command -v shasum >/dev/null 2>&1; then shasum -a 256 "$1" | awk '{print $1}'
-  elif command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | awk '{print $1}'
-  fi
-}
 
 printf "\n  ${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${RESET}\n"
 printf "  ${BOLD}${DARK_BLUE}Work${BLUE}O${LIGHT_BLUE}S${RESET}   ${BOLD}the work operating system${RESET}      ${DIM}current state ${BLUE}→${DIM} ideal state${RESET}   ${DIM}·${RESET}   ${LIGHT_BLUE}v%s bootstrap${RESET}\n" "$WORKOS_VERSION"
@@ -207,8 +155,6 @@ esac
 
 need() { command -v "$1" >/dev/null 2>&1 && success "$1 ($(command -v "$1"))" || { error "Required: $1"; return 1; }; }
 FAIL=0
-# curl is only needed to fetch a release — a local WORKOS_SRC install runs without it.
-[ -n "$WORKOS_SRC" ] || need curl || FAIL=1
 need bash || FAIL=1
 need tar  || FAIL=1
 [ $FAIL -ne 0 ] && { error "Install the missing prerequisites and re-run."; exit 1; }
@@ -285,21 +231,19 @@ elif [ -z "${CLAUDE_CONFIG_DIR:-}" ] && [ -z "${WORKOS_HOME:-}" ]; then
 fi
 TARGET="$WORKOS_SKILLS_DIR/WorkOS"
 if [ -e "$TARGET" ]; then
-  info "Existing WorkOS skill found — it will be backed up AFTER the new release is fetched."
+  info "Existing WorkOS skill found — it will be backed up AFTER the clone is checked."
 else
   success "No existing WorkOS skill — clean drop-in."
 fi
 
-# ─── Step 3: Fetch the WorkOS release ────────────────────────────
-step "3/5  Fetching WorkOS ${WORKOS_TAG}"
-TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/workos-install-XXXXXX")"
+# ─── Step 3: Read WorkOS from the local clone ────────────────────
+step "3/5  Reading WorkOS ${WORKOS_TAG} from the local clone"
 # The EXIT trap also restores the backed-up skill if we die MID-PLACEMENT —
 # command failure alone was handled, but SIGINT/SIGTERM during the copy left
 # no active skill despite the transactional promise (Forge audit, 2026-07-30).
 PLACEMENT_BACKUP=""
 PLACEMENT_DONE=0
 restore_on_abort() {
-  rm -rf "$TMP_DIR"
   if [ -n "$PLACEMENT_BACKUP" ] && [ "$PLACEMENT_DONE" = "0" ] && [ -d "$PLACEMENT_BACKUP" ]; then
     rm -rf "$TARGET" 2>/dev/null || true
     mv "$PLACEMENT_BACKUP" "$TARGET" 2>/dev/null || true
@@ -312,96 +256,21 @@ restore_on_abort() {
 trap restore_on_abort EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
-if [ -n "$WORKOS_SRC" ]; then
-  info "Local source: ${WORKOS_SRC/#$HOME/~}"
-  SRC_SKILL="$WORKOS_SRC/$WORKOS_RELEASE_SUBPATH"
-  [ -d "$SRC_SKILL" ] || { error "WorkOS skill not found at $SRC_SKILL"; exit 1; }
+info "Local clone: ${WORKOS_SRC/#$HOME/~}"
+SRC_SKILL="$WORKOS_SRC/$WORKOS_RELEASE_SUBPATH"
+[ -d "$SRC_SKILL" ] || { error "WorkOS skill not found at $SRC_SKILL"; exit 1; }
+if [ -n "$WORKOS_COMMIT" ]; then
+  success "Using ${WORKOS_TAG} from the local clone (commit ${WORKOS_COMMIT})"
+  if [ -n "$(git -C "$WORKOS_SRC" status --porcelain 2>/dev/null || true)" ]; then
+    warn "The clone has uncommitted changes — they will be installed as they are."
+  fi
 else
-  info "Downloading ${WORKOS_TAG} (HTTPS, no auth)..."
-  if [ "$WORKOS_REPO" = "OWNER/REPO" ]; then
-    error "Network install needs WORKOS_REPO set (owner/name), or use WORKOS_SRC for a local install."; exit 1
-  fi
-  # Pin the download to the commit the tag pointed at AT RESOLUTION TIME. The
-  # tag→tarball gap is a real window here: releases force-move tags, so the two
-  # requests could disagree. Resolution is read-only, so it runs in dry-run too.
-  WORKOS_COMMIT=""
-  if [ -z "$WORKOS_TARBALL_URL" ]; then
-    # 1) API — the vnd.github.sha media type answers with the bare 40-char SHA.
-    WORKOS_COMMIT="$(curl -fsSL -H 'Accept: application/vnd.github.sha' \
-      "https://api.github.com/repos/${WORKOS_REPO}/commits/${WORKOS_TAG}" 2>/dev/null \
-      | tr -d '[:space:]' || true)"
-    # 2) git ls-remote — no anonymous API rate limit. An annotated tag resolves
-    #    to the tag OBJECT on refs/tags/<tag>, so prefer the ^{} peeled line.
-    if ! printf '%s' "$WORKOS_COMMIT" | grep -qE '^[0-9a-f]{40}$'; then
-      if command -v git >/dev/null 2>&1; then
-        LS_REMOTE="$(git ls-remote "https://github.com/${WORKOS_REPO}.git" \
-          "refs/tags/${WORKOS_TAG}" "refs/tags/${WORKOS_TAG}^{}" 2>/dev/null || true)"
-        # `|| true` on both: a non-matching grep is a normal outcome here, and
-        # under `set -o pipefail` its exit 1 would abort the whole install.
-        WORKOS_COMMIT="$(printf '%s\n' "$LS_REMOTE" | grep '\^{}$' | head -n 1 | cut -f1 || true)"
-        [ -n "$WORKOS_COMMIT" ] || WORKOS_COMMIT="$(printf '%s\n' "$LS_REMOTE" | head -n 1 | cut -f1 || true)"
-        WORKOS_COMMIT="$(printf '%s' "$WORKOS_COMMIT" | tr -d '[:space:]')"
-      fi
-    fi
-    if printf '%s' "$WORKOS_COMMIT" | grep -qE '^[0-9a-f]{40}$'; then
-      WORKOS_TARBALL_URL="https://github.com/${WORKOS_REPO}/archive/${WORKOS_COMMIT}.tar.gz"
-      info "Pinned ${WORKOS_TAG} to commit ${WORKOS_COMMIT}"
-    else
-      WORKOS_COMMIT=""
-      WORKOS_TARBALL_URL="https://github.com/${WORKOS_REPO}/archive/refs/tags/${WORKOS_TAG}.tar.gz"
-      warn "Could not resolve ${WORKOS_TAG} to a commit SHA — downloading the TAG tarball instead."
-      warn "That tag can move between now and the download; check the printed sha256 if that matters to you."
-    fi
-  else
-    info "Using WORKOS_TARBALL_URL override — no commit pinning."
-  fi
-
-  TARBALL="$TMP_DIR/workos-${WORKOS_TAG}.tar.gz"
-  if [ "$DRY_RUN" = "1" ]; then
-    # The download is suppressed, so the postconditions below would abort the
-    # simulation against an empty TMP_DIR (Forge audit, 2026-07-30 — same class
-    # as the install_bun postcondition). Simulate the resolved path.
-    info "[DRY-RUN] Would download $WORKOS_TARBALL_URL, sha256 it, then extract it"
-    SRC_SKILL="$TMP_DIR/[dry-run-extracted]/$WORKOS_RELEASE_SUBPATH"
-    info "[DRY-RUN] Would extract the tarball and resolve the skill at .../$WORKOS_RELEASE_SUBPATH"
-  else
-    # Download to a FILE, hash it, THEN extract — never `curl | tar`, which
-    # extracts bytes nobody ever looked at and leaves nothing to compare.
-    curl -fsSL -o "$TARBALL" "$WORKOS_TARBALL_URL" \
-      || { error "Download failed: $WORKOS_TARBALL_URL"; exit 1; }
-    TARBALL_SHA256="$(sha256_of "$TARBALL")"
-    if [ -n "$TARBALL_SHA256" ]; then
-      printf "\n  ${BOLD}sha256 of the downloaded tarball${RESET}\n  ${BOLD}${LIGHT_BLUE}%s${RESET}\n" "$TARBALL_SHA256"
-      printf "  ${DIM}%s${RESET}\n\n" "$WORKOS_TARBALL_URL"
-    else
-      warn "Neither shasum nor sha256sum is installed — cannot hash the download."
-    fi
-    if [ -n "${WORKOS_EXPECTED_SHA256:-}" ]; then
-      if [ -z "$TARBALL_SHA256" ]; then
-        error "WORKOS_EXPECTED_SHA256 is set but no sha256 tool is available — refusing to install unverified."; exit 1
-      fi
-      EXPECTED_SHA256="$(printf '%s' "$WORKOS_EXPECTED_SHA256" | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]')"
-      if [ "$EXPECTED_SHA256" != "$TARBALL_SHA256" ]; then
-        error "sha256 MISMATCH — refusing to install."
-        error "  expected: $EXPECTED_SHA256"
-        error "  actual:   $TARBALL_SHA256"
-        exit 1
-      fi
-      success "sha256 matches WORKOS_EXPECTED_SHA256"
-    fi
-    tar -xzf "$TARBALL" -C "$TMP_DIR" \
-      || { error "Extraction failed — the download may be truncated or corrupt."; exit 1; }
-    rm -f "$TARBALL"
-    EXTRACTED="$(find "$TMP_DIR" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
-    SRC_SKILL="$EXTRACTED/$WORKOS_RELEASE_SUBPATH"
-    [ -d "$SRC_SKILL" ] || { error "WorkOS skill not in tarball at $WORKOS_RELEASE_SUBPATH"; exit 1; }
-  fi
+  success "Using ${WORKOS_TAG} from the local clone"
 fi
-if [ -n "${WORKOS_COMMIT:-}" ]; then success "Fetched ${WORKOS_TAG} (commit ${WORKOS_COMMIT})"; else success "Fetched ${WORKOS_TAG}"; fi
 
 # Back up the existing skill ONLY now that a usable source is in hand. Doing this
-# in Step 2 meant any Step 3 failure — an unset WORKOS_REPO, a missing local
-# source, a network error — left the user with no active WorkOS skill and a
+# in Step 2 meant any Step 3 failure — a missing skill dir in the clone
+# — left the user with no active WorkOS skill and a
 # backup directory they had to find themselves.
 [ "$DRY_RUN" = "1" ] || ledger_init
 SKILL_REL="skills/WorkOS"

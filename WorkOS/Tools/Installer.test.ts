@@ -416,6 +416,7 @@ describe("stale install runs (2026-11-24 upgrade incident)", () => {
   test("bootstrap over a stale run backs the old skill up, starts a new run, hands off to update", () => {
     const root = mk("stale-sh");
     const src = mk("src");
+    put(src, ".git/HEAD", "ref: refs/heads/main\n"); // a local clone, the only source install.sh takes
     put(src, "WorkOS/SKILL.md", "new skill\n");
     put(src, "WorkOS/install/WORKOS/VERSION", "2.0.0\n");
     put(root, "WORKOS/VERSION", "1.0.0\n");
@@ -429,7 +430,7 @@ describe("stale install runs (2026-11-24 upgrade incident)", () => {
     });
     const out = r.stdout.toString() + r.stderr.toString();
     expect(r.exitCode).toBe(0);
-    expect(out).toContain("Fetching WorkOS v2.0.0");
+    expect(out).toContain("Reading WorkOS v2.0.0 from the local clone");
     expect(out).toContain("/WorkOS update");
     const run = read(root, ".workos-backup/current-run").trim();
     expect(run).not.toBe(OLD_RUN);
@@ -440,6 +441,7 @@ describe("stale install runs (2026-11-24 upgrade incident)", () => {
   test("bootstrap re-run in the same run only deletes an exact copy of the source", () => {
     const root = mk("rerun-sh");
     const src = mk("src2");
+    put(src, ".git/HEAD", "ref: refs/heads/main\n");
     put(src, "WorkOS/SKILL.md", "new skill\n");
     put(src, "WorkOS/install/WORKOS/VERSION", "2.0.0\n");
     put(root, "WORKOS/VERSION", "1.0.0\n");
@@ -453,5 +455,20 @@ describe("stale install runs (2026-11-24 upgrade incident)", () => {
     });
     expect(r.exitCode).toBe(0);
     expect(read(root, `.workos-backup/${run}/skills/WorkOS/SKILL.md`)).toBe("edited after placement\n");
+  });
+
+  test("bootstrap refuses a source that is not a local git clone and changes nothing", () => {
+    const root = mk("noclone-sh");
+    const src = mk("src3");
+    put(src, "WorkOS/SKILL.md", "new skill\n");
+    put(src, "WorkOS/install/WORKOS/VERSION", "2.0.0\n");
+    put(root, "skills/WorkOS/SKILL.md", "old skill\n");
+    const r = Bun.spawnSync(["bash", join(import.meta.dir, "..", "install", "install.sh")], {
+      env: { ...process.env, WORKOS_SRC: src, CLAUDE_CONFIG_DIR: root, CLAUDECODE: "1", WORKOS_INSTALL_RUN: "" },
+    });
+    expect(r.exitCode).toBe(1);
+    expect(r.stderr.toString()).toContain("is not a local clone of the WorkOS repository");
+    expect(read(root, "skills/WorkOS/SKILL.md")).toBe("old skill\n");
+    expect(existsSync(join(root, ".workos-backup"))).toBe(false);
   });
 });
