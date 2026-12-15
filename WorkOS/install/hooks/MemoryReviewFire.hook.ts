@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * @version 2.2.0
+ * @version 2.2.1
  * MemoryReviewFire — Stop hook that owns the WHOLE memory-review cadence.
  *
  * Consolidation (2026-07-11, thinking-system BPE strip): the old design split
@@ -240,7 +240,12 @@ function spawnReviewer(turnsReviewed: number, transcriptPath: string | null): { 
       stdio: "ignore",
       detached: true,
     });
+    // A start that fails (ENOENT, EACCES, EAGAIN) does not throw here in Bun: the child comes back with no pid and an
+    // "error" event on a later tick. Unhandled, that event crashed the hook after it had logged the fire as spawned
+    // with pid=undefined. Ported from upstream 10.0.311.1 (public PR #3159).
+    proc.on("error", () => {});
     proc.unref();
+    if (proc.pid === undefined) return { spawned: false, reason: "spawn-failed: no pid" };
     return { spawned: true, reason: `pid=${proc.pid}` };
   } catch (e) {
     return { spawned: false, reason: `spawn-failed: ${(e as Error)?.message || String(e)}` };

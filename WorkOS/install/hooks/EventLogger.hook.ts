@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * @version 1.0.5
+ * @version 1.0.6
  * EventLogger.hook.ts - Unified observability event logger
  *
  * Consolidation (2026-07-10, {{PRINCIPAL_NAME}}'s hook consolidation): merges FIVE
@@ -43,6 +43,7 @@ import {
   mkdirSync,
   appendFileSync,
   readFileSync,
+  renameSync,
   statSync,
   writeFileSync,
 } from 'fs';
@@ -104,6 +105,46 @@ interface ToolUseInput {
 
 const OBS_DIR = workosPath('MEMORY', 'OBSERVABILITY');
 const ACTIVITY_FILE = join(OBS_DIR, 'tool-activity.jsonl');
+
+// ── One logical read, one row ────────────────────────────────────────────────
+// A large file is read one page at a time, and each page fires PostToolUse, so each became a full row (upstream
+// measured 72k of 86k Read rows in a day repeating the row before it, and tool-activity growing far past its budget).
+// A Read of the same path by the same session and agent within REPEAT_READ_MS of that pair's last Read is the same
+// read and is not appended again; every repeat slides the window, so a long paged read stays one row. The heartbeat
+// and reconcile below still run for every call. Ported from upstream 10.0.311.1.
+export const REPEAT_READ_MS = 5_000;
+const READ_WINDOW_FILE = workosPath('MEMORY', 'STATE', 'tool-activity-read-window.json');
+type ReadWindow = Record<string, { path: string; at: number }>;
+
+/** Pure: is this Read a page of the read already logged for the same session and agent? */
+export function isRepeatRead(prev: { path: string; at: number } | undefined, path: string, at: number): boolean {
+  return prev !== undefined && prev.path === path && at >= prev.at && at - prev.at <= REPEAT_READ_MS;
+}
+
+/** Records this Read in the window file and says whether it repeats the last one. Concurrent writers can lose an entry;
+ *  a lost entry only costs one extra row, never a dropped first read. */
+function repeatRead(data: ToolUseInput, path: string, at: number): boolean {
+  const who = `${typeof data.session_id === 'string' ? data.session_id : ''}|${typeof data.agent_id === 'string' ? data.agent_id : ''}`;
+  let window: ReadWindow = {};
+  try {
+    const raw = JSON.parse(readFileSync(READ_WINDOW_FILE, 'utf8'));
+    if (raw && typeof raw === 'object' && !Array.isArray(raw)) window = raw as ReadWindow;
+  } catch { /* no window yet, or a torn write: start empty */ }
+  const prev = window[who];
+  const repeat = isRepeatRead(prev && typeof prev.path === 'string' && Number.isFinite(prev.at) ? prev : undefined, path, at);
+  const next: ReadWindow = {};
+  for (const [k, v] of Object.entries(window)) {
+    if (v && typeof v.path === 'string' && Number.isFinite(v.at) && at - v.at <= REPEAT_READ_MS) next[k] = v;
+  }
+  next[who] = { path, at };
+  try {
+    mkdirSync(workosPath('MEMORY', 'STATE'), { recursive: true });
+    const tmp = `${READ_WINDOW_FILE}.${process.pid}.tmp`;
+    writeFileSync(tmp, JSON.stringify(next), { mode: 0o600 });
+    renameSync(tmp, READ_WINDOW_FILE);
+  } catch { /* the window is best effort; the row decision above stands */ }
+  return repeat;
+}
 
 const SKILLS_DIR = workosPath('MEMORY', 'SKILLS');
 const EXECUTION_FILE = join(SKILLS_DIR, 'execution.jsonl');
@@ -215,7 +256,9 @@ function handlePostToolUse(raw: string): void {
     };
 
     if (!existsSync(OBS_DIR)) mkdirSync(OBS_DIR, { recursive: true });
-    appendFileSync(ACTIVITY_FILE, JSON.stringify(event) + '\n', 'utf-8');
+    const readPath = toolName === 'Read' && typeof data.tool_input?.file_path === 'string' && data.tool_input.file_path.length > 0
+      ? data.tool_input.file_path : null;
+    if (!(readPath && repeatRead(data, readPath, Date.now()))) appendFileSync(ACTIVITY_FILE, JSON.stringify(event) + '\n', 'utf-8');
 
     // Heartbeat (2026-07-15 reversal of the narrow-bump design): EVERY tool
     // call bumps the session's row (30s debounce inside). The old rule bumped

@@ -26,6 +26,7 @@
 import { getClaudeDir } from "./Paths";
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { isOutOfScope } from "./lib/CheckScope";
 
 const ROOT = getClaudeDir();
 const DEFAULT_SCAN = ["hooks", "WORKOS/TOOLS", "WORKOS/ATLAS", "skills"];
@@ -103,6 +104,7 @@ function walk(dir: string, acc: string[] = []): string[] {
   if (!existsSync(dir)) return acc;
   for (const e of readdirSync(dir)) {
     if (SKIP_DIRS.has(e)) continue;
+    if (isOutOfScope(relative(ROOT, join(dir, e)))) continue; // CheckScope: synced skills, skill trash, installer backups
     const p = join(dir, e);
     let st;
     try { st = statSync(p); } catch { continue; } // dangling symlink — not this tool's problem

@@ -29,6 +29,7 @@ import { readFileSync, statSync, existsSync, readdirSync, realpathSync } from 'f
 import { join, resolve, dirname, relative, extname, sep } from 'path';
 import { execSync } from 'child_process';
 import { homedir } from "node:os";
+import { OUT_OF_SCOPE_DIRS } from './lib/CheckScope';
 
 const HOME = process.env.HOME ?? process.env.USERPROFILE ?? homedir();
 const CLAUDE_DIR = getClaudeDir();
@@ -73,6 +74,7 @@ const EXCLUDE_DIR_NAMES = new Set([
 
 // Top-level path segments (relative to CLAUDE_DIR) that are entirely ignored.
 const EXCLUDE_PATH_PREFIXES = [
+  ...OUT_OF_SCOPE_DIRS,          // CheckScope: synced skills, skill trash, the install payload, installer backups
   'WORKOS/MEMORY',
   'skills/WorkOS/install',     // the release payload the bootstrap carries; its deployed copies are checked where they live
   'WORKOS/USER/MEMORY',        // post-Phase-G symlink target — MEMORY moved into the user's private USER-data repo (2026-05-22→23)

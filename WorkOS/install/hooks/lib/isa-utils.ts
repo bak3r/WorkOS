@@ -23,6 +23,7 @@ import { createHash } from 'crypto';
 import { workosPath } from './paths';
 import { appendWorkEvents, diffRegistry, foldToSnapshot, readLiveRegistry, workEventsPath } from './work-events';
 import { PHASE_TO_ASCENT, ascentTag, deriveAscent, isRunActive } from '../../WORKOS/TOOLS/ascent';
+import { uniKey } from '../../WORKOS/TOOLS/lib/UnicodeKey';
 
 // ── v6.9.0: Resume After Complete tunables ────────────────────────────────
 // Constants live here per v6.9.0 doctrine "Tunable Parameters" section.
@@ -1261,11 +1262,8 @@ export function upsertSession(sessionUUID: string, sessionName: string, task: st
         const now = new Date();
         const pad = (n: number) => n.toString().padStart(2, '0');
         const datePrefix = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}00`;
-        const taskSlug = (task || sessionName || 'session')
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, '-')
-          .replace(/^-|-$/g, '')
-          .slice(0, 40);
+        // Accents fold ("Šenčur" → "sencur"); other scripts keep a hash suffix (upstream 10.0.311.1, discussion #3107).
+        const taskSlug = uniKey(task || sessionName || 'session', { max: 40, fallback: 'session' });
         slug = `${datePrefix}_${taskSlug}`;
       }
 

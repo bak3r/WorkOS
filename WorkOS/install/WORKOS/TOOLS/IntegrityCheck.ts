@@ -61,6 +61,7 @@ import { findRuleDuplicates } from './lib/rule-duplication';
 import { ASCENT, type AscentState } from './ascent';
 import { homedir } from "node:os";
 import { isNotMeasured } from './lib/not-measured';
+import { outOfScopeFindArgs } from './lib/CheckScope';
 
 const HOME = process.env.HOME ?? process.env.USERPROFILE ?? homedir();
 const CLAUDE_DIR = getClaudeDir();
@@ -174,6 +175,8 @@ function findFiles(root: string, extraArgs: string[]): string[] {
       // system — their internal files are vendor-owned and get overwritten
       // on plugin updates, so their broken refs are not ours to fix.
       '-o', '-path', '*/Plugins/cache', '-o', '-path', '*/Plugins/marketplaces',
+      // Trees CheckScope names (synced skills, the harness's skill trash, installer backups).
+      ...outOfScopeFindArgs(root),
       ')', '-prune', '-o',
       ...extraArgs, '-print',
     ], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });

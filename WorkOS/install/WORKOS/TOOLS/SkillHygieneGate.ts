@@ -45,6 +45,7 @@ import { tmpdir } from "node:os";
 import { PATTERN_ALLOWLIST_FILES } from "../../hooks/lib/containment-zones";
 import { confinedPath } from "./lib/Boundary";
 import { getClaudeDir, workosPath } from "./Paths"; // public issue #1974 @sabo961, PR #1918 @PigLardLord
+import { isOutOfScope, outOfScopeRgGlobs } from "./lib/CheckScope";
 
 const args = process.argv.slice(2);
 const jsonOutput = args.includes("--json");
@@ -191,6 +192,7 @@ function scanSetArgs(only: string | null): string[] {
   const a = ["--hidden", "--no-ignore"];
   if (only) a.push("-g", `${only}/**`);
   for (const g of EXCLUDE_GLOBS) a.push("-g", g);
+  for (const g of outOfScopeRgGlobs("skills")) a.push("-g", g); // CheckScope: synced skills, skill trash, the install payload
   return a;
 }
 
@@ -353,7 +355,7 @@ export function unscannedSymlinks(dirArg: string, only: string | null, tracked: 
       if (e.isSymbolicLink()) {
         const why = unscannedBecause(full);
         if (why !== null && (tracked === null || tracked.has(relative(skillsDir, full)))) out.push({ file: relative(skillsDir, full), line: 1, pattern: "symlink-unscanned", excerpt: why });
-      } else if (e.isDirectory() && !EXCLUDED_DIR_NAMES.has(e.name)) walk(full);
+      } else if (e.isDirectory() && !EXCLUDED_DIR_NAMES.has(e.name) && !isOutOfScope(join("skills", relative(skillsDir, full)))) walk(full);
     }
   };
   walk(only ? join(skillsDir, only) : skillsDir);

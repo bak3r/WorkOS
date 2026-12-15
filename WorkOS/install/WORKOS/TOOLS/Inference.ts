@@ -411,10 +411,10 @@ async function inferenceAttempt(options: InferenceOptions, modelOverride?: strin
         // when the LLM wraps a JSON array inside markdown or explanatory text
         // that happens to contain braces. By trying both candidates and
         // validating with JSON.parse, we handle arrays and objects reliably.
-        const objectMatch = output.match(/\{[\s\S]*\}/);
-        const arrayMatch = output.match(/\[[\s\S]*\]/);
-
-        for (const candidate of [objectMatch?.[0], arrayMatch?.[0]]) {
+        // The candidates are found by position (first opener to last closer), the same spans the greedy patterns
+        // matched: on a reply of many openers and no closer those patterns backtracked in quadratic time and held the
+        // event loop for seconds. Ported from upstream 10.0.311.1.
+        for (const candidate of [jsonSpan(output, "{", "}"), jsonSpan(output, "[", "]")]) {
           if (!candidate) continue;
           try {
             const parsed = JSON.parse(candidate);
@@ -476,6 +476,12 @@ async function inferenceAttempt(options: InferenceOptions, modelOverride?: strin
  * logs to stderr so a silent "always falling back" state is visible in
  * observability.
  */
+/** The text from the first `open` to the last `close`, or undefined: what /\{[\s\S]*\}/ matched, in linear time. */
+export function jsonSpan(output: string, open: string, close: string): string | undefined {
+  const a = output.indexOf(open), b = output.lastIndexOf(close);
+  return a >= 0 && b > a ? output.slice(a, b + 1) : undefined;
+}
+
 export async function inference(options: InferenceOptions): Promise<InferenceResult> {
   const level = normalizeLevel(options.level);
   const config = LEVEL_CONFIG[level];

@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * @version 1.5.1
+ * @version 1.5.2
  */
 // Normalize env path vars Claude Code may inject unexpanded — literal $HOME/${HOME}
 // in WORKOS_DIR/WORKOS_CONFIG_DIR/PROJECTS_DIR resolves to a shadow dir (#1404 / PR #1451, author jbmml).
@@ -1438,6 +1438,15 @@ function resolveIndex(indexPath: string, allowStale: boolean): IndexMeta {
  */
 export function refreshIndex(opts: { indexPath?: string } = {}): { rebuilt: boolean; generation: string; reason: string; error?: string } {
   const indexPath = opts.indexPath ?? RETRIEVER_INDEX_PATH;
+  // Single-flight walk: every session's turn end runs this, and many walks at once saturated the machine upstream
+  // (31 at once). While one walks, the rest skip; the next turn end catches any write the running walk missed.
+  // Ported from upstream 10.0.311.1.
+  const walk = acquireRebuildLock(`${indexPath}.walk.lock`);
+  if (!walk) return { rebuilt: false, generation: readGeneration(), reason: "walking" };
+  try { return refreshUnderWalk(indexPath); } finally { releaseRebuildLock(walk); }
+}
+
+function refreshUnderWalk(indexPath: string): { rebuilt: boolean; generation: string; reason: string; error?: string } {
   const fingerprint = freshFingerprint();
   const generation = readGeneration();
   const meta = loadIndexMeta(indexPath);

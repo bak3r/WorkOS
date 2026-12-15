@@ -1,10 +1,10 @@
 {
   "agents/ClaudeResearcher.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "7be165f39f57a59106305283b2c679412d9b8fb2",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "8abc186597252a81ebb9f0dde3f014a25f648efb",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "agents/Fable.md": {
     "as": "skip",
@@ -260,10 +260,10 @@
   },
   "hooks/EventLogger.hook.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "f3eda8802f4104bb5decc272108d3f4d0ab779be",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "2b596ce47ed91244bd7dd3b5cd7a27119a635ccb",
+    "reason": "Partial port of 10.0.311.1 done by hand (WorkOS 3.0.8): the fix that applies to WorkOS is in; the rest of the upstream change is for code WorkOS does not ship.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "hooks/FormatGate.hook.ts": {
     "as": "keep-local",
@@ -323,10 +323,10 @@
   },
   "hooks/hooks.json": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "ee51a80f90357767acfbe0f6696c734deb76d9c1",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "2999c2a66398328a87cf1b635ef4ae22833e2b14",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "hooks/IntegrityCheck.hook.ts": {
     "as": "keep-local",
@@ -386,10 +386,10 @@
   },
   "hooks/KittyEnvPersist.hook.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "77258ec9ce880e0870c23c9078d771d798bf44c8",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "a5dcb4e1a522933d2f52cb59f3002fab4e673ec0",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "hooks/KnowledgeWriteGuard.hook.ts": {
     "as": "keep-local",
@@ -617,10 +617,10 @@
   },
   "hooks/lib/identity.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "2599ee185571adc5061a2bd69104d514d0885dcd",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "ffe5b82b46c991eefcc1d9d13c4f880ff31491fd",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "hooks/lib/intent-voice.ts": {
     "as": "skip",
@@ -639,9 +639,9 @@
   "hooks/lib/isa-utils.ts": {
     "as": "keep-local",
     "target": "v10.0.311.1",
-    "localSha": "52285f9bf09595958abd4234eb700d183700074e",
-    "reason": "Hand-ported 10.0.311.1 (#3195): harness-injected turns never become a session's task. CRITERIA_HEADING_RE import (#3087) and uniKey (#3107) not taken.",
-    "at": "2026-12-15T12:55:40.803Z"
+    "localSha": "4d3b8a1c3fe8d1c5b3ce997ef2771789a4c6ddb0",
+    "reason": "Partial port of 10.0.311.1 done by hand (WorkOS 3.0.8): the fix that applies to WorkOS is in; the rest of the upstream change is for code WorkOS does not ship.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "hooks/lib/label-redact.ts": {
     "as": "skip",
@@ -694,10 +694,10 @@
   },
   "hooks/lib/notification-channel.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "7762e96d673de25c2ad7839a0638dae0af1f6582",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "hooks/lib/notifications.ts": {
     "as": "keep-local",
@@ -904,10 +904,10 @@
   },
   "hooks/lib/system-file-guard-core.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "2ca4275a739b2acf239d0d1fe9cc8f4dcac9be97",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "hooks/lib/system-surfaces.ts": {
     "as": "keep-local",
@@ -974,10 +974,10 @@
   },
   "hooks/lib/work-config.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "a6a71d43a45c315d3fbf182a3436fb72f4403c99",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "hooks/lib/work-events.ts": {
     "as": "keep-local",
@@ -1002,10 +1002,10 @@
   },
   "hooks/LoadMemory.hook.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "0f468db7663730de2ca7236631c76c750896840b",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "hooks/LoopDetector.hook.ts": {
     "as": "keep-local",
@@ -1030,10 +1030,10 @@
   },
   "hooks/MemoryReviewFire.hook.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "f2417f29cd770139cfd47f2a8ef279f6f35008b8",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "ef286e9b214da8c6cd806269e516bb34e73f7168",
+    "reason": "Partial port of 10.0.311.1 done by hand (WorkOS 3.0.8): the fix that applies to WorkOS is in; the rest of the upstream change is for code WorkOS does not ship.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "hooks/MemoryTurnStart.hook.ts": {
     "as": "keep-local",
@@ -1072,10 +1072,10 @@
   },
   "hooks/PostToolObserver.hook.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "f4b338a15f2086db50992da6c34e4fd55d498196",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "hooks/PromptProcessing.hook.ts": {
     "as": "keep-local",
@@ -1093,10 +1093,10 @@
   },
   "hooks/README.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "5483b444a2e122e09c684a470c3d2bdbac96ed10",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "10bfea3e26198e292831c22e460607e4e18c26b5",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "hooks/ReminderRouter.hook.ts": {
     "as": "keep-local",
@@ -1121,10 +1121,10 @@
   },
   "hooks/SessionCleanup.hook.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "6bbe3c60cd354120ba20d92df0fe4e9866461290",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "hooks/SessionEndMaintenance.hook.ts": {
     "as": "skip",
@@ -1177,10 +1177,10 @@
   },
   "hooks/TimeContext.hook.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "7b7be0e238e820267eeddefcaaac0bd1892c2aa5",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "hooks/TurnOutcome.hook.ts": {
     "as": "skip",
@@ -1219,10 +1219,10 @@
   },
   "install.sh": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "73a8bda361ea50f02266db136e8ae41d79fb1c20",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "5407ddbde2c8183dcad91a74b0de618ff1d1e504",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "RETIREMENTS.json": {
     "as": "skip",
@@ -1233,10 +1233,10 @@
   },
   "settings.enhancements.json": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "8a92991e651bbd47e9a1d60fc9e40e0f9571f24f",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "settings.system.json": {
     "as": "keep-local",
@@ -1471,10 +1471,10 @@
   },
   "skills/Art/SKILL.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "aa8cd5169c1fa158d8191909f19d8048575419d2",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/Art/Tools/AnimatedDiagram.help.md": {
     "as": "skip",
@@ -1632,10 +1632,10 @@
   },
   "skills/Assay/Intents/CreateSuite.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "649668d0cbe6ca6608f0c08a2f369a7bf5372ade",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/Assay/Intents/ModelRetro.md": {
     "as": "skip",
@@ -1646,10 +1646,10 @@
   },
   "skills/Assay/Intents/Proof.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "a799d74f020b44e757d6475fb6550b567c2d4379",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/Assay/Intents/RunAgentic.md": {
     "as": "skip",
@@ -1744,10 +1744,10 @@
   },
   "skills/Assay/SKILL.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "2b2893f1b980f32cf821c9f2c39c85020608064d",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/Assay/Suites/art-quality-template.yaml": {
     "as": "skip",
@@ -1835,10 +1835,10 @@
   },
   "skills/Assay/Tools/Compare.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "3c1f0884dbdef8a41e968bccbf0aac9ab16b2748",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/Assay/Tools/Compile.help.md": {
     "as": "skip",
@@ -1912,10 +1912,10 @@
   },
   "skills/Assay/Tools/FailureToCase.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "840d47c816c11a705389e208d8a9bbfe58843bcd",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/Assay/Tools/fixtures/compile/page-builder.isa.md": {
     "as": "skip",
@@ -1996,10 +1996,10 @@
   },
   "skills/Assay/Tools/Judge.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "c0795d32df967d49178939341d6b5a9a548a2915",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/Assay/Tools/JudgeLevel.ts": {
     "as": "skip",
@@ -2059,10 +2059,10 @@
   },
   "skills/Assay/Tools/Proof.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "795fe6236bbfe809b38de85c82d6e210d20bfdce",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/Assay/Tools/SuiteManager.ts": {
     "as": "keep-local",
@@ -2147,6 +2147,13 @@
     "localSha": "576ad233642c7722319afc449ba9051afd66b684",
     "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "skills/BitterLessonEngineering/Intents/Audit.md": {
+    "as": "keep-local",
+    "target": "v10.0.311.1",
+    "localSha": "d44292ebcf78ba6a1f7e98e046e6aa3e12c81218",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/BitterLessonEngineering/SKILL.md": {
     "as": "keep-local",
@@ -2346,17 +2353,17 @@
   },
   "skills/Cortex/Tools/ContextSearch.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "b61f1d8bcb760aa2c888a69219cd122579f956a9",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/Council/CouncilMembers.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "65a1b58b78351f66a1bbacb9002f8dceee315512",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/Council/Intents/Debate.md": {
     "as": "skip",
@@ -2395,10 +2402,10 @@
   },
   "skills/Council/SKILL.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "cec08d36b6d7837917a34d37cfc7207e784451f7",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/Council/Tools/Council.help.md": {
     "as": "skip",
@@ -2444,10 +2451,10 @@
   },
   "skills/CreateSkill/Intents/CanonicalizeSkill.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "f702713d7e2610d0ab9dc6c163e5d8d576117c92",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/CreateSkill/Intents/ImproveSkill.md": {
     "as": "keep-local",
@@ -2462,6 +2469,13 @@
     "localSha": "70273be1c9903016117367dadc9a67ad1e70750a",
     "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "skills/CreateSkill/Intents/ValidateSkill.md": {
+    "as": "keep-local",
+    "target": "v10.0.311.1",
+    "localSha": "e130a7f6b071524226a2f5562296cf768c86be4e",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/CreateSkill/References/Conventions.md": {
     "as": "keep-local",
@@ -2556,10 +2570,10 @@
   },
   "skills/Development/SKILL.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "dc116a293ab6dab8f08a1a55df39db8dfcf2e2b2",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "be05a0933a12851207cedf9ef2cc33edc1eb534a",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/Development/Tools/Checkup.help.md": {
     "as": "keep-local",
@@ -3179,10 +3193,10 @@
   },
   "skills/HillClimb/Tools/Population.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "36bd22b547a32ce55a61e009728edd786d4f81f8",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "5c863597edef1ae4a984b970fec6a1b40a2ab7ac",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/HTML/SKILL.md": {
     "as": "keep-local",
@@ -3403,10 +3417,10 @@
   },
   "skills/Interceptor/Tools/LaunchTestProfile.sh": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "72c4621030a4184ae22262c41b368c8b3d5b811c",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/Interceptor/Tools/Pin.sh": {
     "as": "keep-local",
@@ -4635,10 +4649,10 @@
   },
   "skills/Simplify/Intents/Survey.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "f67854b1c850f0ab9e68d3b21d7103db7a5c5502",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/Simplify/SKILL.md": {
     "as": "keep-local",
@@ -4663,10 +4677,10 @@
   },
   "skills/SuggestSkills/Tools/CollectSignals.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "3d3065155b3ed6949732768a3437b4a34efb0952",
-    "reason": "Edited in WorkOS 2.0.0 but upstream 8.761.0 hunks still merge cleanly on top; listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/SuggestSkills/Workflows/Scan.md": {
     "as": "keep-local",
@@ -4677,10 +4691,10 @@
   },
   "skills/Superior/Intents/Elevate.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "c3a56efb5ae12a664c538dc2652cb2ac15db5700",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/Superior/SKILL.md": {
     "as": "keep-local",
@@ -4719,10 +4733,10 @@
   },
   "skills/Telos/DashboardTemplate/lib/telos-data.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "e93a4fee8e72909608f275e4332989633229d68e",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/Telos/DashboardTemplate/lib/write-guard.ts": {
     "as": "skip",
@@ -4810,17 +4824,17 @@
   },
   "skills/Telos/SKILL.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "885b4afcd0237bb292a253fc4b9dbb8d53e295e6",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/Telos/Tools/UpdateTelos.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "ab8e89505d9593b917d1249ac66c20a802a40d8a",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/Telos/Workflows/CreateNarrativePoints.md": {
     "as": "keep-local",
@@ -4915,10 +4929,10 @@
   },
   "skills/ThreatModel/Tools/RiskRegister.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "ffda9c5e219f1de9375566f25b427aa7ebf461f9",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/ThreatModel/Workflows/CompromiseScenario.md": {
     "as": "keep-local",
@@ -5062,10 +5076,10 @@
   },
   "skills/Upgrade/References/ExampleReport.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "fccaaecb7ac0535023f05b3d0fafcf8395b85454",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "4b729dfe1ac349c5278a7ada2ae23fb62f98a53e",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/Upgrade/References/OutputFormat.md": {
     "as": "keep-local",
@@ -5088,12 +5102,19 @@
     "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
     "at": "2026-12-15T13:50:18.011Z"
   },
+  "skills/Upgrade/sources.json": {
+    "as": "keep-local",
+    "target": "v10.0.311.1",
+    "localSha": "7eeaf4266ae9efd011afce24cd971ac834ed9b61",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
+  },
   "skills/Upgrade/Tools/Anthropic.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "5638962caeea8207bb01ea38fbfa32cd46d6c43a",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "skills/Upgrade/Workflows/AlgorithmUpgrade.md": {
     "as": "keep-local",
@@ -5797,10 +5818,10 @@
   },
   "USER/CONFIG/WORKOS_CONFIG.toml": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "5704e032954c934c3e1e71ac69733aa37c1be485",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "USER/CONFIG/workos-repo.json": {
     "as": "skip",
@@ -6728,10 +6749,10 @@
   },
   "USER/DIGITAL_ASSISTANT/DA_IDENTITY.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "f69ff17b4a0e0de3f2d9ae96be85a672a1f61f0d",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "746d72dd665382d34510acb3ebca7c66d2b5b9a4",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "USER/DIGITAL_ASSISTANT/DA_MEMORY.md": {
     "as": "keep-local",
@@ -7538,6 +7559,13 @@
     "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "WORKOS/CONSTITUTION.md": {
+    "as": "keep-local",
+    "target": "v10.0.311.1",
+    "localSha": "738fdbed679140e86a2fb8757cdd6a6a38920666",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
+  },
   "WORKOS/DOCUMENTATION/Achilles/AchillesSystem.md": {
     "as": "skip",
     "target": "v10.0.311.1",
@@ -7554,10 +7582,10 @@
   },
   "WORKOS/DOCUMENTATION/Agents/AgentSystem.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "e160610acffca03a1506eec18bfc6ea52e05876d",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "2b98241d296e0ba95cd7196a639abc455b31d21a",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/DOCUMENTATION/Agents/Harnesses/Antigravity.md": {
     "as": "skip",
@@ -7596,10 +7624,10 @@
   },
   "WORKOS/DOCUMENTATION/ARCHITECTURE_SUMMARY.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "feeef6e73b90d687ca0bdaab7a91e23dd80024ba",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "c360637dd6299f72655297c57da63bcf07a3d9ee",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/DOCUMENTATION/Assay/AssaySystem.md": {
     "as": "skip",
@@ -7617,10 +7645,10 @@
   },
   "WORKOS/DOCUMENTATION/Atlas/AtlasSystem.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "3cf474c492973871e211e981b32ca1ac6f5d0464",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "590f189840e30ded9ce6cf8e20720f4237028a89",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/DOCUMENTATION/BrandAssets.md": {
     "as": "skip",
@@ -7659,10 +7687,10 @@
   },
   "WORKOS/DOCUMENTATION/CoreComponents.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "ca20c4d2d0233bc6df9a2c8eefea0508632f029c",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "b7f116d91051694b9c32019d4d91e4ad9ad232e6",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/DOCUMENTATION/Dictation/DictationSystem.md": {
     "as": "skip",
@@ -7701,24 +7729,24 @@
   },
   "WORKOS/DOCUMENTATION/Freshness/FreshnessSystem.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "204afa456e67506a28ec7e0da2e576c652d837b7",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "ab0fe1ef7bcced2c4feb407854fb099db92377f4",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/DOCUMENTATION/Hooks/HookSystem.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "484cb5f4641a6454920a9e992740b3cfdf88bbaa",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "b499dafe707521df8138c4c25539b52d137a994d",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/DOCUMENTATION/ISA/ISAFormat.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "d4f7af629e23b742718347fa7127b41cd89d895a",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "fd6b6c096cc39aea675ea91afd1dc14ad2c0dfdd",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/DOCUMENTATION/ISA/ISAHierarchy.md": {
     "as": "keep-local",
@@ -7736,10 +7764,10 @@
   },
   "WORKOS/DOCUMENTATION/ISA/ISASystem.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "f59086aeb38a165092ac874866b5797a9983c85a",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "4e282b42d5c8f2a1b3c2668ac412125b9307fb4d",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/DOCUMENTATION/Ledger/LedgerSystem.md": {
     "as": "keep-local",
@@ -7792,24 +7820,24 @@
   },
   "WORKOS/DOCUMENTATION/Memory/CurationCoverage.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "5a68e3e4b38e88d32f0c12efbaaabd0b9e5ac9d7",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "df373533bb6e01a99b6f5bbfab80be8bca9e4dcc",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/DOCUMENTATION/Memory/MemorySystem.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "3aa06b22e372f890adebd6646ac72f08cb09a222",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "58cf67842e69fdca6fc52fb00588dfe687423d87",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/DOCUMENTATION/Notifications/NotificationSystem.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "d041f23cfb913e15da95dece6b4df14bde4f1827",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/DOCUMENTATION/Observability/ObservabilitySystem.md": {
     "as": "keep-local",
@@ -7855,10 +7883,10 @@
   },
   "WORKOS/DOCUMENTATION/Security/SecurityModel.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "938e78e9fa9ca3fefc6eb11ce2157c5fe0fc6912",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "751bfea27df9efb600de5340639afea120de0d31",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/DOCUMENTATION/SecurityRings/SecurityRingsSystem.md": {
     "as": "skip",
@@ -7869,10 +7897,10 @@
   },
   "WORKOS/DOCUMENTATION/Services/BackgroundServices.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "88daaab9b791fdbead4c92996139e6957d965ba9",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "3d41f82a387e675a180b4e5cbbbde1a3f0e88ac9",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/DOCUMENTATION/Sessions/SessionRestore.md": {
     "as": "skip",
@@ -8254,24 +8282,24 @@
   },
   "WORKOS/DOCUMENTATION/Tools/Containment.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "5790b2b0c8c462a46de56c978bd6955fc9f3546a",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/DOCUMENTATION/Tools/Tools.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "5b5e5cf548e8f01ab5526fdf493be5b1f32bf60a",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/DOCUMENTATION/Upgrades/UpgradesSystem.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "0566e3c0469446110af31d2baf39ec06c6c523f9",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "956cc5f45b6e14782305cadc1b966db810c8bf91",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/DOCUMENTATION/Vera/VeraSystem.md": {
     "as": "skip",
@@ -8296,10 +8324,10 @@
   },
   "WORKOS/DOCUMENTATION/Work/WorkSystem.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "56e1eeba133c201ed6556d67d6cfe89417381d5c",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "9068c1d4350e5a8f383b98aee72dbb0797c92dc5",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/DOCUMENTATION/Workflows/WorkflowsSystem.md": {
     "as": "skip",
@@ -8310,10 +8338,10 @@
   },
   "WORKOS/DOCUMENTATION/WorkOs/HillClimbing.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "f284a0601a6dfac3f65746ff5584fb77b17c4e57",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "7b128f42b15b8493f9a9c62e1efac7308ea8977e",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/DOCUMENTATION/WorkOs/RenameMap.json": {
     "as": "skip",
@@ -8345,10 +8373,10 @@
   },
   "WORKOS/DOCUMENTATION/WorkosSystemArchitecture.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "d0bd83f8ebfc2d61cb158e392a9e403972abcb41",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "e6d762f7ccebeda367c4c5de2df60965253206d3",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/DOCUMENTATION/Writing/AIWritingPatterns.md": {
     "as": "keep-local",
@@ -8875,6 +8903,13 @@
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "WORKOS/STATUSLINE/producers/Startup.ts": {
+    "as": "keep-local",
+    "target": "v10.0.311.1",
+    "localSha": "4d78b815b7abb296bb5b6648cf67d391526491b4",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
+  },
   "WORKOS/STATUSLINE/producers/Tide.ts": {
     "as": "skip",
     "target": "v8.761.0",
@@ -8919,10 +8954,10 @@
   },
   "WORKOS/STATUSLINE/Registry.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "aec62a96c7aa8e5606e9c4fde40fcb0cc94b3d54",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "e33533934ce3659b1db800e26e7dc0bf205de2bc",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/STATUSLINE/registry/Bottom.ts": {
     "as": "skip",
@@ -8940,10 +8975,10 @@
   },
   "WORKOS/STATUSLINE/Render.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "568322320047e9ff4021a71448f3a463c8c45a8c",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/STATUSLINE/sections/Account.ts": {
     "as": "keep-local",
@@ -8982,10 +9017,10 @@
   },
   "WORKOS/STATUSLINE/sections/Ladder.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "193027bfd8de7e7fc4676fbc5c1f8b6579fadbbc",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/STATUSLINE/sections/Money.ts": {
     "as": "skip",
@@ -9017,10 +9052,10 @@
   },
   "WORKOS/STATUSLINE/sections/Ultracode.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "e11107b439da8bb3f4935cb2335f9f36f3f54530",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/STATUSLINE/sections/Usage.ts": {
     "as": "skip",
@@ -9059,10 +9094,10 @@
   },
   "WORKOS/STATUSLINE/Width.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "c8e533a9871a773ac82466115d7eb9465b5d210c",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/Achilles.ts": {
     "as": "skip",
@@ -9213,10 +9248,10 @@
   },
   "WORKOS/TOOLS/ArchDecisionHarvest.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "b39b53e85f42690a4c108d9ffbba0f4e0db3b12c",
-    "reason": "Edited in WorkOS 2.0.0 but upstream 8.761.0 hunks still merge cleanly on top; listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "3f68d99bccba704b260b59ec1a1800aad9d8afda",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/ArchitectureSummaryGenerator.ts": {
     "as": "keep-local",
@@ -9591,10 +9626,10 @@
   },
   "WORKOS/TOOLS/Cortex.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "0f4693f8978222ff39d742eae58c6ce54522ad34",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/CortexAdapter.ts": {
     "as": "keep-local",
@@ -9640,10 +9675,10 @@
   },
   "WORKOS/TOOLS/CreateUpdate.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "a7a6d3a83bb15c64a55179cb77b35896a7b277f4",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/Credits.ts": {
     "as": "skip",
@@ -9675,10 +9710,10 @@
   },
   "WORKOS/TOOLS/DAInterview.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "e3f5b9c9a4c3a1d0f841634bb79afc22147c0a26",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/DASchedule.ts": {
     "as": "skip",
@@ -9710,10 +9745,10 @@
   },
   "WORKOS/TOOLS/DeriveDenyHashes.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "32755654e8614994e8154994351a7d0b76f71c99",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/DerivedSync.ts": {
     "as": "keep-local",
@@ -9766,10 +9801,10 @@
   },
   "WORKOS/TOOLS/Doctor.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "d908994032a064f42c8bc2d981fd7b82f01781c9",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "778fdcb9f5636d75775bc50592570fe12497ac59",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/DoctrineMark.ts": {
     "as": "skip",
@@ -9941,10 +9976,10 @@
   },
   "WORKOS/TOOLS/GenerateTelosSummary.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "0e3c218a45f1e80ede56a4c7bb296eb4144ad6f3",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "5c67c0b655f592c8d8436198766a5b766390e7c1",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/GetCounts.ts": {
     "as": "keep-local",
@@ -10172,10 +10207,10 @@
   },
   "WORKOS/TOOLS/Inference.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "f640190ecec3ac8aa91c6834fda083ea9af2f60b",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "4ec38ce52b5b9a80246611158fcf409ba87790c3",
+    "reason": "Partial port of 10.0.311.1 done by hand (WorkOS 3.0.8): the fix that applies to WorkOS is in; the rest of the upstream change is for code WorkOS does not ship.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/InjectionShapes.ts": {
     "as": "keep-local",
@@ -10312,10 +10347,10 @@
   },
   "WORKOS/TOOLS/IntegrityCheck.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "80d076c2f25614a849549a5816d195369844930c",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "daf9cdeb9862342482b84e7868ea06527451c56b",
+    "reason": "Partial port of 10.0.311.1 done by hand (WorkOS 3.0.8): the fix that applies to WorkOS is in; the rest of the upstream change is for code WorkOS does not ship.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/IntegrityMaintenance.ts": {
     "as": "keep-local",
@@ -10333,10 +10368,10 @@
   },
   "WORKOS/TOOLS/IntentLint.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "86f77e481b86dc9a390ee7057bb93f17c9a11b5a",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/Interruptions.ts": {
     "as": "skip",
@@ -10354,10 +10389,10 @@
   },
   "WORKOS/TOOLS/InterviewScan.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "cf1a7a9daae22038be02739e3ba15a89d8f58b9d",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/Invariant.ts": {
     "as": "keep-local",
@@ -10396,17 +10431,17 @@
   },
   "WORKOS/TOOLS/IsaGoverning.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "3035c4b9d564719f11ab51cf8a38a5febfa225f5",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/IsaLadder.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "85acf877c62e8e9f1570a62f47d8084b83ef407b",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "33d9c12cd24e47532ad9f1bef9563427ee1a65b3",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/ISAReconcile.ts": {
     "as": "keep-local",
@@ -10417,10 +10452,10 @@
   },
   "WORKOS/TOOLS/ISARender.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "47f14f163f7876b2d9709fb272ebba8ab797f82e",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "79c6c2e34010395f4b03393d4eb8d227fbac9097",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/ISARender/htmlplan/blocks.md": {
     "as": "skip",
@@ -10536,10 +10571,10 @@
   },
   "WORKOS/TOOLS/KnowledgeDistill.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "c93977fc3ebbff871aed75c641fdc82826baa319",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/KnowledgeGraph.ts": {
     "as": "keep-local",
@@ -10550,10 +10585,10 @@
   },
   "WORKOS/TOOLS/KnowledgeHarvester.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "f604a6d6f0892c2a2ac2139d24edd66357cf54f7",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/KnowledgeLint.ts": {
     "as": "keep-local",
@@ -10571,10 +10606,10 @@
   },
   "WORKOS/TOOLS/KnowledgeSchema.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "0eb972df9f738c8d8e3d76a69002f88c1b20c6a9",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "297fe96eee6a8851124ac83ecc6901ec05180e29",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/LabelBatch.ts": {
     "as": "skip",
@@ -10592,10 +10627,10 @@
   },
   "WORKOS/TOOLS/LearningPatternSynthesis.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "b96e8c3d0f8eb5c26f70947c76026118524e70b1",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/LedgerDeployEvent.ts": {
     "as": "keep-local",
@@ -10673,6 +10708,13 @@
     "localSha": null,
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "WORKOS/TOOLS/lib/CheckScope.ts": {
+    "as": "keep-local",
+    "target": "v10.0.311.1",
+    "localSha": "01e79e790da9374ad73a162abb488ded3553d487",
+    "reason": "Partial port of 10.0.311.1 done by hand (WorkOS 3.0.8): the fix that applies to WorkOS is in; the rest of the upstream change is for code WorkOS does not ship.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/lib/ConfigRootLiteral.ts": {
     "as": "skip",
@@ -10793,12 +10835,26 @@
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "WORKOS/TOOLS/lib/IntentSections.ts": {
+    "as": "keep-local",
+    "target": "v10.0.311.1",
+    "localSha": "8c12ded13f71ddff2ed45c37ddd1cabb60d877d4",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
+  },
   "WORKOS/TOOLS/lib/IsaScope.ts": {
     "as": "skip",
     "target": "v8.761.0",
     "localSha": null,
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "WORKOS/TOOLS/lib/IsaSections.ts": {
+    "as": "keep-local",
+    "target": "v10.0.311.1",
+    "localSha": "a0557fb5bec49573a22e0fcc8626aff8e193afdb",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/lib/IsaSync.ts": {
     "as": "skip",
@@ -10820,6 +10876,13 @@
     "localSha": "5e803f0ab481c145fc94da8be436978ddddd5aec",
     "reason": "Hand-ported 10.0.311.1 (#3110): a Test Strategy table under another heading is an advisory warning.",
     "at": "2026-12-15T12:55:40.803Z"
+  },
+  "WORKOS/TOOLS/lib/IsaThoroughness.ts": {
+    "as": "keep-local",
+    "target": "v10.0.311.1",
+    "localSha": "91e3e65a98db429f052f77be3be228477bc39b22",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/lib/IscTierProposal.ts": {
     "as": "skip",
@@ -10975,6 +11038,13 @@
     "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
     "at": "2026-12-15T13:50:18.011Z"
   },
+  "WORKOS/TOOLS/lib/rule-duplication.ts": {
+    "as": "keep-local",
+    "target": "v10.0.311.1",
+    "localSha": "6a847b72804811b42a8872ec3ee4a1bc1a50f4a3",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
+  },
   "WORKOS/TOOLS/lib/SafeFetch.ts": {
     "as": "skip",
     "target": "v8.761.0",
@@ -11044,6 +11114,20 @@
     "localSha": null,
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "WORKOS/TOOLS/lib/TreeWalk.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for a part WorkOS does not ship (the TreeWalk refactor of IntegrityCheck, not ported; CheckScope was ported on its own).",
+    "at": "2026-12-15T13:57:22.959Z"
+  },
+  "WORKOS/TOOLS/lib/TreeWalkScan.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for a part WorkOS does not ship (the TreeWalk refactor of IntegrityCheck, not ported; CheckScope was ported on its own).",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/lib/TrustRootsCommitted.ts": {
     "as": "skip",
@@ -11206,6 +11290,13 @@
     "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "WORKOS/TOOLS/MemoryRetriever.ts": {
+    "as": "keep-local",
+    "target": "v10.0.311.1",
+    "localSha": "f74f712eb30c0ee6011b748ce6d77428a8326d54",
+    "reason": "Partial port of 10.0.311.1 done by hand (WorkOS 3.0.8): the fix that applies to WorkOS is in; the rest of the upstream change is for code WorkOS does not ship.",
+    "at": "2026-12-15T13:57:22.959Z"
+  },
   "WORKOS/TOOLS/MemoryReviewer.ts": {
     "as": "keep-local",
     "target": "v10.0.311.1",
@@ -11222,17 +11313,17 @@
   },
   "WORKOS/TOOLS/MemorySystem.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "e82f9d7bf895cbee2df80256680ffadb4dea4858",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "71259e180899e62658d24d796a6f8ace80eaf73a",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/MemoryTypes.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "a2d959850d5b1074b0e50ad03cee9d66f5782b52",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "543b010a0b6591d538cc156ef1b7c34a9678196e",
+    "reason": "Partial port of 10.0.311.1 done by hand (WorkOS 3.0.8): the fix that applies to WorkOS is in; the rest of the upstream change is for code WorkOS does not ship.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/MemoryWriter.ts": {
     "as": "keep-local",
@@ -11271,10 +11362,10 @@
   },
   "WORKOS/TOOLS/MigrateContextFreshness.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "0947f6abf4fbdb1cb89177d2725f9d0327d70b23",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "b49b8d42e6e6b8d138551956e0056bb8afe1b105",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/MigrateKnowledge.ts": {
     "as": "keep-local",
@@ -11285,10 +11376,10 @@
   },
   "WORKOS/TOOLS/MigrateScan.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "353da36626fe2dc2c41cee9b8925c949b753e8e2",
-    "reason": "Edited in WorkOS 2.0.0 but upstream 8.761.0 hunks still merge cleanly on top; listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/MigrateTelosFreshness.ts": {
     "as": "skip",
@@ -11327,10 +11418,10 @@
   },
   "WORKOS/TOOLS/models.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "323feb99ea2499689700490381bf81c44643519f",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "cdae2036152224c433a9209126f68158443af8c6",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/ModelSync.ts": {
     "as": "skip",
@@ -11544,10 +11635,10 @@
   },
   "WORKOS/TOOLS/ProseInCode.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "dfbe218abf9f2ce78af0fd9e8e55c285eccd27fb",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "663f36c28b382b35217448b58056ce3d33f15863",
+    "reason": "Partial port of 10.0.311.1 done by hand (WorkOS 3.0.8): the fix that applies to WorkOS is in; the rest of the upstream change is for code WorkOS does not ship.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/PulseFreshness.ts": {
     "as": "skip",
@@ -11586,17 +11677,17 @@
   },
   "WORKOS/TOOLS/RecurrenceLedger.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "53c55ad9241c37a92df8d82c94751e24e9dd554b",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/ReferenceCheck.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "0783773fb12690a04f117aa72771579d5a479c18",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "af7fc3522bcc87c051721901c6e209c62730e5c9",
+    "reason": "Partial port of 10.0.311.1 done by hand (WorkOS 3.0.8): the fix that applies to WorkOS is in; the rest of the upstream change is for code WorkOS does not ship.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/Reflect.ts": {
     "as": "keep-local",
@@ -11754,10 +11845,10 @@
   },
   "WORKOS/TOOLS/Services.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "cd74154b95e3bf92e1379c8da6a615adac9f6756",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/SessionProgress.ts": {
     "as": "keep-local",
@@ -11824,10 +11915,10 @@
   },
   "WORKOS/TOOLS/SkillHygieneGate.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "d42fa0afec3863bb69cf61c0032cedfe5782ef91",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "ac9a657388a52ac859d4189c17363073d6a1f6c1",
+    "reason": "Partial port of 10.0.311.1 done by hand (WorkOS 3.0.8): the fix that applies to WorkOS is in; the rest of the upstream change is for code WorkOS does not ship.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/SkillOverlap.ts": {
     "as": "skip",
@@ -11957,10 +12048,10 @@
   },
   "WORKOS/TOOLS/SystemContext.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "88d3776aea9afb859e44025a0938806d8fc1e156",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "f1984c174c04800a152f8553911eb587fdc8b71b",
+    "reason": "Partial port of 10.0.311.1 done by hand (WorkOS 3.0.8): the fix that applies to WorkOS is in; the rest of the upstream change is for code WorkOS does not ship.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/Talk.ts": {
     "as": "skip",
@@ -11978,10 +12069,10 @@
   },
   "WORKOS/TOOLS/TelosFreshness.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "8310412f2cffe923ea8b5105b56ea84047101a0c",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "748077cfffa1b5b676e7707a88e54d6cab3905b1",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/TelosLinks.ts": {
     "as": "skip",
@@ -12090,10 +12181,10 @@
   },
   "WORKOS/TOOLS/UpdateModels.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "d9dd9e267b0dac5dd874e9651888a8b413559cf9",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/UpdateWorkosState.ts": {
     "as": "skip",
@@ -12104,10 +12195,10 @@
   },
   "WORKOS/TOOLS/Upgrades.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "1c843f917797c6978531252df264aecc434a7f02",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/UpgradeVerify.ts": {
     "as": "skip",
@@ -12321,17 +12412,17 @@
   },
   "WORKOS/TOOLS/workos.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "d3ced6090d726a7959be2177ee8c0d9cd7736b2f",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "17778013eb7aacd4159603004ecd4419f6327b4d",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/WorkosConfig.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "145427cc52a5c5e7236c1ffa1cc4fe15406580ee",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "043f8cc7de8fe41db375b5ccca0330a0ace67b7c",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/WorkosLogo.ts": {
     "as": "keep-local",
@@ -12356,10 +12447,10 @@
   },
   "WORKOS/TOOLS/WorkSweep.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "3c5285c69ad6b86afb7a573b2ee22f033d316221",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "2520cd0bdcfc502fa311bdcc1659f75ed9d9c554",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/TOOLS/Worktree.ts": {
     "as": "skip",
@@ -12433,10 +12524,10 @@
   },
   "WORKOS/VERSION": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "38f77a65b3015cb4dc42eebe91514e49b47b8597",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "2451c27caf75bb986751306631882c3e89cee111",
+    "reason": "Reviewed for WorkOS 3.0.8: the 10.0.311.1 change follows systems WorkOS leaves out (vendor lanes, Council, Codex, Fleet, Telos freshness, Proof, Pulse, Doctor platform checks) or is doc wording for them.",
+    "at": "2026-12-15T13:57:22.959Z"
   },
   "WORKOS/WORKFLOWS/clock/.gitignore": {
     "as": "skip",

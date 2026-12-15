@@ -38,6 +38,7 @@
 import { getClaudeDir } from "./Paths";
 import { join as pathJoin } from "node:path";
 import { homedir } from "node:os";
+import { uniKey } from "./lib/UnicodeKey";
 
 // ── Paths ──
 
@@ -314,9 +315,10 @@ export interface TypeRegistryEntry {
 
 // ── Helpers ──
 
-const SLUG_RE = /[^a-z0-9]+/g;
 function slugify(s: string): string {
-  return s.trim().toLowerCase().replace(SLUG_RE, "-").replace(/^-+|-+$/g, "").slice(0, 64) || "untitled";
+  // Accents fold ("Gašper" → "gasper"), and text in other scripts keeps a hash suffix instead of collapsing to
+  // "untitled". Ported from upstream 10.0.311.1 (public discussion #3107).
+  return uniKey(s.trim());
 }
 
 function entityTypeToSubdir(et: EntityType): string {
