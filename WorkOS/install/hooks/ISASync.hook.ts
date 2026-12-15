@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * @version 1.5.0
+ * @version 1.5.1
  * ISASync.hook.ts — ISA → work.json sync via PostToolUse
  *
  * TRIGGER: PostToolUse (Write, Edit, MultiEdit, Read)
@@ -213,7 +213,32 @@ async function main(): Promise<string | null> {
     } catch { /* silent — state-tracking failure must not break sync */ }
   }
 
-  return stripDelta;
+  const unread = await unreadContentWarnings(content);
+  return [stripDelta, unread].filter(Boolean).join('\n') || null;
+}
+
+/**
+ * A criterion or a Test Strategy table under a heading the parsers do not read (`## Feature: export`) is never counted
+ * or run. ISAGate lists both as advisories; naming them here lets the author move them in the same turn. Warnings only,
+ * never a refusal, and only the line and a fixed reason are echoed, never the ISA's own heading text.
+ * Ported from upstream 10.0.311.1 (public discussion #3110). Fails open.
+ */
+export async function unreadContentWarnings(source: string): Promise<string | null> {
+  try {
+    const { parseIsaClaimsText } = await import('../WORKOS/TOOLS/lib/IsaClaims');
+    const { parseTestStrategyText } = await import('../WORKOS/TOOLS/lib/IsaTestStrategy');
+    const unread = [
+      ...parseIsaClaimsText(source).warnings.filter((w) => w.code === 'criterion-outside-read-section')
+        .map((w) => ({ line: w.line, text: 'CRITERION_OUTSIDE_READ_SECTION (a criterion under a heading the criteria parser does not read, so it is never counted). Move it under ## Criteria, or a ### F<n> block under ## Features.' })),
+      ...(parseTestStrategyText(source, ARTIFACT_FILENAME).warnings ?? [])
+        .map((w) => ({ line: w.line, text: 'TABLE_OUTSIDE_TEST_STRATEGY (Test Strategy rows under another heading, so they run nowhere). Move the rows under ## Test Strategy.' })),
+    ].sort((a, b) => a.line - b.line);
+    if (!unread.length) return null;
+    const MAX = 8;
+    const lines = unread.slice(0, MAX).map((w) => `  ! ${ARTIFACT_FILENAME}:${w.line} — ${w.text}`);
+    if (unread.length > MAX) lines.push(`  … ${unread.length - MAX} more in sections the parsers do not read`);
+    return [`${unread.length} warning(s) in ${ARTIFACT_FILENAME}: content under a heading the ISA parsers do not read (nothing fails).`, ...lines].join('\n');
+  } catch { return null; }
 }
 
 main()

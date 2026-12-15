@@ -330,10 +330,10 @@
   },
   "hooks/IsaCodeSyncGate.hook.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "0f8753f40823a170fa5b3f696fe6259c81f55a03",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "8c502abf8cf265c29707cbca9d6e5cf89c19b1ad",
+    "reason": "Not applicable: WorkOS's gate checks that the ISA was touched and never reads its text, so the worktree read fix (isaAfter) and the sync marks have nothing to fix.",
+    "at": "2026-12-15T12:55:40.803Z"
   },
   "hooks/IsaDeployMarkerGate.hook.ts": {
     "as": "skip",
@@ -365,10 +365,10 @@
   },
   "hooks/ISASync.hook.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "adf9366eaff429f11bc7d98f5995e2713f8fde70",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "04993d0b8b933573983e966e2f8e81ab87e20adf",
+    "reason": "Hand-ported 10.0.311.1 (#3110): the write echoes content under headings the ISA parsers do not read.",
+    "at": "2026-12-15T12:55:40.803Z"
   },
   "hooks/KittyEnvPersist.hook.ts": {
     "as": "keep-local",
@@ -610,10 +610,10 @@
   },
   "hooks/lib/isa-utils.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "6b21d50137ae6c56a5610dca1d8bacbdba32a7f8",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "52285f9bf09595958abd4234eb700d183700074e",
+    "reason": "Hand-ported 10.0.311.1 (#3195): harness-injected turns never become a session's task. CRITERIA_HEADING_RE import (#3087) and uniKey (#3107) not taken.",
+    "at": "2026-12-15T12:55:40.803Z"
   },
   "hooks/lib/label-redact.ts": {
     "as": "skip",
@@ -1030,10 +1030,10 @@
   },
   "hooks/PromptProcessing.hook.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "7d9b6a89aefd6052ea00dc97792ee82c540d02cd",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "eb7453c9c399f14951409a1478a538e67422f877",
+    "reason": "followup_model (#3283) not needed: WorkOS already runs the naming model on the first prompt only, so follow-ups make no model request.",
+    "at": "2026-12-15T12:55:40.803Z"
   },
   "hooks/PublicPushGate.hook.ts": {
     "as": "keep-local",
@@ -10053,10 +10053,10 @@
   },
   "WORKOS/TOOLS/ISAGate.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "7082e525dc1643c2e6a6709bec5e97d76ca69b14",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "6724e3262059b415710d3dd8af424f1f8b387f78",
+    "reason": "Hand-ported 10.0.311.1 (#3110): unread criteria and tables are advisories, never hard.",
+    "at": "2026-12-15T12:55:40.803Z"
   },
   "WORKOS/TOOLS/IsaGoverning.ts": {
     "as": "keep-local",
@@ -10407,6 +10407,20 @@
     "localSha": null,
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "WORKOS/TOOLS/lib/IsaTemplate.ts": {
+    "as": "keep-local",
+    "target": "v10.0.311.1",
+    "localSha": "6d0f483412be9deacfdccee8e5081aa4722832b9",
+    "reason": "Took 10.0.311.1's Harness reader and conform warnings (#3258); kept WorkOS's h2Sections, since the isaH2Sections move (#3087) is not ported.",
+    "at": "2026-12-15T12:55:40.803Z"
+  },
+  "WORKOS/TOOLS/lib/IsaTestStrategy.ts": {
+    "as": "keep-local",
+    "target": "v10.0.311.1",
+    "localSha": "5e803f0ab481c145fc94da8be436978ddddd5aec",
+    "reason": "Hand-ported 10.0.311.1 (#3110): a Test Strategy table under another heading is an advisory warning.",
+    "at": "2026-12-15T12:55:40.803Z"
   },
   "WORKOS/TOOLS/lib/IscTierProposal.ts": {
     "as": "skip",

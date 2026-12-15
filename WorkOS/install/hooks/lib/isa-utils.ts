@@ -1197,8 +1197,13 @@ export function updateSessionNameInWorkJson(sessionUUID: string, sessionName: st
  * `isa` pointer everywhere. The legacy `currentMode` param is accepted and
  * ignored so callers didn't need a lockstep change.
  */
+// Harness-injected turns (a subagent hand-back, a task notification) are not the principal's task: a row created
+// on one would show the injected text as its title. Ported from upstream 10.0.311.1 (public issue #3195).
+export const HARNESS_TASK_RE = /^\s*(?:\[Subagent hand-back\]|<task-notification>|<system-reminder>)/i;
+
 export function upsertSession(sessionUUID: string, sessionName: string, task: string, mode: 'native' | 'starting' = 'native', _currentMode?: 'minimal' | 'native' | 'algorithm'): void {
   try {
+    if (HARNESS_TASK_RE.test(task)) task = '';
     const registry = readRegistry();
     const timestamp = new Date().toISOString();
 

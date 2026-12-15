@@ -20,6 +20,8 @@
 // mid-climb ISA legitimately has open fog and unwired anchors.
 
 import { readFileSync } from "node:fs";
+import { parseIsaClaimsText } from "./lib/IsaClaims";
+import { parseTestStrategyText } from "./lib/IsaTestStrategy";
 
 export interface Violation {
   code: string;
@@ -130,6 +132,13 @@ export function gateReport(isaPath: string): GateReport {
       message: `${events.length} claim(s) read as work-log events (verify nothing ongoing): ${events.slice(0, 8).join(", ")}. State the durable end-state, not the action taken.`,
     });
   }
+
+  // A6 · content under a heading the parsers skip: a criterion there is never counted, and a Test Strategy table there
+  // runs nowhere. Say so without failing the ISA. Ported from upstream 10.0.311.1 (public discussion #3110).
+  try {
+    for (const w of parseIsaClaimsText(text).warnings) advisory.push({ code: w.code, tier: "advisory", message: w.message });
+    for (const w of parseTestStrategyText(text, isaPath).warnings ?? []) advisory.push({ code: w.code, tier: "advisory", message: w.message });
+  } catch { /* a parser fault never changes the gate's verdict */ }
 
   // A5 · broken edge graph (v2.21.0). Edges are optional forever — this fires
   // only when edges EXIST and are broken (typo'd blocker, cycle), which would

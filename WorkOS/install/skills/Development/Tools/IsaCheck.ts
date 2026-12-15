@@ -295,6 +295,7 @@ const USAGE = "usage: IsaCheck.ts bar <isa> [--json] | write-probes <isa> [--jso
 function printConform(r: ConformResult): void {
   console.log(`Latest template (${r.template}): ${r.latest ? "yes" : "no"}`);
   for (const m of r.missing) console.log(`  ${m.code.padEnd(24)} ${m.detail}`);
+  for (const w of r.warnings) console.log(`  warning ${w.code.padEnd(16)} ${w.detail}`);
 }
 
 function main(argv: string[]): number {
