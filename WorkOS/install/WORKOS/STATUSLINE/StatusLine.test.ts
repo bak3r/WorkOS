@@ -92,7 +92,7 @@ describe("frame", () => {
   });
 
   test("no line is wider than the pane, at any width", () => {
-    const t = tree({ work: true, health: `{"actions":[{"severity":"warning","text":"Run the reviewer: 3 days since the last pass, which is longer than the window allows"}]}`, ultracode: true });
+    const t = tree({ work: true, health: `{"ts":"${new Date().toISOString()}","actions":[{"severity":"warning","text":"Run the reviewer: 3 days since the last pass, which is longer than the window allows"}]}`, ultracode: true });
     for (const cols of [200, 120, 100, 80, 70, 61]) {
       const r = render(t, { COLUMNS: String(cols), XDG_CACHE_HOME: join(t.root, `cache-${cols}`) });
       for (const line of lines(r.plain)) expect(Bun.stringWidth(line)).toBeLessThanOrEqual(cols - 4);
@@ -113,11 +113,20 @@ describe("frame", () => {
   });
 
   test("the memory row shows a critical action ahead of a warning, and nothing when there is no action", () => {
-    const crit = render(tree({ health: `{"actions":[{"severity":"warning","text":"warn first"},{"severity":"critical","text":"Ledger chain broken"}]}` }));
+    const crit = render(tree({ health: `{"ts":"${new Date().toISOString()}","actions":[{"severity":"warning","text":"warn first"},{"severity":"critical","text":"Ledger chain broken"}]}` }));
     expect(crit.plain).toContain("MEMORY: → Ledger chain broken");
     expect(crit.plain).not.toContain("warn first");
-    const none = render(tree({ health: `{"actions":[]}` }));
+    const none = render(tree({ health: `{"ts":"${new Date().toISOString()}","actions":[]}` }));
     expect(none.plain).not.toContain("MEMORY:");
+  });
+
+  test("an old or undated memory verdict reads as a stale check, not as ok (upstream #3264)", () => {
+    const old = render(tree({ health: `{"ts":"${new Date(Date.now() - 2 * 86_400_000).toISOString()}","actions":[]}` }));
+    expect(old.plain).toContain("Memory health check stale");
+    const undated = render(tree({ health: `{"actions":[]}` }));
+    expect(undated.plain).toContain("Memory health check stale");
+    const torn = render(tree({ health: `{"actions":[` }));
+    expect(torn.plain).toContain("Memory health check stale");
   });
 
   test("ultracode from the transcript and fast mode from stdin draw as chips on the session line", () => {

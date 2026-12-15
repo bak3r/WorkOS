@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * @version 1.4.10
+ * @version 1.4.11
  * MemoryReviewer — single-pass autonomic reviewer for the typed-item memory system.
  *
  * WorkOS autonomic memory subsystem, F5.
@@ -783,8 +783,12 @@ export function dispatchItems(
       // flips the run ok=false and trips the memory-health CRITICAL alert on a correct refusal
       // (same class as the empty-transcript→skipped precedent). Surface it as a skip: the fuller
       // memory set the guard preserved is intact, and retrying with allowDrastic is a human call.
+      // The refusal still keeps the payload: a refused set also carries new entries from this window and the cursor
+      // moves past it, so it is parked and ParkedReplay gives back its additions (upstream 10.0.311.1, public issue #3252).
       summary.skipped_guard++;
       summary.skips.push({ index: i, type: item.type, reason: `${result.code}: ${result.message}` });
+      parkFailedItem(item, i, `${result.code}: ${result.message}`);
+      summary.failed_items_path = FAILED_ITEMS_PATH;
     } else {
       const error = `${result.code}: ${result.message}`;
       summary.failed++;

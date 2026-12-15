@@ -7,7 +7,7 @@ for (const __k of ["WORKOS_DIR", "WORKOS_CONFIG_DIR", "PROJECTS_DIR"]) {
 }
 
 /**
- * @version 1.4.3
+ * @version 1.4.4
  * SatisfactionCapture.hook.ts - Implicit & Explicit Satisfaction Rating
  *
  * PURPOSE:
@@ -91,7 +91,9 @@ const MAX_BARE_DIGIT_COMMENT = 80;
 
 // Sentence-starters that mean a leading number is describing work, not rating it
 // (e.g. "2/10 items done", "3 of the files"). Shared by the fraction and generic parsers.
-const SENTENCE_STARTERS = /^(items?|things?|steps?|files?|lines?|bugs?|issues?|errors?|times?|minutes?|hours?|days?|seconds?|percent|%|th\b|st\b|nd\b|rd\b|of\b|in\b|at\b|to\b|the\b|a\b|an\b)/i;
+// A leading digit followed by a question asks about item N (bare-digit path only).
+const QUESTION_STARTERS = /^[,;:\-\s]*\s*(is|are|was|were|isn'?t|aren'?t|does|doesn'?t|did|didn'?t|can|could|should|would|will|what|why|how|who|where|when|which)\b/i;
+const SENTENCE_STARTERS =/^(items?|things?|steps?|files?|lines?|bugs?|issues?|errors?|times?|minutes?|hours?|days?|seconds?|percent|%|th\b|st\b|nd\b|rd\b|of\b|in\b|at\b|to\b|the\b|a\b|an\b)/i;
 
 // ── Stdin Reader ──
 
@@ -182,6 +184,11 @@ export function parseExplicitRating(prompt: string): { rating: number; comment?:
   if (afterNumber.length > 0 && /^[/.)\]\dA-Za-z]|^[^\x00-\x7F]/.test(afterNumber)) return null;
 
   if (rest && SENTENCE_STARTERS.test(rest)) return null;
+
+  // A question after the digit asks about item N; it does not score the work:
+  // "3 - is that normal for this project" is not a rating of 3.
+  // ported from upstream 10.0.311.1 (public issue #3265)
+  if (rest && (QUESTION_STARTERS.test(rest) || rest.endsWith('?'))) return null;
 
   // A bare leading digit is the weakest rating evidence in this function — it is
   // also exactly how a numbered list item starts, and "-" is an accepted rating

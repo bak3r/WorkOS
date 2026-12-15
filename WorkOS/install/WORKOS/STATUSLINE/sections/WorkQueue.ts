@@ -57,17 +57,39 @@ export function renderWorkQueue(state: State): string {
   return band(withTail(row, width, q.next), width, BAND.work) + "\n";
 }
 
+/** A memory-health verdict older than this is no verdict: the check has stopped writing. */
+const HEALTH_FRESH_SEC = 24 * 3600;
+const HEALTH_STALE = "Memory health check stale";
+
+/**
+ * The actions of the newest memory-health report, or a stale flag when there is no fresh verdict: a last line that
+ * does not parse, or a report whose `ts` is missing, unreadable or older than a day. An empty log has nothing to go
+ * stale and stays quiet. A report with no `actions` array still draws its critical findings.
+ * Ported from upstream 10.0.311.1 (public issue #3264): an old "ok" no longer stands in for a check that stopped running.
+ */
+export function freshHealth(line: string | null, now: number): { actions: unknown[]; stale: boolean } {
+  if (!line?.trim()) return { actions: [], stale: false };
+  let report: Record<string, unknown>;
+  try { report = object(JSON.parse(line)); } catch { return { actions: [], stale: true }; }
+  const at = Date.parse(string(report.ts).replace(/\.\d+/, "")) / 1000;
+  if (!Number.isFinite(at) || now - at > HEALTH_FRESH_SEC) return { actions: [], stale: true };
+  if (Array.isArray(report.actions)) return { actions: report.actions, stale: false };
+  const findings = Array.isArray(report.findings) ? report.findings : [];
+  return {
+    actions: findings.map(object).filter((f) => f.severity === "critical").map((f) => ({ text: f.message ?? f.id, severity: "critical" })),
+    stale: false,
+  };
+}
+
 /**
  * One line, only when the memory health gate's last observation asks for something: its first critical action in red,
  * else its first warning in amber. The log is append-only and grows without bound, so only its last line is read.
  */
 export function renderAttention(state: State): string {
   if (state.geometry.phone) return "";
-  const line = readLastLine(join(state.root, "MEMORY", "OBSERVABILITY", "memory-health.jsonl"));
-  let health: Record<string, unknown> = {};
-  try { health = object(JSON.parse(line || "{}")); } catch { return ""; }
-  let action = "", color = AMBER;
-  for (const value of Array.isArray(health.actions) ? health.actions : []) {
+  const health = freshHealth(readLastLine(join(state.root, "MEMORY", "OBSERVABILITY", "memory-health.jsonl")), state.now);
+  let action = health.stale ? HEALTH_STALE : "", color = AMBER;
+  for (const value of health.actions) {
     const item = object(value), text = string(item.text).replace(/\x1b/g, "");
     if (!text) continue;
     if (item.severity === "critical") { action = text; color = RED; break; }

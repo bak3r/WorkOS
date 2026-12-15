@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 /**
- * @version 1.0.1
- * ParkedReplay — give back the reviewer memory writes that ledger drift refused.
+ * @version 1.0.2
+ * ParkedReplay — give back the reviewer memory writes that ledger drift, a stale base, an erosion guard or a failed write refused.
  *
  *   bun WORKOS/TOOLS/ParkedReplay.ts [--dry-run] [--since ISO]
  *
@@ -57,7 +57,12 @@ function writeState(s: ReplayState): void {
   writeFileSync(STATE, JSON.stringify(s, null, 2) + "\n", "utf8");
 }
 
-/** Parked reviewer memory sets that EDRIFT refused, newest last. */
+/**
+ * Parked reviewer memory sets that EDRIFT, ESTALE_BASE, ESUSPECT_EROSION or EWRITE_FAILED refused, newest last.
+ * A guard refusal (ESTALE_BASE: the file changed between read and write; ESUSPECT_EROSION: the set would net-drop
+ * entries) refused the set, never its additions, and no later review redoes them. Only additions are replayed, and
+ * every replay goes back through setEntries and its checks. Ported from upstream 10.0.311.1 (public issues #2774, #3252).
+ */
 function parkedDriftItems(): Parked[] {
   if (!existsSync(PARKED)) return [];
   const out: Parked[] = [];
@@ -66,7 +71,7 @@ function parkedDriftItems(): Parked[] {
     let row: { ts?: string; type?: string; error?: string; item?: { actor?: string; op?: string; entries?: unknown } };
     try { row = JSON.parse(line); } catch { continue; }
     const rel = FILE_FOR[row.item?.actor ?? ""];
-    if (row.type !== "memory" || row.item?.op !== "set" || !rel || !/EDRIFT/.test(row.error ?? "")) continue;
+    if (row.type !== "memory" || row.item?.op !== "set" || !rel || !/EDRIFT|ESTALE_BASE|ESUSPECT_EROSION|^EWRITE_FAILED\b/.test(row.error ?? "")) continue;
     if (!Array.isArray(row.item.entries) || typeof row.ts !== "string") continue;
     out.push({ key: sha256(line), ts: row.ts, rel, entries: row.item.entries.filter((e): e is string => typeof e === "string") });
   }

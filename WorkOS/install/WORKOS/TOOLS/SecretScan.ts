@@ -19,7 +19,7 @@
 ## Options
 - --verbose: Show detailed information about each finding
 - --json: Output results in JSON format
-- --verify: Attempt to verify if credentials are active
+- --verify: Check found credentials with their providers (a plain scan stays local and checks nothing remotely)
 
 ## What it detects
 - API keys (OpenAI, AWS, GitHub, Stripe, etc.)
@@ -205,10 +205,11 @@ async function main() {
   }
   
   try {
-    const options = [];
-    if (verify) {
-      options.push('--verify');
-    }
+    // TruffleHog v3 has no `--verify` flag (passing one stops the scan with "unknown long flag") and
+    // verifies found credentials with their providers by default. A plain scan stays local
+    // (--no-verification); only --verify lets TruffleHog send candidates to providers to check them.
+    // ported from upstream 10.0.311.1 (public PR #3293)
+    const options: string[] = verify ? [] : ['--no-verification'];
     
     const output = await runTruffleHog(targetDir, options);
     

@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * @version 1.3.20
+ * @version 1.3.21
  * MemoryHealthCheck.ts — Autonomic memory subsystem health check.
  *
  * Detects regressions that would silently kill the autonomic memory loop:
@@ -533,59 +533,70 @@ for (const finding of cortexAssessment.findings) {
 }
 
 
-// SUMMARY
-const criticals = findings.filter(f => f.severity === "critical");
-const warns = findings.filter(f => f.severity === "warn");
-const oks = findings.filter(f => f.severity === "ok");
+// SUMMARY + ACTIONS + REPORT live in one function so a health-log write that fails can add its own finding to the
+// report that is printed and decides the exit code. Ported from upstream 10.0.311.1 (public issue #3262).
+function summarize() {
+  const criticals = findings.filter(f => f.severity === "critical");
+  const warns = findings.filter(f => f.severity === "warn");
+  const oks = findings.filter(f => f.severity === "ok");
 
-const overall: Severity = criticals.length > 0 ? "critical" : warns.length > 0 ? "warn" : "ok";
+  const overall: Severity = criticals.length > 0 ? "critical" : warns.length > 0 ? "warn" : "ok";
 
-// ACTIONS — the human-facing translation of non-ok findings, consumed by the
-// statusline → attention stream and Pulse. Each is a short imperative; a
-// finding that self-heals (next curation folds it in) maps to NO action, so
-// surfaces only nag when a human can actually do something. A critical run
-// always yields at least one action.
-function actionFor(f: Finding): string | null {
-  const id = f.id;
-  if (id === "ledger-byte-drift" || id.startsWith("cap-pressure:")) return null; // next curation heals
-  if (id === "proposal-backlog-high") {
-    const pending = (f.detail as any)?.pending;
-    return `Fold ${Number.isFinite(pending) ? pending : "the"} memory proposals`;
+  // ACTIONS — the human-facing translation of non-ok findings, consumed by the
+  // statusline → attention stream and Pulse. Each is a short imperative; a
+  // finding that self-heals (next curation folds it in) maps to NO action, so
+  // surfaces only nag when a human can actually do something. A critical run
+  // always yields at least one action.
+  function actionFor(f: Finding): string | null {
+    const id = f.id;
+    if (id === "ledger-byte-drift" || id.startsWith("cap-pressure:")) return null; // next curation heals
+    if (id === "proposal-backlog-high") {
+      const pending = (f.detail as any)?.pending;
+      return `Fold ${Number.isFinite(pending) ? pending : "the"} memory proposals`;
+    }
+    if (id.startsWith("observability-over-budget:")) return `Find why ${id.slice("observability-over-budget:".length)} is growing`;
+    if (id.startsWith("observability-")) return "Check the observability logs";
+    if (id === "reviewer-eat-cap") return "Memory cap-jam: run a curation now";
+    if (id.startsWith("reviewer-") || id.startsWith("state-") || id === "review-stale") return "Check the memory reviewer";
+    if (id.startsWith("index-")) return "Rebuild the memory index";
+    if (id === "delta-surface-dead") return "Memory delta hook is dead: check hooks";
+    if (id === "log-write-failed") return "Memory health log cannot be written: check the observability folder";
+    if (id === "ledger-fold-drift") return "Adopt memory edits: CortexLedger adopt";
+    if (id === "ledger-anchor-failed") return "Anchor the memory ledger: CortexLedger genesis";
+    if (f.severity === "critical") return "Run a memory health check";
+    return null; // internals-only warn — lives in the log and the 🩺 nag
   }
-  if (id.startsWith("observability-over-budget:")) return `Find why ${id.slice("observability-over-budget:".length)} is growing`;
-  if (id.startsWith("observability-")) return "Check the observability logs";
-  if (id === "reviewer-eat-cap") return "Memory cap-jam: run a curation now";
-  if (id.startsWith("reviewer-") || id.startsWith("state-") || id === "review-stale") return "Check the memory reviewer";
-  if (id.startsWith("index-")) return "Rebuild the memory index";
-  if (id === "delta-surface-dead") return "Memory delta hook is dead: check hooks";
-  if (id === "ledger-fold-drift") return "Adopt memory edits: CortexLedger adopt";
-  if (id === "ledger-anchor-failed") return "Anchor the memory ledger: CortexLedger genesis";
-  if (f.severity === "critical") return "Run a memory health check";
-  return null; // internals-only warn — lives in the log and the 🩺 nag
+  const actions = [...new Set(
+    findings.filter(f => f.severity !== "ok").map(actionFor).filter((a): a is string => a !== null),
+  )].map(text => ({ text, severity: criticals.some(f => actionFor(f) === text) ? "critical" : "warn" }));
+  if (overall === "critical" && actions.length === 0) actions.push({ text: "Run a memory health check", severity: "critical" });
+
+  const report = {
+    ts: new Date().toISOString(),
+    overall,
+    counts: { critical: criticals.length, warn: warns.length, ok: oks.length },
+    actions,
+    thresholds: cortexAssessment.thresholds,
+    evidence: cortexEvidence,
+    findings: findings.filter(f => f.severity !== "ok"),
+    ok_summary: oks.map(o => o.id),
+  };
+  return { overall, report };
 }
-const actions = [...new Set(
-  findings.filter(f => f.severity !== "ok").map(actionFor).filter((a): a is string => a !== null),
-)].map(text => ({ text, severity: criticals.some(f => actionFor(f) === text) ? "critical" : "warn" }));
-if (overall === "critical" && actions.length === 0) actions.push({ text: "Run a memory health check", severity: "critical" });
+let { overall, report } = summarize();
 
-const report = {
-  ts: new Date().toISOString(),
-  overall,
-  counts: { critical: criticals.length, warn: warns.length, ok: oks.length },
-  actions,
-  thresholds: cortexAssessment.thresholds,
-  evidence: cortexEvidence,
-  findings: findings.filter(f => f.severity !== "ok"),
-  ok_summary: oks.map(o => o.id),
-};
-
-// Append to observability log
-try {
-  if (process.env.CORTEX_HEALTH_NO_WRITE === "1") throw new Error("health log write disabled");
-  if (!existsSync(OBS_DIR)) mkdirSync(OBS_DIR, { recursive: true });
-  appendFileSync(HEALTH_LOG, JSON.stringify(report) + "\n");
-} catch (err) {
-  // non-fatal
+// Append to the observability log. A failed append is no silent drop: the reason goes to stderr, the printed report
+// gets a critical finding, and the run exits non-zero. CORTEX_HEALTH_NO_WRITE=1 is the one way to ask for no write.
+if (process.env.CORTEX_HEALTH_NO_WRITE !== "1") {
+  try {
+    if (!existsSync(OBS_DIR)) mkdirSync(OBS_DIR, { recursive: true });
+    appendFileSync(HEALTH_LOG, JSON.stringify(report) + "\n");
+  } catch (err) {
+    const reason = err instanceof Error ? err.message : String(err);
+    console.error(`memory health: could not write ${HEALTH_LOG}: ${reason}`);
+    add("log-write-failed", "critical", `The health report could not be written to ${HEALTH_LOG}: ${reason}`, { path: HEALTH_LOG });
+    ({ overall, report } = summarize());
+  }
 }
 
 // Optional machine-readable report for fixture/automation consumers. Keep this

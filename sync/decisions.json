@@ -1065,10 +1065,10 @@
   },
   "hooks/SatisfactionCapture.hook.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "edc6aa093bb81d498d34fa044d5e23308e914724",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "ff08cacc40168d4853f708d95df5a8d563e35aa0",
+    "reason": "Hand-ported 10.0.311.1 fix (#3265): a digit followed by a question is not a rating.",
+    "at": "2026-12-15T12:49:31.085Z"
   },
   "hooks/SessionCleanup.hook.ts": {
     "as": "keep-local",
@@ -10690,10 +10690,10 @@
   },
   "WORKOS/TOOLS/MemoryHealthCheck.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "5ade0b599a0d81b29ee456612adb3f0b7411538e",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "f687b949c9eba55ed6826ec90ba2efed87a69a96",
+    "reason": "Hand-ported 10.0.311.1 fix (#3262): a failed health-log write is a critical finding.",
+    "at": "2026-12-15T12:49:31.085Z"
   },
   "WORKOS/TOOLS/MemoryInsights.ts": {
     "as": "keep-local",
@@ -10711,10 +10711,10 @@
   },
   "WORKOS/TOOLS/MemoryReviewer.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "6bc8e8ca7641507324a81053068ff13a9dee0bac",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "fd5a4b9a6ffc1042252a4e92b7ef62e365168bb6",
+    "reason": "Hand-ported 10.0.311.1 fix (#3252): guard refusals are parked so their additions are replayed.",
+    "at": "2026-12-15T12:49:31.085Z"
   },
   "WORKOS/TOOLS/MemoryStatus.ts": {
     "as": "keep-local",
@@ -10746,10 +10746,10 @@
   },
   "WORKOS/TOOLS/MergeSettings.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "8f9059af5bb00cdd7df80eb2bcdef7120ee67caf",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Upstream change is a refactor only (renderSettings for Replaced); WorkOS has no Replaced.ts.",
+    "at": "2026-12-15T12:49:31.085Z"
   },
   "WORKOS/TOOLS/Messages/ChatDb.ts": {
     "as": "skip",
@@ -10956,10 +10956,10 @@
   },
   "WORKOS/TOOLS/ParkedReplay.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "9bbc9b0fad1b735319afcff8d5afbdcb79d09b4d",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "b856cb41749f2ee1ae1aa2ce480d7961d1e9fc1c",
+    "reason": "Hand-ported 10.0.311.1 fix (#3252, #2774): replays ESTALE_BASE, ESUSPECT_EROSION and EWRITE_FAILED sets too.",
+    "at": "2026-12-15T12:49:31.085Z"
   },
   "WORKOS/TOOLS/Paths.ts": {
     "as": "keep-local",
@@ -11222,10 +11222,10 @@
   },
   "WORKOS/TOOLS/SecretScan.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "c5deab4f2d7714a21ed4218ad3c8b4ebd0513eb5",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "6ee9cc2343c82dca16ad46f7f071a47f3b5d2de7",
+    "reason": "Hand-ported 10.0.311.1 fix (#3293): plain scan passes --no-verification, --verify passes no flag.",
+    "at": "2026-12-15T12:49:31.085Z"
   },
   "WORKOS/TOOLS/SecurityAudit.ts": {
     "as": "skip",
@@ -11285,10 +11285,10 @@
   },
   "WORKOS/TOOLS/SettingsBackport.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "3a6dae2c53dfb8047dd15989353d49778790a3cd",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "d731998b92898e620b890d056e9b991bf8470fa3",
+    "reason": "Hand-ported 10.0.311.1 fix (#3245): refuse a whole-array pin over an append annotation.",
+    "at": "2026-12-15T12:49:31.085Z"
   },
   "WORKOS/TOOLS/SetupInventory.ts": {
     "as": "skip",
