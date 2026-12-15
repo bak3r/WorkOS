@@ -240,6 +240,11 @@
     { "group": "skip-10.0", "pattern": "WORKOS/TOOLS/ReplayAppRows.ts", "reason": "Writes app rows to the skipped Replay." },
     { "group": "skip-10.0", "pattern": "WORKOS/STATUSLINE/AntigravityQuota.ts", "reason": "Non-Anthropic vendor quota row." },
     { "group": "skip-10.0", "pattern": "WORKOS/STATUSLINE/LocalHosts.ts", "reason": "Fleet and local-lane hosts row." },
-    { "group": "skip-10.0", "pattern": "commands/rs.md", "reason": "Restores sessions into Rex terminal tabs (macOS)." }
+    { "group": "skip-10.0", "pattern": "commands/rs.md", "reason": "Restores sessions into Rex terminal tabs (macOS)." },
+
+    { "group": "skip-10.0.311", "pattern": "skills/Fal/", "reason": "fal.ai media models on a non-Anthropic vendor key (new in 10.0.311.1)." },
+    { "group": "skip-10.0.311", "pattern": "WORKOS/ASSAY/", "reason": "Assay judgment engine (calibrated judges, question systems); WorkOS runs Assay-lite without it." },
+    { "group": "skip-10.0.311", "pattern": "WORKOS/WORK/", "reason": "Upstream's Work system on private GitHub Issues; WorkOS keeps its own local work ledger." },
+    { "group": "skip-10.0.311", "pattern": "WORKOS/SETUP/", "reason": "Upstream's setup manifest for its own installer; WorkOS has its own installer (skills/WorkOS/)." }
   ]
 }

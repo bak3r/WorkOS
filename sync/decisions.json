@@ -13,6 +13,13 @@
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "agents/FableThink.md": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "agents/Haiku.md": {
     "as": "keep-local",
     "target": "v8.761.0",
@@ -208,6 +215,13 @@
     "localSha": "1f1814b7fe9e96c73498b58235e1df23dc49cd9e",
     "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "hooks/BashRewrite.hook.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "hooks/CheckpointPerISC.hook.ts": {
     "as": "keep-local",
@@ -470,10 +484,10 @@
   },
   "hooks/lib/egress-shapes.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "hooks/lib/emission-receipt.ts": {
     "as": "skip",
@@ -484,10 +498,10 @@
   },
   "hooks/lib/event-capture.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "hooks/lib/events.ts": {
     "as": "keep-local",
@@ -495,6 +509,13 @@
     "localSha": "70967d8ab25b550538823961b04950ff366fbea5",
     "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "hooks/lib/fast-scan-core.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "hooks/lib/fit-name.ts": {
     "as": "skip",
@@ -533,10 +554,10 @@
   },
   "hooks/lib/glyph-core.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "hooks/lib/handed-paths.ts": {
     "as": "skip",
@@ -552,12 +573,19 @@
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "hooks/lib/heavy-route-core.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "hooks/lib/herdr-tabs.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "hooks/lib/hook-input.ts": {
     "as": "keep-local",
@@ -617,10 +645,10 @@
   },
   "hooks/lib/label-redact.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "hooks/lib/lane-rules.ts": {
     "as": "skip",
@@ -659,10 +687,10 @@
   },
   "hooks/lib/micro-integrity.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "hooks/lib/notification-channel.ts": {
     "as": "keep-local",
@@ -687,10 +715,10 @@
   },
   "hooks/lib/outbound-shapes.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "hooks/lib/output-validators.ts": {
     "as": "keep-local",
@@ -736,10 +764,10 @@
   },
   "hooks/lib/prompt-shape.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "hooks/lib/public-deny-list.ts": {
     "as": "skip",
@@ -775,6 +803,13 @@
     "localSha": null,
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "hooks/lib/rex-core.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "hooks/lib/route-label.ts": {
     "as": "skip",
@@ -813,10 +848,10 @@
   },
   "hooks/lib/session-identity.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "hooks/lib/shell-commands.ts": {
     "as": "skip",
@@ -904,10 +939,10 @@
   },
   "hooks/lib/texting-guard-core.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "hooks/lib/time.ts": {
     "as": "keep-local",
@@ -929,6 +964,13 @@
     "localSha": null,
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "hooks/lib/voice-policy.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "hooks/lib/work-config.ts": {
     "as": "keep-local",
@@ -1002,10 +1044,17 @@
   },
   "hooks/MicroIntegrity.hook.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
+  "hooks/MindsRecord.hook.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "hooks/ModelDriftGuard.hook.ts": {
     "as": "skip",
@@ -1077,12 +1126,19 @@
     "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "hooks/SessionEndMaintenance.hook.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "hooks/SessionTitle.hook.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "hooks/StopGates.hook.ts": {
     "as": "keep-local",
@@ -1090,6 +1146,13 @@
     "localSha": "63e29ed00b5db9aa9531bba35d44a1a03266cf38",
     "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "hooks/SubagentRules.hook.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "hooks/SystemChangeSurface.hook.ts": {
     "as": "keep-local",
@@ -1121,10 +1184,10 @@
   },
   "hooks/TurnOutcome.hook.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "hooks/TurnRecord.hook.ts": {
     "as": "skip",
@@ -1163,10 +1226,10 @@
   },
   "RETIREMENTS.json": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "settings.enhancements.json": {
     "as": "keep-local",
@@ -1345,10 +1408,10 @@
   },
   "skills/Art/Intents/TechnicalDiagrams.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Art/Intents/Timelines.md": {
     "as": "skip",
@@ -1415,17 +1478,17 @@
   },
   "skills/Art/Tools/AnimatedDiagram.help.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Art/Tools/AnimatedDiagram.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Art/Tools/AnimatedEssay.help.md": {
     "as": "skip",
@@ -1513,10 +1576,10 @@
   },
   "skills/Art/Tools/Generate.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "Absent from WorkOS 2.0.0: removed at the fork or retired before 8.761.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Art/Workflows/D3Dashboards.md": {
     "as": "keep-local",
@@ -1562,10 +1625,10 @@
   },
   "skills/Assay/Intents/CreateQuestions.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Assay/Intents/CreateSuite.md": {
     "as": "keep-local",
@@ -1723,10 +1786,10 @@
   },
   "skills/Assay/Suites/Capability/workflows-authoring.yaml": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Assay/Suites/Fixtures/glance-tier.yaml": {
     "as": "skip",
@@ -1744,10 +1807,24 @@
   },
   "skills/Assay/Tools/AnthropicVision.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
+  "skills/Assay/Tools/AudioListen.help.md": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
+  "skills/Assay/Tools/AudioListen.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Assay/Tools/Calibrate.ts": {
     "as": "skip",
@@ -1765,17 +1842,17 @@
   },
   "skills/Assay/Tools/Compile.help.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Assay/Tools/Compile.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Assay/Tools/CompileEstate.help.md": {
     "as": "skip",
@@ -1804,6 +1881,20 @@
     "localSha": null,
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "skills/Assay/Tools/CutEval.help.md": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
+  "skills/Assay/Tools/CutEval.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Assay/Tools/EvalRunner.ts": {
     "as": "keep-local",
@@ -1884,10 +1975,10 @@
   },
   "skills/Assay/Tools/ImageEvalRunner.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Assay/Tools/IntentRubric.help.md": {
     "as": "skip",
@@ -1912,10 +2003,10 @@
   },
   "skills/Assay/Tools/JudgeLevel.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Assay/Tools/NarrationMatch.help.md": {
     "as": "skip",
@@ -1937,6 +2028,13 @@
     "localSha": null,
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "skills/Assay/Tools/Overlap.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Assay/Tools/PairwiseCalibrate.ts": {
     "as": "skip",
@@ -1982,24 +2080,24 @@
   },
   "skills/Assay/Tools/Tournament.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Assay/Tools/VideoEval.help.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Assay/Tools/VideoEval.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Assay/Tools/VideoEvalChecks.ts": {
     "as": "skip",
@@ -2007,6 +2105,13 @@
     "localSha": null,
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "skills/Assay/Tools/VideoTypeChecks.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Assay/Tools/VisionJudge.ts": {
     "as": "skip",
@@ -2042,6 +2147,13 @@
     "localSha": "576ad233642c7722319afc449ba9051afd66b684",
     "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "skills/BitterLessonEngineering/SKILL.md": {
+    "as": "keep-local",
+    "target": "v10.0.311.1",
+    "localSha": "1b6bd80f829b442cf478bddb386cf6aba5692be3",
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/BrightData/Setup.md": {
     "as": "keep-local",
@@ -2213,24 +2325,24 @@
   },
   "skills/Cortex/Intents/CheckRecent.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Cortex/References/CompleteGuide.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Cortex/SKILL.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "8c9c8aa5ef1b85377a87fe4dd19039f9d8a6e5e6",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Cortex/Tools/ContextSearch.ts": {
     "as": "keep-local",
@@ -2255,10 +2367,10 @@
   },
   "skills/Council/Intents/Quick.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Council/OutputFormat.md": {
     "as": "keep-local",
@@ -2276,10 +2388,10 @@
   },
   "skills/Council/Setup.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Council/SKILL.md": {
     "as": "keep-local",
@@ -2287,6 +2399,20 @@
     "localSha": "cec08d36b6d7837917a34d37cfc7207e784451f7",
     "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "skills/Council/Tools/Council.help.md": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
+  "skills/Council/Tools/Council.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Council/Workflows/Debate.md": {
     "as": "keep-local",
@@ -2346,10 +2472,10 @@
   },
   "skills/CreateSkill/SKILL.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "5bb880b72080eca7e6ff35f290067c8e1594c973",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "057d440962c6720526bf1de41dc76ae7148faa9f",
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/CreateSkill/Tools/Scaffold.ts": {
     "as": "keep-local",
@@ -2388,10 +2514,10 @@
   },
   "skills/Development/Intents/Checkup.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "0a9438b3db14a62b3c4af80d8eed45d6ca2971ae",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "21e44ac2633e5deb0c33965d4d375406df6b2e22",
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Development/Intents/Modify.md": {
     "as": "keep-local",
@@ -2455,6 +2581,13 @@
     "localSha": "dafbb1cf08388220239076d1fe03c43bb215e64c",
     "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "skills/Development/Tools/SimPoster.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Dotfiles/Intents/Backup.md": {
     "as": "skip",
@@ -2556,10 +2689,10 @@
   },
   "skills/Errata/SKILL.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "7c81f3745385b6d079dfcba361bcf248f5da93ae",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Errata/Tools/Er.ts": {
     "as": "skip",
@@ -2577,10 +2710,10 @@
   },
   "skills/Errata/Tools/Send.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Excalidraw/Intents/RefineDiagram.md": {
     "as": "skip",
@@ -2836,10 +2969,10 @@
   },
   "skills/Fabric/SKILL.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "5780e17ca7d41144a406c69eb6e48884e8cae1f1",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Fabric/Tools/PortDuel.help.md": {
     "as": "skip",
@@ -2983,10 +3116,10 @@
   },
   "skills/HillClimb/SKILL.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "e77808975b062b31071c04a71da72fcda3bd8a0b",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/HillClimb/Tools/fixtures/film-30s-r2-a-round-1.json": {
     "as": "skip",
@@ -3249,10 +3382,10 @@
   },
   "skills/Interceptor/SKILL.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "db48608ed383e8c9b0527d98e6fd306d4d0df6eb",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "3c600d5b8a8ad4e55141cd69748ecd64d0257651",
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Interceptor/Tools/Capture.sh": {
     "as": "keep-local",
@@ -3452,10 +3585,10 @@
   },
   "skills/Interview/Intents/Phase0Setup.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Interview/Intents/TelosCheckin.md": {
     "as": "skip",
@@ -3480,10 +3613,10 @@
   },
   "skills/Interview/SKILL.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "eac149c5f78bf532a021f931aa990df70b9e5796",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Interview/Workflows/ContextCheckin.md": {
     "as": "keep-local",
@@ -3781,10 +3914,10 @@
   },
   "skills/Presentation/SKILL.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "1dccae6b45cf33da3794caea3087bb4d1632c4ef",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "17c629a52a018f2979dfcdbf22a8aeb7f5bb7314",
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Presentation/Tools/DeckCheck.ts": {
     "as": "keep-local",
@@ -3907,10 +4040,10 @@
   },
   "skills/Prompting/SKILL.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "f4a66961327c3b0896110c2d76a7595f7e8c81c5",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "6315377f6cb2afefb4dde042e091022b4edd3b57",
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Prompting/Standards.md": {
     "as": "keep-local",
@@ -4138,10 +4271,10 @@
   },
   "skills/Research/SKILL.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "3bfeff86630ed8d9ce71e87e95343fbc6c2c5eae",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Research/SourceRoutingProtocol.md": {
     "as": "keep-local",
@@ -4149,6 +4282,13 @@
     "localSha": "70f69b8dbc2d7925fc2b6e07c70d1318a81c95d1",
     "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "skills/Research/Sources.md": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Research/Templates/MarketResearch.md": {
     "as": "keep-local",
@@ -4296,6 +4436,13 @@
     "localSha": "086f13f6d5432c710a33644bcb0212e7dc35ba55",
     "reason": "Still shipped by WorkOS 2.0.0 although upstream deleted it in 8.761.0; listed in reports/v8.761.0-carried.txt.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "skills/RichFormat/.claude-plugin/plugin.json": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/RichFormat/hooks/banner.ts": {
     "as": "skip",
@@ -4479,6 +4626,13 @@
     "reason": "Skill SecurityUpdates is not in the WorkOS 2.0.0 skill set.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "skills/Simplify/Intents/Apply.md": {
+    "as": "keep-local",
+    "target": "v10.0.311.1",
+    "localSha": "8d5060a0fe12321068f654c34e2541da7b9c9710",
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "skills/Simplify/Intents/Survey.md": {
     "as": "keep-local",
     "target": "v8.761.0",
@@ -4488,10 +4642,10 @@
   },
   "skills/Simplify/SKILL.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "9ab63129a4cc4762680f4f33eb6608475f030b93",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/SuggestSkills/Intents/Scan.md": {
     "as": "skip",
@@ -4502,10 +4656,10 @@
   },
   "skills/SuggestSkills/SKILL.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "fd78e5ab2b58e4901306fb619a669ef2b8e9bab8",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/SuggestSkills/Tools/CollectSignals.ts": {
     "as": "keep-local",
@@ -4528,6 +4682,13 @@
     "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "skills/Superior/SKILL.md": {
+    "as": "keep-local",
+    "target": "v10.0.311.1",
+    "localSha": "d120a16f90e59c634f299d8a5745a668126a7628",
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "skills/Telos/DashboardTemplate/app/add-file/page.tsx": {
     "as": "keep-local",
     "target": "v8.761.0",
@@ -4548,6 +4709,13 @@
     "localSha": "ea23ee2fe1f3a11a456f65c8283f07c22bbdefc7",
     "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "skills/Telos/DashboardTemplate/lib/inference.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Telos/DashboardTemplate/lib/telos-data.ts": {
     "as": "keep-local",
@@ -4586,17 +4754,17 @@
   },
   "skills/Telos/Intents/Update.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Telos/Intents/WriteReport.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Telos/ReportTemplate/app/globals.css": {
     "as": "keep-local",
@@ -4696,6 +4864,13 @@
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "skills/ThreatModel/Intents/RiskAssessment.md": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "skills/ThreatModel/Intents/RiskRegister.md": {
     "as": "skip",
     "target": "v8.761.0",
@@ -4705,10 +4880,10 @@
   },
   "skills/ThreatModel/Intents/SecurityAudit.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/ThreatModel/Intents/SensitiveDataMap.md": {
     "as": "skip",
@@ -4733,10 +4908,10 @@
   },
   "skills/ThreatModel/SKILL.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "20b5b02b48c3af089698fd18286285b3e6d227ff",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/ThreatModel/Tools/RiskRegister.ts": {
     "as": "keep-local",
@@ -4845,10 +5020,10 @@
   },
   "skills/Upgrade/Intents/FindSources.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Upgrade/Intents/MineReflections.md": {
     "as": "skip",
@@ -4859,10 +5034,10 @@
   },
   "skills/Upgrade/Intents/Models.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Upgrade/Intents/NewsDigest.md": {
     "as": "skip",
@@ -4880,10 +5055,10 @@
   },
   "skills/Upgrade/Intents/Upgrade.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Upgrade/References/ExampleReport.md": {
     "as": "keep-local",
@@ -4908,10 +5083,10 @@
   },
   "skills/Upgrade/SKILL.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "3f7bf69cdd5f2b57db7bdf36cb567020d0559a6b",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Upgrade/Tools/Anthropic.ts": {
     "as": "keep-local",
@@ -5041,10 +5216,10 @@
   },
   "skills/Webdesign/SKILL.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "df927075009c3cd18c6e107d2d287a83bea0b6fa",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/Workflows/Format.md": {
     "as": "skip",
@@ -5109,6 +5284,13 @@
     "reason": "Skill Workflows is not in the WorkOS 2.0.0 skill set.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "skills/WorkOSHooks/.claude-plugin/plugin.json": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "skills/WorkOSHooks/.claude/types/workos-tools.d.ts": {
     "as": "skip",
     "target": "v8.761.0",
@@ -5132,10 +5314,10 @@
   },
   "skills/WorkOSHooks/hooks/lib/board-view.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "Skill WorkOSHooks is not in the WorkOS 2.0.0 skill set.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/WorkOSHooks/hooks/lib/build.ts": {
     "as": "skip",
@@ -5153,17 +5335,17 @@
   },
   "skills/WorkOSHooks/hooks/lib/egress-shapes.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "Skill WorkOSHooks is not in the WorkOS 2.0.0 skill set.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/WorkOSHooks/hooks/lib/glyph-core.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "Skill WorkOSHooks is not in the WorkOS 2.0.0 skill set.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/WorkOSHooks/hooks/lib/injection-shapes.ts": {
     "as": "skip",
@@ -5174,17 +5356,17 @@
   },
   "skills/WorkOSHooks/hooks/lib/motion-view.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "Skill WorkOSHooks is not in the WorkOS 2.0.0 skill set.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/WorkOSHooks/hooks/lib/outbound-shapes.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "Skill WorkOSHooks is not in the WorkOS 2.0.0 skill set.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/WorkOSHooks/hooks/lib/panes-view.ts": {
     "as": "skip",
@@ -5223,10 +5405,10 @@
   },
   "skills/WorkOSHooks/hooks/WorkOSHooks.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "Skill WorkOSHooks is not in the WorkOS 2.0.0 skill set.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/WorkOSHooks/References/ModuleGotchas.md": {
     "as": "skip",
@@ -5258,10 +5440,10 @@
   },
   "skills/WorkOSHooks/SKILL.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "Skill WorkOSHooks is not in the WorkOS 2.0.0 skill set.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "skills/WorkOSHooks/tsconfig.json": {
     "as": "skip",
@@ -5405,10 +5587,10 @@
   },
   "USER/CONFIG/env.template": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "USER/CONFIG/errata-systems.json": {
     "as": "skip",
@@ -5419,10 +5601,10 @@
   },
   "USER/CONFIG/FILES.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "USER/CONFIG/google-ads.json": {
     "as": "skip",
@@ -6560,10 +6742,10 @@
   },
   "USER/DIGITAL_ASSISTANT/README.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "a4414d1936940a5a085abc0f6e3bdea8f0be7610",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "USER/DIGITAL_ASSISTANT/REFERENCE/WritingStyleBackstop.md": {
     "as": "keep-local",
@@ -6616,10 +6798,10 @@
   },
   "USER/PRINCIPAL/PRINCIPAL_IDENTITY.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "75bdd67fa6dcbcfa62433261de12606e0e2378cb",
-    "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "2404280fb0330edbad930bf53aa9ec5b03a5d433",
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "USER/PRINCIPAL/PRINCIPAL_MEMORY.md": {
     "as": "keep-local",
@@ -6704,6 +6886,13 @@
     "localSha": null,
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "USER/SECURITY/AUDIT/finders.json": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "USER/SECURITY/DENY_LIST.txt": {
     "as": "skip",
@@ -7351,10 +7540,17 @@
   },
   "WORKOS/DOCUMENTATION/Achilles/AchillesSystem.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
+  "WORKOS/DOCUMENTATION/Aegis/AegisSystem.md": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/Agents/AgentSystem.md": {
     "as": "keep-local",
@@ -7362,6 +7558,27 @@
     "localSha": "e160610acffca03a1506eec18bfc6ea52e05876d",
     "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "WORKOS/DOCUMENTATION/Agents/Harnesses/Antigravity.md": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
+  "WORKOS/DOCUMENTATION/Agents/Harnesses/Codex.md": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
+  "WORKOS/DOCUMENTATION/Agents/Harnesses/GeminiCli.md": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/Algorithm/AlgorithmSystem.md": {
     "as": "keep-local",
@@ -7386,10 +7603,10 @@
   },
   "WORKOS/DOCUMENTATION/Assay/AssaySystem.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/Assay/Records.md": {
     "as": "skip",
@@ -7412,6 +7629,13 @@
     "reason": "Absent from WorkOS 2.0.0: removed at the fork or retired before 8.761.0.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "WORKOS/DOCUMENTATION/Cassandra/CassandraSystem.md": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "WORKOS/DOCUMENTATION/Censvs/CensvsSystem.md": {
     "as": "skip",
     "target": "v8.761.0",
@@ -7421,17 +7645,17 @@
   },
   "WORKOS/DOCUMENTATION/Codex/CodexFrontDoor.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/Config/ConfigSystem.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "5c7609e3110613dfad5c922881ca09ab620ae25b",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "b31c4c001607728e201aee24acd1e3041904f867",
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/CoreComponents.md": {
     "as": "keep-local",
@@ -7456,10 +7680,10 @@
   },
   "WORKOS/DOCUMENTATION/Errata/ErrataSystem.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/Fabric/FabricSystem.md": {
     "as": "keep-local",
@@ -7467,6 +7691,13 @@
     "localSha": "ab4c6741b68d44eb090d7d8ff138834862e93bc2",
     "reason": "Edited in WorkOS 2.0.0 but upstream 8.761.0 hunks still merge cleanly on top; listed in reports/v8.761.0-carried.txt for the v10 round.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "WORKOS/DOCUMENTATION/Fleet/FleetSystem.md": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/Freshness/FreshnessSystem.md": {
     "as": "keep-local",
@@ -7519,10 +7750,10 @@
   },
   "WORKOS/DOCUMENTATION/Location/LocationSystem.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/Lockbox/LockboxSystem.md": {
     "as": "skip",
@@ -7531,12 +7762,26 @@
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "WORKOS/DOCUMENTATION/Loop/LoopSystem.md": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "WORKOS/DOCUMENTATION/Maestro/MaestroFrontDoor.md": {
     "as": "skip",
     "target": "v8.761.0",
     "localSha": null,
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "WORKOS/DOCUMENTATION/Memento/MementoSystem.md": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/Memory/CortexContract.md": {
     "as": "keep-local",
@@ -7582,10 +7827,17 @@
   },
   "WORKOS/DOCUMENTATION/People/PeopleSystem.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
+  "WORKOS/DOCUMENTATION/Replay/ReplaySystem.md": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/Security/DataClassification.md": {
     "as": "keep-local",
@@ -7624,10 +7876,10 @@
   },
   "WORKOS/DOCUMENTATION/Sessions/SessionRestore.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/Setup/Achilles.md": {
     "as": "skip",
@@ -7645,10 +7897,10 @@
   },
   "WORKOS/DOCUMENTATION/Setup/CoreConfig.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/Setup/Dictation.md": {
     "as": "skip",
@@ -7687,10 +7939,10 @@
   },
   "WORKOS/DOCUMENTATION/Setup/Helm.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/Setup/Hermes.md": {
     "as": "skip",
@@ -7708,10 +7960,10 @@
   },
   "WORKOS/DOCUMENTATION/Setup/Inference.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/Setup/Location.md": {
     "as": "skip",
@@ -7719,6 +7971,13 @@
     "localSha": null,
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "WORKOS/DOCUMENTATION/Setup/Loop.md": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/Setup/Overage.md": {
     "as": "skip",
@@ -7729,17 +7988,24 @@
   },
   "WORKOS/DOCUMENTATION/Setup/People.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/Setup/Relay.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
+  "WORKOS/DOCUMENTATION/Setup/Replay.md": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/Setup/Security.md": {
     "as": "skip",
@@ -7799,10 +8065,10 @@
   },
   "WORKOS/DOCUMENTATION/Socrates/SocratesSystem.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/Spinner/SpinnerSystem.md": {
     "as": "keep-local",
@@ -7831,6 +8097,13 @@
     "localSha": null,
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "WORKOS/DOCUMENTATION/Telos/TelosLinks.md": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/Terminal/assets/helm-16.svg": {
     "as": "skip",
@@ -7869,17 +8142,17 @@
   },
   "WORKOS/DOCUMENTATION/Terminal/hammerspoon/workos.lua": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/Terminal/Helm.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "Absent from WorkOS 2.0.0: removed at the fork or retired before 8.761.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/Terminal/herdr/config.toml": {
     "as": "skip",
@@ -7939,10 +8212,10 @@
   },
   "WORKOS/DOCUMENTATION/Terminal/TerminalTabs.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": "41022f8fe121301759e43ec94d4650b1d33adaf3",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/Terminal/zsh/workos.zsh": {
     "as": "skip",
@@ -7960,10 +8233,10 @@
   },
   "WORKOS/DOCUMENTATION/Tex/TexSystem.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/Tools/Cli.md": {
     "as": "skip",
@@ -8009,17 +8282,17 @@
   },
   "WORKOS/DOCUMENTATION/Vigil/VigilSystem.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/VoiceMode/VoiceMode.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/Work/WorkSystem.md": {
     "as": "keep-local",
@@ -8030,10 +8303,10 @@
   },
   "WORKOS/DOCUMENTATION/Workflows/WorkflowsSystem.md": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/DOCUMENTATION/WorkOs/HillClimbing.md": {
     "as": "keep-local",
@@ -8121,10 +8394,10 @@
   },
   "WORKOS/ERRATA/Capture.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/ERRATA/ClassTier.ts": {
     "as": "skip",
@@ -8149,10 +8422,10 @@
   },
   "WORKOS/ERRATA/Coverage.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/ERRATA/Enrich.ts": {
     "as": "keep-local",
@@ -8240,17 +8513,17 @@
   },
   "WORKOS/ERRATA/Rules.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/ERRATA/Signals.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/ERRATA/Store.ts": {
     "as": "keep-local",
@@ -8275,10 +8548,10 @@
   },
   "WORKOS/ERRATA/Triage.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/ERRATA/Triage4.ts": {
     "as": "skip",
@@ -8506,10 +8779,10 @@
   },
   "WORKOS/STATUSLINE/fast/wake": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/STATUSLINE/Glyphs.ts": {
     "as": "keep-local",
@@ -8567,6 +8840,13 @@
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "WORKOS/STATUSLINE/producers/LocalHosts.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "WORKOS/STATUSLINE/producers/LocationWeather.ts": {
     "as": "skip",
     "target": "v8.761.0",
@@ -8611,10 +8891,10 @@
   },
   "WORKOS/STATUSLINE/producers/UsageView.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/STATUSLINE/producers/WorkQueue.ts": {
     "as": "keep-local",
@@ -8625,10 +8905,10 @@
   },
   "WORKOS/STATUSLINE/README.md": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "8c651ce3626bc52bdc6a84252818bd15d1f9d601",
-    "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "0850441cdfd795e9d7f2d8eb8c6f5ea2027da46f",
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/STATUSLINE/Refresh.ts": {
     "as": "keep-local",
@@ -8646,17 +8926,17 @@
   },
   "WORKOS/STATUSLINE/registry/Bottom.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/STATUSLINE/registry/Middle.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/STATUSLINE/Render.ts": {
     "as": "keep-local",
@@ -8730,10 +9010,10 @@
   },
   "WORKOS/STATUSLINE/sections/StateRow.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/STATUSLINE/sections/Ultracode.ts": {
     "as": "keep-local",
@@ -8854,6 +9134,13 @@
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "WORKOS/TOOLS/AgentPanes.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "WORKOS/TOOLS/AgentState.ts": {
     "as": "skip",
     "target": "v8.761.0",
@@ -8875,6 +9162,27 @@
     "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "WORKOS/TOOLS/Airlock.help.md": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
+  "WORKOS/TOOLS/Airlock.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
+  "WORKOS/TOOLS/AirlockChecks.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "WORKOS/TOOLS/AnswerArtifact.ts": {
     "as": "skip",
     "target": "v8.761.0",
@@ -8891,10 +9199,10 @@
   },
   "WORKOS/TOOLS/ApiLane.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/AppleHealthImport.ts": {
     "as": "skip",
@@ -8933,10 +9241,10 @@
   },
   "WORKOS/TOOLS/AssistantDirective.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/AudioTempo.ts": {
     "as": "skip",
@@ -9050,6 +9358,13 @@
     "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "WORKOS/TOOLS/ChromeCloneSweep.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "WORKOS/TOOLS/ClipSource.ts": {
     "as": "skip",
     "target": "v8.761.0",
@@ -9059,10 +9374,10 @@
   },
   "WORKOS/TOOLS/CloudPager.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/CoachReview.ts": {
     "as": "skip",
@@ -9073,10 +9388,10 @@
   },
   "WORKOS/TOOLS/CodeDataBoundary.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/CodexObserved.ts": {
     "as": "skip",
@@ -9213,17 +9528,17 @@
   },
   "WORKOS/TOOLS/CommitOwn.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/config-root-literal.baseline.json": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/ConfigEvalOnChange.ts": {
     "as": "keep-local",
@@ -9269,10 +9584,10 @@
   },
   "WORKOS/TOOLS/CorrectionReadback.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/Cortex.ts": {
     "as": "keep-local",
@@ -9388,10 +9703,10 @@
   },
   "WORKOS/TOOLS/derived-artifacts.json": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/DeriveDenyHashes.ts": {
     "as": "keep-local",
@@ -9423,10 +9738,10 @@
   },
   "WORKOS/TOOLS/DiskWatch.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/DocCheck.ts": {
     "as": "keep-local",
@@ -9437,10 +9752,17 @@
   },
   "WORKOS/TOOLS/DocRender.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
+  "WORKOS/TOOLS/DocRender/theme.css": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/Doctor.ts": {
     "as": "keep-local",
@@ -9493,10 +9815,10 @@
   },
   "WORKOS/TOOLS/EvalCensus.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/EvalSample.ts": {
     "as": "skip",
@@ -9514,10 +9836,10 @@
   },
   "WORKOS/TOOLS/ExtractTranscript.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "Absent from WorkOS 2.0.0: removed at the fork or retired before 8.761.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/FaceBox.swift": {
     "as": "skip",
@@ -9640,10 +9962,10 @@
   },
   "WORKOS/TOOLS/githooks/pre-commit": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/githooks/pre-push": {
     "as": "skip",
@@ -9708,19 +10030,26 @@
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "WORKOS/TOOLS/HarnessContract.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "WORKOS/TOOLS/HarvestExecutor.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "Absent from WorkOS 2.0.0: removed at the fork or retired before 8.761.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/HeaderMirror.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/HealthSync.ts": {
     "as": "skip",
@@ -9736,6 +10065,13 @@
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "WORKOS/TOOLS/HeartbeatLoop/Messages.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "WORKOS/TOOLS/HerdrDisplayAgent.ts": {
     "as": "skip",
     "target": "v8.761.0",
@@ -9745,10 +10081,10 @@
   },
   "WORKOS/TOOLS/HookBridge.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/HooksAlive.ts": {
     "as": "skip",
@@ -10179,10 +10515,10 @@
   },
   "WORKOS/TOOLS/JobGate.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/JobPrompt.ts": {
     "as": "skip",
@@ -10242,10 +10578,10 @@
   },
   "WORKOS/TOOLS/LabelBatch.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/LayerOneCount.ts": {
     "as": "skip",
@@ -10267,6 +10603,41 @@
     "localSha": "398bfec8f057fd7eb15d0fe9d6e823159e8d968c",
     "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "WORKOS/TOOLS/lib/AgentModelMoves.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
+  "WORKOS/TOOLS/lib/AgyCall.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
+  "WORKOS/TOOLS/lib/AgyHome.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
+  "WORKOS/TOOLS/lib/AgyOutput.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
+  "WORKOS/TOOLS/lib/AirlockCredentials.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/lib/atomic-write.ts": {
     "as": "keep-local",
@@ -10345,6 +10716,13 @@
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "WORKOS/TOOLS/lib/DoctorPlatform.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "WORKOS/TOOLS/lib/EnvKey.ts": {
     "as": "skip",
     "target": "v8.761.0",
@@ -10358,6 +10736,13 @@
     "localSha": null,
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "WORKOS/TOOLS/lib/Eol.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/lib/EvaluatorEgress.ts": {
     "as": "skip",
@@ -10379,6 +10764,13 @@
     "localSha": "a62c3f041d144c0c00cfa658a2d4c9e80b8f0870",
     "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "WORKOS/TOOLS/lib/gemini-worker.sb": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/lib/GlanceQuestion.ts": {
     "as": "keep-local",
@@ -10407,6 +10799,13 @@
     "localSha": null,
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "WORKOS/TOOLS/lib/IsaSync.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/lib/IsaTemplate.ts": {
     "as": "keep-local",
@@ -10452,10 +10851,10 @@
   },
   "WORKOS/TOOLS/lib/LabelStore.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/lib/LaunchAgent.ts": {
     "as": "skip",
@@ -10471,6 +10870,13 @@
     "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "WORKOS/TOOLS/lib/Leftovers.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "WORKOS/TOOLS/lib/McpWriteVerbs.ts": {
     "as": "skip",
     "target": "v8.761.0",
@@ -10480,10 +10886,10 @@
   },
   "WORKOS/TOOLS/lib/memory-proposals.ts": {
     "as": "keep-local",
-    "target": "v8.761.0",
-    "localSha": "49a1f06178410ce4ccbf82f2d7311bea6ea3f9b7",
-    "reason": "Edited in WorkOS 2.0.0 but upstream 8.761.0 hunks still merge cleanly on top; listed in reports/v8.761.0-carried.txt for the v10 round.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "target": "v10.0.311.1",
+    "localSha": "08c90d4d20d66a2b0ebf1c33c59b07508cc9f4db",
+    "reason": "The 10.0.311.1 change to this file is a version-line bump only; nothing to port.",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/lib/MicActive.ts": {
     "as": "skip",
@@ -10494,10 +10900,10 @@
   },
   "WORKOS/TOOLS/lib/ModelUse.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/lib/NoFollowWrite.ts": {
     "as": "skip",
@@ -10543,10 +10949,10 @@
   },
   "WORKOS/TOOLS/lib/ProofReceipt.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/lib/RegexEndAnchor.ts": {
     "as": "skip",
@@ -10555,12 +10961,19 @@
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "WORKOS/TOOLS/lib/RemoteTree.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "WORKOS/TOOLS/lib/RenderProvenance.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/lib/SafeFetch.ts": {
     "as": "skip",
@@ -10571,10 +10984,10 @@
   },
   "WORKOS/TOOLS/lib/Sandbox.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/lib/SchedulerParentGate.ts": {
     "as": "skip",
@@ -10618,6 +11031,13 @@
     "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "WORKOS/TOOLS/lib/TeamRace.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "WORKOS/TOOLS/lib/Timezone.ts": {
     "as": "skip",
     "target": "v8.761.0",
@@ -10632,12 +11052,26 @@
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "WORKOS/TOOLS/lib/UsageLedger.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
+  "WORKOS/TOOLS/lib/VendorSkills.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "WORKOS/TOOLS/lib/VideoRecheck.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/lib/VigilOptional.ts": {
     "as": "skip",
@@ -10653,12 +11087,47 @@
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "WORKOS/TOOLS/lib/WaiverGrant.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
+  "WORKOS/TOOLS/lib/WorkerRun.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "WORKOS/TOOLS/lib/WorkRedact.ts": {
     "as": "skip",
     "target": "v8.761.0",
     "localSha": null,
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "WORKOS/TOOLS/lib/Worktrees.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
+  "WORKOS/TOOLS/lib/WrapUp.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
+  "WORKOS/TOOLS/lib/YouTubeQuota.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/lib/ZonedSchedule.ts": {
     "as": "skip",
@@ -10676,10 +11145,10 @@
   },
   "WORKOS/TOOLS/LiveSessions.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/LoadSkillConfig.ts": {
     "as": "keep-local",
@@ -10687,6 +11156,20 @@
     "localSha": "a9393b48896b725f28505ea1d50261ed32f0c917",
     "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "WORKOS/TOOLS/MachineLoad.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
+  "WORKOS/TOOLS/MachinePressure.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/MailArchive.ts": {
     "as": "skip",
@@ -10809,24 +11292,24 @@
   },
   "WORKOS/TOOLS/MigrateTelosFreshness.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "Absent from WorkOS 2.0.0: removed at the fork or retired before 8.761.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/model-pricing.json": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/ModelEstate.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/ModelEstateVigil.ts": {
     "as": "skip",
@@ -10935,10 +11418,10 @@
   },
   "WORKOS/TOOLS/OutputReconciler.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/Overage.ts": {
     "as": "skip",
@@ -10963,10 +11446,10 @@
   },
   "WORKOS/TOOLS/PangramScore.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "Absent from WorkOS 2.0.0: removed at the fork or retired before 8.761.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/ParkedReplay.ts": {
     "as": "keep-local",
@@ -11131,10 +11614,10 @@
   },
   "WORKOS/TOOLS/ReleaseRecord.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/RemoveBg.ts": {
     "as": "keep-local",
@@ -11142,6 +11625,13 @@
     "localSha": "bb63bf4bb343d43f2284846356e140e31e08fa42",
     "reason": "Upstream 8.761.0 change not taken in WorkOS 2.0.0 (file untouched since the fork); listed in reports/v8.761.0-carried.txt for the v10 round.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "WORKOS/TOOLS/Replaced.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/RetagSweepTypes.ts": {
     "as": "skip",
@@ -11159,10 +11649,10 @@
   },
   "WORKOS/TOOLS/Review.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/ReviewCases.ts": {
     "as": "skip",
@@ -11215,10 +11705,10 @@
   },
   "WORKOS/TOOLS/RunningScan.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/SchedulerWatch.ts": {
     "as": "skip",
@@ -11229,10 +11719,10 @@
   },
   "WORKOS/TOOLS/Secrets.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/SecretScan.ts": {
     "as": "keep-local",
@@ -11243,10 +11733,10 @@
   },
   "WORKOS/TOOLS/SecurityAudit.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/SecurityHarvest.fixtures/transcript.ts": {
     "as": "skip",
@@ -11292,10 +11782,10 @@
   },
   "WORKOS/TOOLS/SessionTree.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/SettingsBackport.ts": {
     "as": "keep-local",
@@ -11346,6 +11836,13 @@
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "WORKOS/TOOLS/SkillOverrides.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "WORKOS/TOOLS/SocialCard.ts": {
     "as": "skip",
     "target": "v8.761.0",
@@ -11367,12 +11864,19 @@
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "WORKOS/TOOLS/StartupContext.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "WORKOS/TOOLS/State.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/StateEvidence.ts": {
     "as": "skip",
@@ -11465,12 +11969,26 @@
     "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
     "at": "2026-12-12T07:24:19.408Z"
   },
+  "WORKOS/TOOLS/Team.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
+  },
   "WORKOS/TOOLS/TelosFreshness.ts": {
     "as": "keep-local",
     "target": "v8.761.0",
     "localSha": "8310412f2cffe923ea8b5105b56ea84047101a0c",
     "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "WORKOS/TOOLS/TelosLinks.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/TelosLock.ts": {
     "as": "skip",
@@ -11488,10 +12006,10 @@
   },
   "WORKOS/TOOLS/TelosRisks.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/TextFormat.ts": {
     "as": "skip",
@@ -11621,10 +12139,10 @@
   },
   "WORKOS/TOOLS/VelocityDeeds.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/VelocityLanes.ts": {
     "as": "skip",
@@ -11642,10 +12160,10 @@
   },
   "WORKOS/TOOLS/vendor-pricing.json": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/VideoMeaning/engine.ts": {
     "as": "skip",
@@ -11712,10 +12230,10 @@
   },
   "WORKOS/TOOLS/VoiceMode.ts": {
     "as": "skip",
-    "target": "v8.761.0",
+    "target": "v10.0.311.1",
     "localSha": null,
-    "reason": "New in upstream 8.761.0 and not taken in WorkOS 2.0.0.",
-    "at": "2026-12-12T07:24:19.408Z"
+    "reason": "Removed at the fork and still absent from WorkOS; the 10.0.311.1 change is to code WorkOS does not ship (Fleet, Pulse, Replay, Assay engine, Errata engine, plugin hooks, vendor lanes or personal-life).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/VoiceTags.ts": {
     "as": "skip",
@@ -11842,6 +12360,13 @@
     "localSha": "3c5285c69ad6b86afb7a573b2ee22f033d316221",
     "reason": "Hand-ported in WorkOS 2.0.0 (edited after 00d32f0); the local file is the shipped 2.0.0 content.",
     "at": "2026-12-12T07:24:19.408Z"
+  },
+  "WORKOS/TOOLS/Worktree.ts": {
+    "as": "skip",
+    "target": "v10.0.311.1",
+    "localSha": null,
+    "reason": "New in 10.0.311.1 for an area WorkOS leaves out (non-Anthropic vendors, Fleet and machine load, macOS terminal and Chrome, Pulse, Assay engine, TELOS links, the security-audit finders).",
+    "at": "2026-12-15T13:50:18.011Z"
   },
   "WORKOS/TOOLS/XaiZdr.ts": {
     "as": "skip",
